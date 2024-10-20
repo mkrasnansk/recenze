@@ -10,6 +10,10 @@ const cz = {
     searchPlaceholder: "Hledat recenze",
     search: "Hledat!",
   },
+  create: {
+    add: "Pridat!",
+    addPlaceholder: "Pridat recenzi",
+  },
 };
 
 export default cz;

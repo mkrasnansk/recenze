@@ -10,5 +10,9 @@ const en = {
     searchPlaceholder: "Search",
     search: "Search!",
   },
+  create: {
+    add: "Add!",
+    addPlaceholder: "Add",
+  },
 };
 export default en;

@@ -16,8 +16,15 @@ import {
   ShoppingBagIcon,
 } from "@heroicons/react/24/outline";
 import ThemeToggler from "../buttons/ThemeToggler";
+import Link from "next/link";
+import { usePathname } from "next/navigation";
+import { useI18n } from "@/locales/client";
 
-export const StandardMenu = () => {
+export const StandardMenu = ({ open, setOpen }) => {
+  const t = useI18n();
+  const path = usePathname();
+  console.log(path);
+
   return (
     <header className="relative">
       <nav aria-label="Top">
@@ -179,16 +186,29 @@ export const StandardMenu = () => {
                   </button>
 
                   {/* Search */}
-                  <a
-                    href="#"
-                    className="ml-2 p-2 text-gray-400 hover:text-gray-500"
-                  >
-                    <span className="sr-only">Search</span>
-                    <MagnifyingGlassIcon
-                      aria-hidden="true"
-                      className="h-6 w-6"
-                    />
-                  </a>
+                  {path !== "/search" ? (
+                    <Link
+                      href="/search"
+                      className="ml-2 p-2 text-gray-400 hover:text-gray-500"
+                    >
+                      <span className="sr-only">Search</span>
+                      <MagnifyingGlassIcon
+                        aria-hidden="true"
+                        className="h-6 w-6"
+                      />
+                    </Link>
+                  ) : (
+                    <Link
+                      href="/"
+                      className="ml-2 p-2 text-gray-400 hover:text-gray-500"
+                    >
+                      <span className="sr-only">{t("create.add")}</span>
+                      <MagnifyingGlassIcon
+                        aria-hidden="true"
+                        className="h-6 w-6"
+                      />
+                    </Link>
+                  )}
                 </div>
 
                 {/* Logo (lg-) */}
@@ -202,12 +222,21 @@ export const StandardMenu = () => {
                 </a>
 
                 <div className="flex flex-1 items-center justify-end">
-                  <a
-                    href="#"
-                    className="hidden text-sm font-medium text-gray-700 hover:text-gray-800 lg:block"
-                  >
-                    Search
-                  </a>
+                  {path !== "/search" ? (
+                    <Link
+                      href="/search"
+                      className="hidden text-sm font-medium text-gray-700 hover:text-gray-800 lg:block"
+                    >
+                      {t("home.search")}
+                    </Link>
+                  ) : (
+                    <Link
+                      href="/"
+                      className="hidden text-sm font-medium text-gray-700 hover:text-gray-800 lg:block"
+                    >
+                      {t("create.add")}
+                    </Link>
+                  )}
 
                   <div className="flex items-center lg:ml-8">
                     {/* Help */}
@@ -215,7 +244,7 @@ export const StandardMenu = () => {
                       href="#"
                       className="p-2 text-gray-400 hover:text-gray-500 lg:hidden"
                     >
-                      <span className="sr-only">Help</span>
+                      <span className="sr-only">{t("topbar.help")}</span>
                       <QuestionMarkCircleIcon
                         aria-hidden="true"
                         className="h-6 w-6"
@@ -225,7 +254,7 @@ export const StandardMenu = () => {
                       href="#"
                       className="hidden text-sm font-medium text-gray-700 hover:text-gray-800 lg:block"
                     >
-                      Help
+                      {t("topbar.help")}
                     </a>
 
                     {/* Cart */}

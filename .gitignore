@@ -12,6 +12,7 @@
 # next.js
 /.next/
 /out/
+/src/actions/db
 
 # production
 /build
