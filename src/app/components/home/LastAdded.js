@@ -1,8 +1,11 @@
+"use client";
+import { useI18n } from "@/locales/client";
 import { UserIcon } from "@heroicons/react/24/outline";
 import React from "react";
 import { useSelector } from "react-redux";
 
 export const LastAdded = () => {
+  const t = useI18n();
   const recenze = useSelector((state) => state.recenze);
 
   if (!recenze.list.length) {
@@ -13,6 +16,11 @@ export const LastAdded = () => {
     <div className="w-full px-10">
       <div className="mt-16 space-y-20 lg:mt-20 lg:space-y-20 w-full flex justify-center ">
         <div className="flex flex-col lg:flex-row lg:flex-wrap gap-3 w-full lg:w-3/4 justify-center">
+          <div className=" w-full">
+            <h3 className="text-xl font-bold text-zinc-600  text-center bg">
+              {t("home.lastAddTitle")}
+            </h3>
+          </div>
           {recenze.list.map((post, idx) => (
             <div
               key={idx}

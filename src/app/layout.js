@@ -1,8 +1,5 @@
-import { ThemeProvider } from "next-themes";
 import localFont from "next/font/local";
-import { TopBar } from "./components/layout/TopBar";
 import "./globals.css";
-import { I18nProviderClient } from "@/locales/client";
 
 const geistSans = localFont({
   src: "./fonts/GeistVF.woff",
