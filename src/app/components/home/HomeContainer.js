@@ -1,6 +1,5 @@
 "use client";
 
-import { Adding } from "./create/Adding";
 import { LastAdded } from "./LastAdded";
 import { TitlePage } from "./TitlePage";
 

@@ -1,5 +1,11 @@
+import { CategoriesContainer } from "@/app/components/categories/CategoriesContainer";
 import HomeContainer from "@/app/components/home/HomeContainer";
 
 export default function Home() {
-  return <HomeContainer />;
+  return (
+    <div className="flex flex-col gap-2">
+      <CategoriesContainer />
+      <HomeContainer />
+    </div>
+  );
 }

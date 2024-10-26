@@ -4,11 +4,13 @@ import { ResultFindItems } from "./Searching/ResultFindItems";
 
 export const SearchContainer = () => {
   return (
-    <div className="w-full flex flex-col  items-center ">
-      <div className="w-full px-2 lg:w-1/2 ">
+    <div className=" flex flex-col lg:w-2/3  items-center justify-center ">
+      <div className=" flex justify-center items-center px-2 ">
         <Search />
       </div>
-      <ResultFindItems />
+      <div>
+        <ResultFindItems />
+      </div>
     </div>
   );
 };

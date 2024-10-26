@@ -10,12 +10,9 @@ export const recenzeSlice = createSlice({
   initialState,
   reducers: {
     handleAddRecenze: (state, action) => {
-      console.log(action.payload, "set list");
       state.list = action.payload;
     },
     handleSetSearchField: (state, action) => {
-      console.log(action.payload, "cet sear");
-
       state.searchField = action.payload;
     },
   },

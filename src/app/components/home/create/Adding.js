@@ -16,7 +16,6 @@ export const Adding = () => {
   const [field, setField] = useState("");
 
   const handleClick = () => {
-    console.log("add");
     dispatch(
       handleTemplateModal(() => (
         <div className=" w-[500px] ">
