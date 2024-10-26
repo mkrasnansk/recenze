@@ -2,6 +2,8 @@ const cz = {
   cz: "Česky",
   sk: "Slovensky",
   en: "Anglicky",
+  uploadImg: "Nahrat obrazek",
+  submit: "Odoslat",
   topbar: {
     darkTheme: "Dark",
     lightTheme: "Light",

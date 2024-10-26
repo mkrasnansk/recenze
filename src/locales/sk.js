@@ -2,6 +2,11 @@ const sk = {
   cz: "Česky",
   sk: "Slovensky",
   en: "Anglicky",
+  uploadImg: "Nahrat obrazok",
+  submit: "Odoslať",
+  err: {
+    invalid: "Formular sa nepodarilo odoslat.",
+  },
   topbar: {
     darkTheme: "Dark",
     lightTheme: "Light",

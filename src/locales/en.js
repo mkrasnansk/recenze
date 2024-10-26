@@ -2,6 +2,8 @@ const en = {
   cz: "Czech",
   sk: "Slovak",
   en: "English",
+  uploadImg: "Upload image",
+  submit: "Submit",
   topbar: {
     darkTheme: "Dark",
     lightTheme: "Light",
