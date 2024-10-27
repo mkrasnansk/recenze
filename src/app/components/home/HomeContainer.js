@@ -1,6 +1,6 @@
 "use client";
 
-import { SearchAddField } from "./create/SearchAddField";
+import SearchLayout from "../search/SearchLayout";
 import { LastAdded } from "./LastAdded";
 import { TitlePage } from "./TitlePage";
 
@@ -10,8 +10,8 @@ export default function HomeContainer() {
       <div>
         <TitlePage />
       </div>
-      <div>
-        <SearchAddField />
+      <div className="w-11/12 mx-2 lg:w-2/3">
+        <SearchLayout />
       </div>
       <div>
         <LastAdded />

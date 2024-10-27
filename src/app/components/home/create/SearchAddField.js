@@ -1,34 +1,26 @@
 "use client";
+import { searchReviews } from "@/actions/db/getRecenze";
+import { cn } from "@/lib/utils";
 import { useI18n } from "@/locales/client";
+import {
+  handleSetAddingField,
+  handleSetDataReviews,
+  handleSetSearching,
+} from "@/store/features/createRecenze/createRecenzeSlice";
 import {
   handleOpenModal,
   handleTemplateModal,
 } from "@/store/features/modal/modalSlice";
-import {
-  ExclamationTriangleIcon,
-  MagnifyingGlassIcon,
-  PlusIcon,
-} from "@heroicons/react/24/outline";
-import React, { useCallback, useState } from "react";
-import { useDispatch, useSelector } from "react-redux";
+import { ExclamationTriangleIcon, PlusIcon } from "@heroicons/react/24/outline";
+import { useState } from "react";
+import { useDispatch } from "react-redux";
 import { ModalAdding } from "./ModalAdding";
-import { handleSetAddingField } from "@/store/features/createRecenze/createRecenzeSlice";
-import { cn } from "@/lib/utils";
-import { searchReviews } from "@/actions/db/getRecenze";
-import { StaticSizeSpinner } from "../../SpinnerDefault";
-import { AnimatePresence } from "framer-motion";
-import { LastAddedItem } from "../LastAddedItem";
 
 export const SearchAddField = () => {
   const t = useI18n();
   const dispatch = useDispatch();
   const [field, setField] = useState("");
-  const [searching, setSearching] = useState(false);
   const [warnfield, setWarnfield] = useState(false);
-  const [searchDataReviews, setSearchDataReviews] = useState([]);
-  const createSearchField = useSelector(
-    (state) => state.createRecenze.addingField
-  );
 
   const handleClick = () => {
     if (field === "") {
@@ -49,8 +41,7 @@ export const SearchAddField = () => {
   const loadingReviews = (text) => {
     searchReviews(text).then((res) => {
       console.log(res, "loading res");
-      setSearchDataReviews(res);
-      setSearching(false);
+      dispatch(handleSetDataReviews(res));
     });
   };
 
@@ -59,9 +50,10 @@ export const SearchAddField = () => {
     setField(e.target.value);
     dispatch(handleSetAddingField(e.target.value));
     if (e.target.value === "") {
+      dispatch(handleSetDataReviews([]));
       return;
     } else {
-      setSearching(true);
+      dispatch(handleSetSearching(true));
       setTimeout(() => {
         loadingReviews(e.target.value);
         clearTimeout(this);
@@ -74,7 +66,7 @@ export const SearchAddField = () => {
     <div className="my-8 w-full">
       <div
         className={cn(
-          "mt-2 flex rounded-xl shadow shadow-zinc-300 ",
+          "mt-2 flex rounded border border-zinc-200 ",
           warnfield ? "border border-red-300" : ""
         )}
       >
@@ -96,7 +88,7 @@ export const SearchAddField = () => {
           disabled={warnfield}
           type="button"
           className={cn(
-            "relative -ml-px inline-flex items-center gap-x-1.5 rounded-r-xl px-3 py-2 font-semibold  text-zinc-900 0 hover:bg-zinc-50 disabled:cursor-not-allowed"
+            "relative -ml-px inline-flex items-center gap-x-1.5 rounded-r px-3 py-2 font-semibold bg-zinc-200  text-zinc-900 0 hover:bg-zinc-100 disabled:cursor-not-allowed"
           )}
           onClick={handleClick}
         >
@@ -109,21 +101,6 @@ export const SearchAddField = () => {
             />
           )}
         </button>
-      </div>
-      <div className="relative w-full my-5 flex justify-center gap-2">
-        <AnimatePresence initial={false} mode={"sync"}>
-          {createSearchField !== "" && searching ? (
-            <div className="absolute">
-              <StaticSizeSpinner />
-            </div>
-          ) : !!searchDataReviews.length ? (
-            searchDataReviews.map((item, index) => {
-              return <LastAddedItem key={index} post={item} index={index} />;
-            })
-          ) : (
-            ""
-          )}
-        </AnimatePresence>
       </div>
     </div>
   );
