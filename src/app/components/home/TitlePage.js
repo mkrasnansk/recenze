@@ -7,11 +7,11 @@ import { SiteSubTitle } from "../SiteSubTitle";
 export const TitlePage = () => {
   const t = useI18n();
   return (
-    <div className="relative mx-auto flex max-w-3xl flex-col items-center px-6  text-center  lg:px-0">
-      <div className="hidden lg:block lg:mt-10">
+    <div className="  flex flex-row gap-2 w-11/12 lg:w-2/3  mt-10 mb-4  mx-auto    ">
+      <div className=" w-1/2 hidden lg:flex rounded bg-zinc-600 items-center justify-center">
         <SiteTitle />
       </div>
-      <div className="my-5">
+      <div className="w-1/2 bg-chateau-green-500  p-5 rounded">
         <SiteSubTitle />
       </div>
     </div>

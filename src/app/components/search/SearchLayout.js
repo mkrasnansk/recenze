@@ -2,17 +2,14 @@
 
 import { cn } from "@/lib/utils";
 import {
-    Dialog,
-    DialogBackdrop,
-    DialogPanel,
-    Menu,
-    MenuItem,
-    MenuItems
+  Dialog,
+  DialogBackdrop,
+  DialogPanel,
+  Menu,
+  MenuItem,
+  MenuItems,
 } from "@headlessui/react";
-import {
-    FunnelIcon,
-    Squares2X2Icon
-} from "@heroicons/react/20/solid";
+import { FunnelIcon, Squares2X2Icon } from "@heroicons/react/20/solid";
 import { XMarkIcon } from "@heroicons/react/24/outline";
 import { AnimatePresence } from "framer-motion";
 import { useState } from "react";
@@ -20,6 +17,7 @@ import { useSelector } from "react-redux";
 import { SearchAddField } from "../home/create/SearchAddField";
 import { StaticSizeSpinner } from "../SpinnerDefault";
 import { SearchItem } from "./SearchItem";
+import { categoryFromId } from "../assets/converting";
 
 const sortOptions = [
   { name: "Most Popular", href: "#", current: true },
@@ -34,6 +32,7 @@ export default function SearchLayout() {
   const [mobileFiltersOpen, setMobileFiltersOpen] = useState(false);
   const [searching, setSearching] = useState(false);
 
+  const search = useSelector((state) => state.createRecenze.searching);
   const searchDataReviews = useSelector(
     (state) => state.createRecenze.searchDataReviews
   );
@@ -91,8 +90,8 @@ export default function SearchLayout() {
           </div>
         </Dialog>
 
-        <main className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-          <div className="pt-24">
+        <main className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 py-10 ">
+          <div className="">
             <SearchAddField />
           </div>
           <div className="flex items-baseline justify-between border-b border-gray-200 pb-6 ">
@@ -154,7 +153,7 @@ export default function SearchLayout() {
             </div>
           </div>
 
-          <section aria-labelledby="products-heading" className="pb-24 pt-6">
+          <section aria-labelledby="products-heading" className=" pt-6">
             <h2 id="products-heading" className="sr-only">
               Products
             </h2>
@@ -174,7 +173,9 @@ export default function SearchLayout() {
                     >
                       <div className="">{category.name}</div>
                       <div className="">
-                        {!!activeCategory ? activeCategory : "-"}
+                        {!!activeCategory
+                          ? categoryFromId(activeCategory)
+                          : "-"}
                       </div>
                     </li>
                   ))}
@@ -182,21 +183,17 @@ export default function SearchLayout() {
               </form>
 
               {/* Product grid */}
-              <div className="lg:col-span-3">
-                <div className="relative  my-5 flex flex-col justify-center gap-2">
+              <div className="lg:col-span-3 h-[400px] overflow-y-scroll">
+                <div className="relative  my-5 mx-2 flex flex-col justify-center items-center gap-2 ">
                   <AnimatePresence initial={false} mode={"sync"}>
-                    {searchFieldText !== "" && searching ? (
+                    {searchFieldText !== "" && search ? (
                       <div className="absolute">
                         <StaticSizeSpinner />
                       </div>
                     ) : !!searchDataReviews.length ? (
                       searchDataReviews.map((item, index) => {
                         return (
-                          <SearchItem
-                            key={index}
-                            post={item}
-                            index={index}
-                          />
+                          <SearchItem key={index} post={item} index={index} />
                         );
                       })
                     ) : (

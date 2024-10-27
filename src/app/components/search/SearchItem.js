@@ -13,7 +13,7 @@ export const SearchItem = ({ post, index }) => {
       exit={{ opacity: 0 }}
       transition={{ duration: 0.4, delay: delayNum, ease: "easeInOut" }}
       key={index}
-      className="relative bg-zinc-50 p-6  border flex flex-row gap-4"
+      className="relative bg-zinc-50 p-6 w-full  border flex flex-row gap-4"
     >
       <div className="relative w-[50px] min-w-[50px]  h-[50px] overflow-hidden rounded ">
         {!!post.imagesrc ? (

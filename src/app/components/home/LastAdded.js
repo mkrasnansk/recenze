@@ -41,22 +41,17 @@ export const LastAdded = () => {
     return;
   }
 
-  console.log(recenze);
-  console.log(category);
-
   return (
-    <div className="w-full px-10">
-      <div className="mt-16 space-y-20 lg:mt-20 lg:space-y-20 w-full flex justify-center ">
-        <div className="flex flex-col lg:flex-row lg:flex-wrap gap-3 w-full lg:w-3/4 justify-center">
-          <div className=" w-full">
-            <h3 className="text-xl font-bold text-zinc-600  text-center bg">
-              {t("home.lastAddTitle")}
-            </h3>
-          </div>
-          <AnimatePresence initial={false} mode={"sync"}>
-            {calllistCards()}
-          </AnimatePresence>
-        </div>
+    <div className="  flex flex-col   mt-10 pb-4  bg-zinc-50  rounded  ">
+      <div className=" ">
+        <h3 className="text-4xl my-5 font-bold text-zinc-600  text-center ">
+          {t("home.lastAddTitle")}
+        </h3>
+      </div>
+      <div className="flex flex-row w-full  gap-5 px-5 justify-center">
+        <AnimatePresence initial={false} mode={"sync"}>
+          {calllistCards()}
+        </AnimatePresence>
       </div>
     </div>
   );

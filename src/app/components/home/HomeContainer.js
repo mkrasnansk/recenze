@@ -10,10 +10,10 @@ export default function HomeContainer() {
       <div>
         <TitlePage />
       </div>
-      <div className="w-11/12 mx-2 lg:w-2/3">
+      <div className="w-11/12 lg:w-2/3">
         <SearchLayout />
       </div>
-      <div>
+      <div >
         <LastAdded />
       </div>
     </div>

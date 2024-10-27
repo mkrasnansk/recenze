@@ -11,9 +11,9 @@ export const LastAddedItem = ({ post, index }) => {
       exit={{ opacity: 0 }}
       transition={{ duration: 0.4, ease: "easeInOut" }}
       key={index}
-      className="relative bg-zinc-50 p-6 rounded-3xl  flex flex-col gap-8 lg:flex-row lg:w-[450px]"
+      className="relative bg-zinc-100 p-6 rounded  flex flex-col gap-8 lg:flex-row lg:w-[400px] h-auto"
     >
-      <div className="relative w-[200px] lg:shrink-0 rounded-3xl overflow-hidden ">
+      <div className="relative w-[180px] h-[180px] lg:shrink-0 rounded overflow-hidden ">
         {!!post.imagesrc ? (
           <Image
             src={post.imagesrc}
@@ -21,47 +21,47 @@ export const LastAddedItem = ({ post, index }) => {
             width={0}
             height={0}
             sizes="100vw"
-            style={{ width: "auto", height: "200px" }}
+            style={{ width: "auto", height: "180px" }}
             className="absolute top-0 filter saturate-50  hover:saturate-0 transition delay-100 ease-out  "
           />
         ) : (
-          <div className="w-[200px] h-[200px] bg-zinc-200 flex items-center justify-center ">
+          <div className="w-[180px] h-[180px] bg-zinc-200 flex items-center justify-center ">
             <PhotoIcon className="size-8 text-zinc-300" />
           </div>
         )}
 
-        <div className="absolute inset-0 rounded-xl ring-1 ring-inset ring-gray-900/10" />
+        <div className="absolute inset-0 rounded ring-1 ring-inset ring-zinc-900/10" />
       </div>
-      <div>
-        <div className="flex items-center gap-x-4 text-xs">
-          <div className="text-gray-500">
-            {new Date(post.created).toLocaleDateString()}{" "}
-            {new Date(post.created).toLocaleTimeString()}
+      <div className=" flex flex-col justify-between gap-2">
+        <div className=" flex flex-col  gap-1">
+          <div className="flex items-center gap-x-4 text-xs">
+            <div className="text-zinc-400">
+              {new Date(post.created).toLocaleDateString()}{" "}
+              {new Date(post.created).toLocaleTimeString()}
+            </div>
+          </div>
+          <div className="group relative max-w-xl">
+            <h3 className=" text-lg font-semibold leading-6 text-zinc-600 group-hover:text-zinc-800">
+              <a href={"#"}>
+                <span className="absolute inset-0" />
+                {post.title}
+              </a>
+            </h3>
+            <p className=" text-sm leading-6 text-zinc-600">{post.subtitle}</p>
           </div>
         </div>
-        <div className="group relative max-w-xl">
-          <h3 className="mt-3 text-lg font-semibold leading-6 text-gray-900 group-hover:text-gray-600">
-            <a href={"#"}>
-              <span className="absolute inset-0" />
-              {post.title}
-            </a>
-          </h3>
-          <p className="mt-5 text-sm leading-6 text-gray-600">
-            {post.subtitle}
-          </p>
-        </div>
-        <div className="mt-6 flex border-t border-gray-900/5 pt-6">
-          <div className="relative flex items-center gap-x-4">
-            <UserIcon className="size-14 bg-zinc-100 text-zinc-400 p-2 rounded-full" />
+        <div className=" flex justify-center border-t pt-4 border-zinc-900/5 ">
+          <div className="relative flex flex-col justify-center items-center">
+            <UserIcon className="size-8 bg-zinc-200 text-zinc-400 p-2 rounded-full" />
 
             <div className="text-sm leading-6">
-              <p className="font-semibold text-gray-900">
+              <p className="font-semibold text-zinc-600">
                 <a href={"#"}>
                   <span className="absolute inset-0" />
                   {post.firstname} {post.lastname}
                 </a>
               </p>
-              <p className="text-gray-600">{post.userrole}</p>
+              <p className="text-zinc-400">{post.userrole}</p>
             </div>
           </div>
         </div>
