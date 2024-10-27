@@ -10,7 +10,7 @@ export const CategoriesListChoise = ({ categories }) => {
     dispatch(handleSetActiveCategory(id));
   };
   return (
-    <>
+    <div className=" flex flex-wrap 2xl:w-8/12 justify-center gap-2">
       {categories.map((item, idx) => {
         return (
           <motion.div
@@ -18,25 +18,25 @@ export const CategoriesListChoise = ({ categories }) => {
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}
             transition={{ duration: 0.4, ease: "easeInOut" }}
-            key={item.id}
-            className="bg-zinc-50 h-[250px] w-[250px] rounded-md relative cursor-pointer overflow-hidden flex justify-center items-center text-zinc-50 hover:text-chateau-green-300  transition delay-100 ease-out"
+            key={idx}
+            className="bg-zinc-50 min-h-[150px] min-w-[150px] lg:min-h-[250px] lg:min-w-[250px] rounded-md relative cursor-pointer overflow-hidden flex justify-center items-center text-zinc-50 hover:text-chateau-green-300  transition delay-100 ease-out"
             onClick={() => handleSetCategory(item.idCategory)}
           >
             <Image
               src={item.imgSrc}
               alt={item.title}
-              width={0}
-              height={0}
-              sizes="100vw"
-              style={{ width: "auto", height: "250px" }}
-              className="absolute top-0 filter saturate-50  hover:saturate-0 transition delay-100 ease-out  "
+              width={250}
+              height={250}
+              objectFit="contain"
+              style={{ objectFit: "cover", width: "auto", height: "250px" }}
+              className="absolute top-0  brightness-[0.5] contrast-[1] hover:brightness-[1] hover:saturate-0 transition delay-100 ease-out  "
             />
-            <div className="  absolute  text-4xl  font-semibold  drop-shadow-[0_1.2px_1.2px_rgba(0,0,0,0.8)]  ">
+            <div className="  absolute  lg:text-4xl  font-semibold  drop-shadow-[0_1.2px_1.2px_rgba(0,0,0,0.8)]  ">
               {item.title}
             </div>
           </motion.div>
         );
       })}
-    </>
+    </div>
   );
 };

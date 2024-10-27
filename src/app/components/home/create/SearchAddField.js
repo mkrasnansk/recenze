@@ -9,17 +9,26 @@ import {
   MagnifyingGlassIcon,
   PlusIcon,
 } from "@heroicons/react/24/outline";
-import React, { useState } from "react";
-import { useDispatch } from "react-redux";
+import React, { useCallback, useState } from "react";
+import { useDispatch, useSelector } from "react-redux";
 import { ModalAdding } from "./ModalAdding";
 import { handleSetAddingField } from "@/store/features/createRecenze/createRecenzeSlice";
 import { cn } from "@/lib/utils";
+import { searchReviews } from "@/actions/db/getRecenze";
+import { StaticSizeSpinner } from "../../SpinnerDefault";
+import { AnimatePresence } from "framer-motion";
+import { LastAddedItem } from "../LastAddedItem";
 
-export const Adding = () => {
+export const SearchAddField = () => {
   const t = useI18n();
   const dispatch = useDispatch();
   const [field, setField] = useState("");
+  const [searching, setSearching] = useState(false);
   const [warnfield, setWarnfield] = useState(false);
+  const [searchDataReviews, setSearchDataReviews] = useState([]);
+  const createSearchField = useSelector(
+    (state) => state.createRecenze.addingField
+  );
 
   const handleClick = () => {
     if (field === "") {
@@ -37,14 +46,32 @@ export const Adding = () => {
     dispatch(handleOpenModal(true));
   };
 
+  const loadingReviews = (text) => {
+    searchReviews(text).then((res) => {
+      console.log(res, "loading res");
+      setSearchDataReviews(res);
+      setSearching(false);
+    });
+  };
+
   const handleChangeAdding = (e) => {
     setWarnfield(e.target.value !== "" ? false : true);
     setField(e.target.value);
     dispatch(handleSetAddingField(e.target.value));
+    if (e.target.value === "") {
+      return;
+    } else {
+      setSearching(true);
+      setTimeout(() => {
+        loadingReviews(e.target.value);
+        clearTimeout(this);
+      }, 1000);
+      return;
+    }
   };
 
   return (
-    <div className="my-8 ">
+    <div className="my-8 w-full">
       <div
         className={cn(
           "mt-2 flex rounded-xl shadow shadow-zinc-300 ",
@@ -58,6 +85,7 @@ export const Adding = () => {
             value={field}
             onChange={handleChangeAdding}
             type="text"
+            autoComplete="off"
             placeholder={t("create.addPlaceholder")}
             className={cn(
               "block w-full rounded-none  rounded-l-xl  py-5 pl-5 text-zinc-700 placeholder:text-zinc-400   sm:leading-6 focus-visible:outline-none  focus-visible:ring-0"
@@ -81,6 +109,21 @@ export const Adding = () => {
             />
           )}
         </button>
+      </div>
+      <div className="relative w-full my-5 flex justify-center gap-2">
+        <AnimatePresence initial={false} mode={"sync"}>
+          {createSearchField !== "" && searching ? (
+            <div className="absolute">
+              <StaticSizeSpinner />
+            </div>
+          ) : !!searchDataReviews.length ? (
+            searchDataReviews.map((item, index) => {
+              return <LastAddedItem key={index} post={item} index={index} />;
+            })
+          ) : (
+            ""
+          )}
+        </AnimatePresence>
       </div>
     </div>
   );

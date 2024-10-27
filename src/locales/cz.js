@@ -15,10 +15,29 @@ const cz = {
     topSubTitle:
       "Každý z nás může přispět k lepšímu světu. I malý skutek má velkou sílu, když ho udělá dost lidí. Zapojte se a pomozte vašemu okolí. Společně můžeme dosáhnout více a vytvořit krásnější a příjemnější místo pro život.",
     lastAddTitle: "Naposledy přidáno",
+    subtitle: {
+      kazdy: "Každý",
+      znas: "z nás",
+      moze: "může",
+      prispiet: "přispět",
+      klepsiemu: "k lepšímu světu.",
+      ajMaly: "I malý skutek",
+      ma: "má",
+      valkuSilu: "velkou sílu,",
+      dostLudi: "když ho udělá dost lidí.",
+      zapojteSa: "Zapojte se a to",
+      a: "a",
+      pomozeOkoliu: "pomůže vašemu okolí.",
+      spolocneMozeme: "Společně můžeme",
+      dosiahnut: "dosáhnout více",
+      vytvoritKrajsie: "vytvořit krásnější",
+      prijemnejsie: "příjemnější",
+      miestoPre: "místo pro život.",
+    },
   },
   create: {
     add: "Pridat recenzi!",
-    addPlaceholder: "Pridat recenzi",
+    addPlaceholder: "Pridat / hledat recenzi",
   },
 };
 

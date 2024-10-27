@@ -1,28 +1,16 @@
 "use client";
-import React from "react";
-import { currencies } from "./assets/currencies";
-import { navigation } from "./assets/navigation";
-import {
-  Popover,
-  PopoverButton,
-  PopoverGroup,
-  PopoverPanel,
-} from "@headlessui/react";
-import { ChevronDownIcon } from "@heroicons/react/20/solid";
+import { useI18n } from "@/locales/client";
 import {
   Bars3Icon,
   MagnifyingGlassIcon,
   QuestionMarkCircleIcon,
-  ShoppingBagIcon,
-  UserIcon,
 } from "@heroicons/react/24/outline";
-import ThemeToggler from "../buttons/ThemeToggler";
+import Image from "next/image";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { useI18n } from "@/locales/client";
-import Image from "next/image";
-import logo from "/assets/logo.svg";
 import DropdownMenu from "../DropdownMenu";
+import logo from "/assets/logo.svg";
+import { SiteTitle } from "../SiteTitle";
 
 export const StandardMenu = ({ open, setOpen }) => {
   const t = useI18n();
@@ -85,15 +73,11 @@ export const StandardMenu = ({ open, setOpen }) => {
                 {/* Logo (lg-) */}
                 <a href="#" className="lg:hidden">
                   <span className="sr-only">Your Company</span>
-                  <img
-                    alt=""
-                    src="https://tailwindui.com/plus/img/logos/mark.svg?color=indigo&shade=600"
-                    className="h-8 w-auto"
-                  />
+                  <SiteTitle />
                 </a>
 
                 <div className="flex flex-1 items-center justify-end">
-                  {path !== "/search" ? (
+                  {/* {path !== "/search" ? (
                     <Link
                       href="/search"
                       className="hidden text-sm font-medium text-gray-700 hover:text-gray-800 lg:block"
@@ -107,7 +91,7 @@ export const StandardMenu = ({ open, setOpen }) => {
                     >
                       {t("create.add")}
                     </Link>
-                  )}
+                  )} */}
 
                   <div className="flex items-center lg:ml-8">
                     {/* Help */}

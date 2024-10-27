@@ -11,7 +11,7 @@ export default function MainLayout({ params: { locale }, children }) {
         <ReduxProvider>
           <ModalWraper>
             <TopBar />
-            <div className="min-h-full h-fit w-full flex  bg-zinc-100  justify-center text-zinc-700 pb-10">
+            <div className="min-h-full h-fit    bg-zinc-100   text-zinc-700 pb-10">
               {children}
             </div>
           </ModalWraper>

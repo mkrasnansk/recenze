@@ -2,6 +2,7 @@ import { createSlice } from "@reduxjs/toolkit";
 
 const initialState = {
   active: null,
+  categories: [],
 };
 
 export const categorySlice = createSlice({
@@ -11,9 +12,13 @@ export const categorySlice = createSlice({
     handleSetActiveCategory: (state, action) => {
       state.active = action.payload;
     },
+    handleSetCategories: (state, action) => {
+      state.categories = action.payload;
+    },
   },
 });
 
-export const { handleSetActiveCategory } = categorySlice.actions;
+export const { handleSetActiveCategory, handleSetCategories } =
+  categorySlice.actions;
 
 export default categorySlice.reducer;

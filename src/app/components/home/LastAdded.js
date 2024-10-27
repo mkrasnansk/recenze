@@ -1,12 +1,15 @@
 "use client";
 import { useI18n } from "@/locales/client";
-import { useCallback } from "react";
-import { useSelector } from "react-redux";
+import { useCallback, useEffect } from "react";
+import { useDispatch, useSelector } from "react-redux";
 import { LastAddedItem } from "./LastAddedItem";
 import { AnimatePresence } from "framer-motion";
+import { getRecenze } from "@/actions/db/getRecenze";
+import { handleAddRecenze } from "@/store/features/recenze/recenzeSlice";
 
 export const LastAdded = () => {
   const t = useI18n();
+  const dispatch = useDispatch();
   const recenze = useSelector((state) => state.recenze);
   const category = useSelector((state) => state.category.active);
 
@@ -22,6 +25,17 @@ export const LastAdded = () => {
       ));
     }
   }, [category, recenze]);
+
+  useEffect(() => {
+    getRecenze()
+      .then((res) => {
+        console.log(res);
+        dispatch(handleAddRecenze(res));
+      })
+      .catch((e) => {
+        console.log(e, "errrrrrr");
+      });
+  }, []);
 
   if (!recenze.list.length) {
     return;
