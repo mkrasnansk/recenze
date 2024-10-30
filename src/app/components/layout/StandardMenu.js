@@ -21,7 +21,7 @@ export const StandardMenu = ({ open, setOpen }) => {
     <header className="relative">
       <nav aria-label="Top">
         {/* Secondary navigation */}
-        <div className="bg-zinc-200">
+        <div className="bg-neutral-200">
           <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
             <div className="border-b border-gray-200">
               <div className="flex h-28 items-center justify-between">

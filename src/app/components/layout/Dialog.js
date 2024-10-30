@@ -33,13 +33,13 @@ const DialogContent = React.forwardRef(
         <DialogPrimitive.Content
           ref={ref}
           className={cn(
-            "relative z-50 min-w-64 min-h-28 gap-4 bg-zinc-100 p-6 shadow-lg overflow-auto rounded duration-200 data-[state=open]:animate-in data-[state=closed]:animate-out data-[state=closed]:fade-out-0 data-[state=open]:fade-in-0 text-zinc-700",
+            "relative z-50 min-w-64 min-h-28 gap-4 bg-neutral-100 p-6 shadow-lg overflow-auto rounded duration-200 data-[state=open]:animate-in data-[state=closed]:animate-out data-[state=closed]:fade-out-0 data-[state=open]:fade-in-0 text-neutral-700",
             className
           )}
           {...props}
         >
           {children}
-          <DialogPrimitive.Close className="absolute right-4 top-4 rounded-sm opacity-70 transition-opacity disabled:pointer-events-none data-[state=open]:bg-accent data-[state=open]:text-zinc-600">
+          <DialogPrimitive.Close className="absolute right-4 top-4 rounded-sm opacity-70 transition-opacity disabled:pointer-events-none data-[state=open]:bg-accent data-[state=open]:text-neutral-600">
             <Cross2Icon className="size-5" />
             <span className="sr-only">Close</span>
           </DialogPrimitive.Close>
@@ -87,7 +87,7 @@ DialogTitle.displayName = DialogPrimitive.Title.displayName;
 const DialogDescription = React.forwardRef(({ className, ...props }, ref) => (
   <DialogPrimitive.Description
     ref={ref}
-    className={cn("text-sm text-zinc-600", className)}
+    className={cn("text-sm text-neutral-600", className)}
     {...props}
   />
 ));

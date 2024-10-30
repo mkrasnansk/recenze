@@ -11,7 +11,7 @@ export default function DropdownMenu() {
   return (
     <Menu as="div" className="relative inline-block text-left">
       <div>
-        <MenuButton className="flex items-center rounded-full  text-zinc-400 hover:text-gray-600 ">
+        <MenuButton className="flex items-center rounded-full  text-neutral-400 hover:text-gray-600 ">
           <span className="sr-only">Open options</span>
           <UserIcon aria-hidden="true" className="h-6 w-6" />
         </MenuButton>

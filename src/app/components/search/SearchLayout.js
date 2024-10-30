@@ -18,12 +18,12 @@ export default function SearchLayout() {
   );
 
   return (
-    <div className="bg-zinc-300  relative ">
-      <div className="absolute text-zinc-50 top-0 lg:top-1 left-2 uppercase text-xl ">
+    <div className="bg-neutral-300  relative ">
+      <div className="absolute text-neutral-50 top-0 lg:top-1 left-2 uppercase text-xl ">
         {searchFieldText !== "" ? searchFieldText : "Vyhladavanie"}
       </div>
       <div className="absolute flex justify-center items-center  w-full">
-        <div className="text-zinc-50 top-1 uppercase text-xl ">
+        <div className="text-neutral-50 top-1 uppercase text-xl ">
           {!!activeCategory ? categoryFromId(activeCategory) : "-"}
         </div>
       </div>
@@ -31,7 +31,7 @@ export default function SearchLayout() {
         <div className="text-end">
           <button
             type="button"
-            className=" p-2 text-zinc-500 hover:text-zinc-500 "
+            className=" p-2 text-neutral-500 hover:text-neutral-500 "
           >
             <Squares2X2Icon aria-hidden="true" className="h-5 w-5" />
           </button>

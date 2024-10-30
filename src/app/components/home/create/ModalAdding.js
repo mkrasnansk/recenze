@@ -66,7 +66,7 @@ export const ModalAdding = () => {
       <div className="text-lg text-red-400">{t(errorsCall())}</div>
       <div className="p-5 flex flex-col gap-4">
         <div>
-          <h3 className="text-xl font-bold text-zinc-600 mb-3">
+          <h3 className="text-xl font-bold text-neutral-600 mb-3">
             {t("create.addPlaceholder")}
           </h3>
         </div>
@@ -79,7 +79,7 @@ export const ModalAdding = () => {
               return (
                 <div>
                   <div className="mb-1 text-sm text-texts-basic-dim font-normal ">
-                    <label className="text-zinc-500">
+                    <label className="text-neutral-500">
                       Konkretny nadpis recenzie
                     </label>
                   </div>
@@ -102,7 +102,7 @@ export const ModalAdding = () => {
         </div>
         <div>
           <div className="mb-1 text-sm text-texts-basic-dim font-normal ">
-            <label className="text-zinc-500">Opis</label>
+            <label className="text-neutral-500">Opis</label>
           </div>
           <textarea
             className={cn(
@@ -119,7 +119,7 @@ export const ModalAdding = () => {
         </div>
         <div>
           <div className="mb-1 text-sm text-texts-basic-dim font-normal ">
-            <label className="text-zinc-500">Produkt / Sluzba</label>
+            <label className="text-neutral-500">Produkt / Sluzba</label>
           </div>
           <input
             className={cn(
@@ -135,7 +135,7 @@ export const ModalAdding = () => {
         </div>
         <div>
           <div className="mb-1 text-sm text-texts-basic-dim font-normal ">
-            <label className="text-zinc-500">Vloz link</label>
+            <label className="text-neutral-500">Vloz link</label>
           </div>
           <input
             className={cn(
@@ -156,7 +156,7 @@ export const ModalAdding = () => {
           <div>
             <button
               aria-label="btn"
-              className="bg-zinc-50 flex items-center gap-2 outline-none disabled:cursor-not-allowed border  border-zinc-200 rounded p-2 text-zinc-500 font-semibold text-nowrap "
+              className="bg-neutral-50 flex items-center gap-2 outline-none disabled:cursor-not-allowed border  border-neutral-200 rounded p-2 text-neutral-500 font-semibold text-nowrap "
               name="submit"
               type="submit"
               value="button"

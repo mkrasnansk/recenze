@@ -71,7 +71,7 @@ export const ButtonUploadImage = ({ base64, set }) => {
               />
             )}
             {!imageProps?.name && (
-              <div className="absolute p-2 rounded-full bg-zinc-50 opacity-80 transform -translate-x-1/2 -translate-y-1/2 top-1/2 left-1/2 ">
+              <div className="absolute p-2 rounded-full bg-neutral-50 opacity-80 transform -translate-x-1/2 -translate-y-1/2 top-1/2 left-1/2 ">
                 <TrashIcon
                   className="size-5 cursor-pointer text-icons-basic-intense z-40 "
                   onClick={handleClearImage}
@@ -101,7 +101,7 @@ export const ButtonUploadImage = ({ base64, set }) => {
           <ButtonIcon
             type="button"
             icon="CameraIcon"
-            className="p-2 font-semibold border rounded border-zinc-200 text-zinc-500 text-nowrap  bg-zinc-50 px-4"
+            className="p-2 font-semibold border rounded border-neutral-200 text-neutral-500 text-nowrap  bg-neutral-50 px-4"
             press={() => fileRef.current.click()}
           >
             <div className="text-nowrap">{t("uploadImg")}</div>

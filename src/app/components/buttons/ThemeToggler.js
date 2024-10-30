@@ -23,14 +23,14 @@ const ThemeToggler = () => {
         checked={mounted}
         onChange={handleToggleTheme}
         className={cn(
-          "bg-zinc-800",
+          "bg-neutral-800",
           "relative inline-flex h-6 w-11 flex-shrink-0 rounded-full border-2 border-transparent transition-colors duration-200 ease-in-out focus:outline-none "
         )}
       >
         <span
           className={cn(
             mounted ? "translate-x-5" : "translate-x-0 ",
-            "pointer-events-none relative inline-block  h-5 w-5 transform rounded-full bg-zinc-500 shadow ring-0 transition duration-200 ease-in-out"
+            "pointer-events-none relative inline-block  h-5 w-5 transform rounded-full bg-neutral-500 shadow ring-0 transition duration-200 ease-in-out"
           )}
         >
           <span
@@ -42,7 +42,7 @@ const ThemeToggler = () => {
             )}
           >
             <span>
-              <MoonIcon className="size-3 cursor-pointer text-zinc-50 " />
+              <MoonIcon className="size-3 cursor-pointer text-neutral-50 " />
             </span>
           </span>
           <span
@@ -54,7 +54,7 @@ const ThemeToggler = () => {
             )}
             aria-hidden="true"
           >
-            <SunIcon className="size-3 cursor-pointer text-zinc-50" />
+            <SunIcon className="size-3 cursor-pointer text-neutral-50" />
           </span>
         </span>
       </Switch>

@@ -45,11 +45,11 @@ const variant3 = {
 export const SiteSubTitle = () => {
   const t = useI18n();
   return (
-    // <p className="mt-4 text-3xl lg:text-4xl font-semibold  text-zinc-400     ">
+    // <p className="mt-4 text-3xl lg:text-4xl font-semibold  text-neutral-400     ">
     //   {/* {t("home.topSubTitle")} */}
 
     // </p>
-    <div className="my-10 text-xl lg:text-3xl font-semibold  text-zinc-300 flex flex-wrap gap-1 lg:gap-3 justify-center ">
+    <div className="my-10 text-xl lg:text-3xl font-semibold  text-neutral-300 flex flex-wrap gap-1 lg:gap-3 justify-center ">
       {/* <AnimatePresence initial={false} mode={"sync"}> */}
       <motion.div
         //1

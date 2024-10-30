@@ -20,7 +20,7 @@ export const CategoriesListChoise = ({ categories }) => {
             exit={{ opacity: 0 }}
             transition={{ duration: 0.4, ease: "easeInOut" }}
             key={idx}
-            className="bg-zinc-50 min-h-[90px] min-w-[90px] lg:min-h-[135px] lg:min-w-[135px] rounded-md relative cursor-pointer overflow-hidden flex justify-center items-center text-zinc-50 hover:text-chateau-green-300  transition delay-100 ease-out"
+            className="bg-neutral-50 min-h-[90px] min-w-[90px] lg:min-h-[135px] lg:min-w-[135px] rounded-md relative cursor-pointer overflow-hidden flex justify-center items-center text-neutral-50 hover:text-chateau-green-300  transition delay-100 ease-out"
             onClick={() => handleSetCategory(item.idCategory)}
           >
             <ImageWrapper h={135} w={135} src={item.imgSrc} alt={item.title} />

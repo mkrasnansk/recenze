@@ -5,6 +5,8 @@ import { AnimatePresence } from "framer-motion";
 import { useCallback, useEffect, useState } from "react";
 import { useSelector } from "react-redux";
 import { LastAddedItem } from "./LastAddedItem";
+import { BeforeLastAddedItem } from "./BeforeLastAddedItem";
+import { AfterLastAddedItem } from "./AfterLastAddedItem";
 
 export const LastAdded = () => {
   const t = useI18n();
@@ -33,15 +35,17 @@ export const LastAdded = () => {
   }
 
   return (
-    <div className="bg-zinc-200 xl:h-[300px] relative overflow-hidden py-8">
-      <div className="absolute text-zinc-400 uppercase top-0 lg:top-auto lg:bottom-1 left-2 text-xl ">
+    <div className=" relative overflow-hidden py-8">
+      <div className="absolute text-neutral-400 uppercase top-0 lg:top-auto lg:bottom-1 left-2 text-xl ">
         {t("home.lastAddTitle")}
       </div>
       <div className="  flex flex-col rounded  ">
         <div className="flex flex-wrap w-full  gap-5 px-5 justify-center">
+          <BeforeLastAddedItem />
           <AnimatePresence initial={false} mode={"sync"}>
             {calllistCards()}
           </AnimatePresence>
+          <AfterLastAddedItem />
         </div>
       </div>
     </div>

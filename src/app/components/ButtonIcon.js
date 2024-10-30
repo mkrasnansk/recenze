@@ -27,7 +27,7 @@ export const ButtonIcon = ({
       onClick={press}
       disabled={disabled}
       className={cn(
-        "flex items-center gap-2 outline-none disabled:cursor-not-allowed text-zinc-500",
+        "flex items-center gap-2 outline-none disabled:cursor-not-allowed text-neutral-500",
         className
       )}
     >

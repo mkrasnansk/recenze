@@ -160,8 +160,8 @@ export const CategoriesContainer = () => {
   }
 
   return (
-    <div className="bg-zinc-300  relative overflow-hidden py-10">
-      <div className="absolute text-zinc-50 top-0 lg:top-1 left-2 text-xl ">
+    <div className="bg-neutral-300  relative overflow-hidden py-10">
+      <div className="absolute text-neutral-50 top-0 lg:top-1 left-2 text-xl ">
         CATEGORIE
       </div>
       <AnimatePresence initial={false} mode={"sync"}>
@@ -177,7 +177,7 @@ export const CategoriesContainer = () => {
                 exit={{ opacity: 0 }}
                 transition={{ duration: 0.4, ease: "easeInOut" }}
                 key={5454}
-                className="bg-zinc-50  w-[200px] h-[200px] lg:w-[250px] lg:h-[250px] rounded-md relative cursor-pointer overflow-hidden flex justify-center items-center text-zinc-50 hover:text-chateau-green-300  transition delay-100 ease-out"
+                className="bg-neutral-50  w-[200px] h-[200px] lg:w-[250px] lg:h-[250px] rounded-md relative cursor-pointer overflow-hidden flex justify-center items-center text-neutral-50 hover:text-chateau-green-300  transition delay-100 ease-out"
               >
                 <ImageWrapper
                   layout="responsive"

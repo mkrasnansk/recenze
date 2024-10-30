@@ -77,7 +77,7 @@ export const SearchAddField = () => {
     <div className="my-8 w-full">
       <div
         className={cn(
-          "mt-2 flex rounded border border-zinc-200 ",
+          "mt-2 flex rounded border border-neutral-200 ",
           warnfield ? "border border-red-300" : ""
         )}
       >
@@ -91,7 +91,7 @@ export const SearchAddField = () => {
             autoComplete="off"
             placeholder={t("create.addPlaceholder")}
             className={cn(
-              "block w-full rounded-none  rounded-l-xl  py-5 pl-5 text-zinc-700 placeholder:text-zinc-400   sm:leading-6 focus-visible:outline-none  focus-visible:ring-0"
+              "block w-full rounded-none  rounded-l-xl  py-5 pl-5 text-neutral-700 placeholder:text-neutral-400   sm:leading-6 focus-visible:outline-none  focus-visible:ring-0"
             )}
           />
         </div>
@@ -99,7 +99,7 @@ export const SearchAddField = () => {
           disabled={warnfield}
           type="button"
           className={cn(
-            "relative -ml-px inline-flex items-center gap-x-1.5 rounded-r px-3 py-2 font-semibold bg-zinc-200  text-zinc-900 0 hover:bg-zinc-100 disabled:cursor-not-allowed"
+            "relative -ml-px inline-flex items-center gap-x-1.5 rounded-r px-3 py-2 font-semibold bg-neutral-200  text-neutral-900 0 hover:bg-neutral-100 disabled:cursor-not-allowed"
           )}
           onClick={handleClick}
         >
@@ -108,7 +108,7 @@ export const SearchAddField = () => {
           ) : (
             <PlusIcon
               aria-hidden="true"
-              className="size-7  mx-5 text-zinc-700"
+              className="size-7  mx-5 text-neutral-700"
             />
           )}
         </button>
