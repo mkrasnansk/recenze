@@ -2,6 +2,7 @@ import { PhotoIcon, UserIcon } from "@heroicons/react/24/outline";
 import Image from "next/image";
 import React from "react";
 import { motion } from "framer-motion";
+import { ImageWrapper } from "../ImageWrapper";
 
 export const LastAddedItem = ({ post, index }) => {
   return (
@@ -15,13 +16,11 @@ export const LastAddedItem = ({ post, index }) => {
     >
       <div className="relative w-[180px] h-[180px] lg:shrink-0 rounded overflow-hidden ">
         {!!post.imagesrc ? (
-          <Image
+          <ImageWrapper
             src={post.imagesrc}
             alt={post.subtitle}
-            width={0}
-            height={0}
-            sizes="100vw"
-            style={{  height: "180px" }}
+            h={180}
+            w={180}
             className="absolute top-0 filter saturate-50  hover:saturate-0 transition delay-100 ease-out  "
           />
         ) : (

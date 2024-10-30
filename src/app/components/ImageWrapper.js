@@ -1,8 +1,7 @@
 import Image from "next/image";
-import React, { useState } from "react";
-import { StaticSizeSpinner } from "./SpinnerDefault";
 import placeholder from "/assets/image/image.png";
-export const ImageWrapper = ({ src, alt, w = 150, h = 150 }) => {
+import { cn } from "@/lib/utils";
+export const ImageWrapper = ({ src, alt, w = 150, h = 150, classname }) => {
   return (
     <>
       <Image
@@ -10,12 +9,18 @@ export const ImageWrapper = ({ src, alt, w = 150, h = 150 }) => {
         alt={alt}
         width={w}
         height={h}
-        priorit={true}
-        objectFit="cover"
+        // layout="responsive"
+        // sizes="(max-width: 768px) 100vw,
+        //       (max-width: 1200px) 50vw,
+        //       33vw"
         // quality={50}
-        loading="lazy"
-        style={{ height: `${h}px` }}
-        className="absolute top-0  brightness-[0.5] contrast-[1] hover:brightness-[1] hover:saturate-0 transition delay-100 ease-out  "
+        // loading="lazy"
+        // style={{ width: `${w}px`, height: `${h}px` }}
+        // style={{objectFit: 'cover'}}
+        className={cn(
+          "absolute top-0  brightness-[0.5] contrast-[1] hover:brightness-[1] hover:saturate-0 transition delay-100 ease-out aspect-square",
+          classname
+        )}
       />
     </>
   );

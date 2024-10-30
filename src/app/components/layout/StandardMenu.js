@@ -11,6 +11,7 @@ import { usePathname } from "next/navigation";
 import DropdownMenu from "../DropdownMenu";
 import logo from "/assets/logo.svg";
 import { SiteTitle } from "../SiteTitle";
+import { ImageWrapper } from "../ImageWrapper";
 
 export const StandardMenu = ({ open, setOpen }) => {
   const t = useI18n();
@@ -26,10 +27,16 @@ export const StandardMenu = ({ open, setOpen }) => {
               <div className="flex h-28 items-center justify-between">
                 {/* Logo (lg+) */}
 
-                <div className="hidden lg:flex lg:flex-1 lg:items-center ms-2">
+                <div className="hidden lg:flex lg:flex-1 lg:items-center ms-2 ">
                   <a href="#">
                     <span className="sr-only">Your Company</span>
-                    <Image src={logo} alt="logo" width={80} height={80} />
+                    <ImageWrapper
+                      h={80}
+                      w={80}
+                      src={logo}
+                      alt="logo"
+                      classname="max-w-[80px]"
+                    />
                   </a>
                 </div>
 

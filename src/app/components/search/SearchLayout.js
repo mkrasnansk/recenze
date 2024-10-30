@@ -1,37 +1,13 @@
 "use client";
 
-import { cn } from "@/lib/utils";
-import {
-  Dialog,
-  DialogBackdrop,
-  DialogPanel,
-  Menu,
-  MenuItem,
-  MenuItems,
-} from "@headlessui/react";
-import { FunnelIcon, Squares2X2Icon } from "@heroicons/react/20/solid";
-import { XMarkIcon } from "@heroicons/react/24/outline";
+import { Squares2X2Icon } from "@heroicons/react/20/solid";
 import { AnimatePresence } from "framer-motion";
-import { useState } from "react";
 import { useSelector } from "react-redux";
-import { SearchAddField } from "../home/create/SearchAddField";
+import { categoryFromId } from "../assets/converting";
 import { StaticSizeSpinner } from "../SpinnerDefault";
 import { SearchItem } from "./SearchItem";
-import { categoryFromId } from "../assets/converting";
-
-const sortOptions = [
-  { name: "Most Popular", href: "#", current: true },
-  { name: "Best Rating", href: "#", current: false },
-  { name: "Newest", href: "#", current: false },
-  { name: "Price: Low to High", href: "#", current: false },
-  { name: "Price: High to Low", href: "#", current: false },
-];
-const subCategories = [{ name: "Kategoria" }];
 
 export default function SearchLayout() {
-  const [mobileFiltersOpen, setMobileFiltersOpen] = useState(false);
-  const [searching, setSearching] = useState(false);
-
   const search = useSelector((state) => state.createRecenze.searching);
   const searchDataReviews = useSelector(
     (state) => state.createRecenze.searchDataReviews
@@ -63,7 +39,7 @@ export default function SearchLayout() {
       </div>
       <section className=" pt-2 ">
         <div className=" h-[350px] overflow-y-scroll">
-          <div className="relative   mx-2 flex flex-wrap gap-2 justify-center">
+          <div className="relative   mx-2 grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 xxl:grid-cols-4 gap-2 justify-center">
             <AnimatePresence initial={false} mode={"sync"}>
               {searchFieldText !== "" && search ? (
                 <div className="absolute">

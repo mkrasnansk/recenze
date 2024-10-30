@@ -158,7 +158,6 @@ export const CategoriesContainer = () => {
   if (!categories?.length) {
     return;
   }
-  console.log(categories);
 
   return (
     <div className="bg-zinc-300  relative overflow-hidden py-10">
@@ -181,6 +180,10 @@ export const CategoriesContainer = () => {
                 className="bg-zinc-50  w-[200px] h-[200px] lg:w-[250px] lg:h-[250px] rounded-md relative cursor-pointer overflow-hidden flex justify-center items-center text-zinc-50 hover:text-chateau-green-300  transition delay-100 ease-out"
               >
                 <ImageWrapper
+                  layout="responsive"
+                  sizes="(max-width: 768px) 100vw,
+                     (max-width: 1200px) 50vw,
+                     33vw"
                   h={250}
                   w={250}
                   src={categories[activeCategory - 1]?.imgSrc}

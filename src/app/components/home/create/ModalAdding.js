@@ -60,7 +60,6 @@ export const ModalAdding = () => {
   const errorsCall = useCallback(() => {
     return state?.message;
   }, [state]);
-  console.log(createState.addingField, "titletitletitle");
 
   return (
     <form action={onSubmit} control={control}>

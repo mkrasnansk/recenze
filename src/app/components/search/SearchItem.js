@@ -2,6 +2,7 @@ import { PhotoIcon, UserIcon } from "@heroicons/react/24/outline";
 import Image from "next/image";
 import React from "react";
 import { motion } from "framer-motion";
+import { ImageWrapper } from "../ImageWrapper";
 
 export const SearchItem = ({ post, index }) => {
   const delayNum = index * 0.2;
@@ -13,19 +14,16 @@ export const SearchItem = ({ post, index }) => {
       exit={{ opacity: 0 }}
       transition={{ duration: 0.4, delay: delayNum, ease: "easeInOut" }}
       key={index}
-      className="relative bg-zinc-50  w-full md:w-5/12 xl:w-3/12 rounded border "
+      className="relative bg-zinc-50  w-full rounded border "
     >
       <div className="p-2 flex flex-row gap-4">
         <div className="relative w-[50px] min-w-[50px]  h-[50px] overflow-hidden  ">
           {!!post.imagesrc ? (
-            <Image
+            <ImageWrapper
               src={post.imagesrc}
               alt={post.subtitle}
-              width={0}
-              height={0}
-              sizes="100vw"
-              priorit={false}
-              style={{ width: "50px", height: "50px" }}
+              h={0}
+              w={0}
               className="absolute top-0 filter saturate-50  hover:saturate-0 transition delay-100 ease-out  "
             />
           ) : (

@@ -23,7 +23,7 @@ export const CategoriesListChoise = ({ categories }) => {
             className="bg-zinc-50 min-h-[90px] min-w-[90px] lg:min-h-[135px] lg:min-w-[135px] rounded-md relative cursor-pointer overflow-hidden flex justify-center items-center text-zinc-50 hover:text-chateau-green-300  transition delay-100 ease-out"
             onClick={() => handleSetCategory(item.idCategory)}
           >
-            <ImageWrapper src={item.imgSrc} alt={item.title} />
+            <ImageWrapper h={135} w={135} src={item.imgSrc} alt={item.title} />
 
             <div className="  absolute text-sm  lg:text-xl  lg:font-semibold  drop-shadow-[0_1.2px_1.2px_rgba(0,0,0,0.8)]  ">
               {item.title}

@@ -12,8 +12,8 @@ import {
   handleTemplateModal,
 } from "@/store/features/modal/modalSlice";
 import { ExclamationTriangleIcon, PlusIcon } from "@heroicons/react/24/outline";
-import { useState } from "react";
-import { useDispatch } from "react-redux";
+import { useCallback, useEffect, useState } from "react";
+import { useDispatch, useSelector } from "react-redux";
 import { ModalAdding } from "./ModalAdding";
 
 export const SearchAddField = () => {
@@ -21,6 +21,7 @@ export const SearchAddField = () => {
   const dispatch = useDispatch();
   const [field, setField] = useState("");
   const [warnfield, setWarnfield] = useState(false);
+  const category = useSelector((state) => state.category.active);
 
   const handleClick = () => {
     if (field === "") {
@@ -39,8 +40,7 @@ export const SearchAddField = () => {
   };
 
   const loadingReviews = (text) => {
-    searchReviews(text).then((res) => {
-      console.log(res, "loading res");
+    searchReviews(text, category).then((res) => {
       dispatch(handleSetDataReviews(res));
     });
   };
@@ -61,6 +61,17 @@ export const SearchAddField = () => {
       return;
     }
   };
+
+  useEffect(() => {
+    if (field === "") {
+      return;
+    } else {
+      searchReviews(field, category).then((res) => {
+        dispatch(handleSetDataReviews(res));
+      });
+    }
+    console.log("category callback");
+  }, [category]);
 
   return (
     <div className="my-8 w-full">

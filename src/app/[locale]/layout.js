@@ -1,3 +1,4 @@
+"use client";
 import { I18nProviderClient } from "@/locales/client";
 import { ThemeProvider } from "next-themes";
 import { ModalWraper } from "../components/layout/Modal";

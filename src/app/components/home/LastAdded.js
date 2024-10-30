@@ -1,45 +1,34 @@
 "use client";
-import { useI18n } from "@/locales/client";
-import { useCallback, useEffect, useState } from "react";
-import { useDispatch, useSelector } from "react-redux";
-import { LastAddedItem } from "./LastAddedItem";
-import { AnimatePresence, motion } from "framer-motion";
 import { getRecenze } from "@/actions/db/getRecenze";
-import { handleAddRecenze } from "@/store/features/recenze/recenzeSlice";
+import { useI18n } from "@/locales/client";
+import { AnimatePresence } from "framer-motion";
+import { useCallback, useEffect, useState } from "react";
+import { useSelector } from "react-redux";
+import { LastAddedItem } from "./LastAddedItem";
 
 export const LastAdded = () => {
   const t = useI18n();
-  const dispatch = useDispatch();
-  const recenze = useSelector((state) => state.recenze);
   const category = useSelector((state) => state.category.active);
-  const [empty, setEmpty] = useState(true);
+  const [lastReviews, setLastReviews] = useState([]);
 
   const calllistCards = useCallback(() => {
-    if (!!category) {
-      const arr = recenze.list.filter((item) => item.idCategory === category);
-
-      return arr.map((post, idx) => (
-        <LastAddedItem post={post} index={idx} key={idx} />
-      ));
-    } else {
-      return recenze.list.map((post, idx) => (
-        <LastAddedItem post={post} index={idx} key={idx} />
-      ));
-    }
-  }, [category, recenze]);
+    return lastReviews.map((post, idx) => (
+      <LastAddedItem post={post} index={idx} key={idx} />
+    ));
+  }, [category, lastReviews]);
 
   useEffect(() => {
-    getRecenze()
+    getRecenze(category)
       .then((res) => {
-        console.log(res);
-        dispatch(handleAddRecenze(res));
+        setLastReviews(res);
       })
       .catch((e) => {
+        setLastReviews([]);
         console.log(e, "errrrrrr");
       });
-  }, []);
+  }, [category]);
 
-  if (!recenze.list.length) {
+  if (!lastReviews.length) {
     return;
   }
 

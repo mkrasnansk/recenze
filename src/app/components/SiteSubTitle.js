@@ -49,7 +49,7 @@ export const SiteSubTitle = () => {
     //   {/* {t("home.topSubTitle")} */}
 
     // </p>
-    <p className="my-10 text-xl lg:text-3xl font-semibold  text-zinc-300 flex flex-wrap gap-1 lg:gap-3 justify-center ">
+    <div className="my-10 text-xl lg:text-3xl font-semibold  text-zinc-300 flex flex-wrap gap-1 lg:gap-3 justify-center ">
       {/* <AnimatePresence initial={false} mode={"sync"}> */}
       <motion.div
         //1
@@ -118,6 +118,6 @@ export const SiteSubTitle = () => {
         {t("home.subtitle.miestoPre")}
       </motion.div>
       {/* </AnimatePresence> */}
-    </p>
+    </div>
   );
 };

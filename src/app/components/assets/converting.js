@@ -1,6 +1,4 @@
 export const categoryFromId = (id) => {
-  console.log(id);
-  
   switch (id) {
     case 1:
       return "elektronika";

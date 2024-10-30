@@ -2,8 +2,6 @@
 import React, { useCallback } from "react";
 
 export const ValidateTextInput = ({ state, name }) => {
-  console.log(state);
-
   const validating = useCallback(() => {
     if (!state?.issues) {
       return;

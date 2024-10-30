@@ -28,6 +28,7 @@ module.exports = {
       screens: {
         xxs: "380px",
         xs: "490px",
+        xxl: "2100px",
       },
     },
     plugins: [],
