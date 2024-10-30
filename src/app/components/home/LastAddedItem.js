@@ -12,11 +12,11 @@ export const LastAddedItem = ({ post, index }) => {
       exit={{ opacity: 0 }}
       transition={{ duration: 0.4, ease: "easeInOut" }}
       key={index}
-      className="relative  p-6 rounded   w-[320px] h-[340px]"
+      className="relative p-1 lg:p-6 rounded   "
     >
-      <div className=" flex flex-col gap-4">
-        <div className="flex flex-row gap-4 ">
-          <div className="relative w-[140px] h-[140px] lg:shrink-0 border border-neutral-300 rounded overflow-hidden ">
+      <div className=" flex flex-col gap-1 lg:gap-4">
+        <div className="flex flex-row gap-1 lg:gap-4 ">
+          <div className="relative  min-w-[140px] min-h-[140px] w-[140px] h-[140px] lg:shrink-0 border border-neutral-300 rounded overflow-hidden ">
             {!!post.imagesrc ? (
               <ImageWrapper
                 src={post.imagesrc}
@@ -26,7 +26,7 @@ export const LastAddedItem = ({ post, index }) => {
                 className="absolute top-0 filter saturate-50  hover:saturate-0 transition delay-100 ease-out  "
               />
             ) : (
-              <div className="w-[140px] h-[140px] bg-neutral-200 flex items-center justify-center ">
+              <div className="w-[140px] h-[140px] bg-neutral-200 flex items-center justify-center">
                 <PhotoIcon className="size-8 text-neutral-300" />
               </div>
             )}
@@ -47,7 +47,7 @@ export const LastAddedItem = ({ post, index }) => {
             </div>
           </div>
         </div>
-        <div className="flex flex-row gap-4 ">
+        <div className="flex flex-row gap-1 lg:gap-4 ">
           <div className=" rounded border border-neutral-300 flex justify-center   w-[140px] h-[140px] bg-">
             <div className="relative flex flex-col justify-center items-center w-[140px] h-[140px]">
               <UserIcon className="size-8 bg-neutral-200 text-neutral-400 p-2 rounded-full" />

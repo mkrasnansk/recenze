@@ -35,17 +35,18 @@ export const LastAdded = () => {
   }
 
   return (
-    <div className=" relative overflow-hidden py-8">
-      <div className="absolute text-neutral-400 uppercase top-0 lg:top-auto lg:bottom-1 left-2 text-xl ">
-        {t("home.lastAddTitle")}
-      </div>
+    <div className=" relative overflow-hidden ">
       <div className="  flex flex-col rounded  ">
-        <div className="flex flex-wrap w-full  gap-5 px-5 justify-center">
-          <BeforeLastAddedItem />
+        <div className="flex flex-wrap w-full  gap-2 xxl:gap-5 px-5 justify-center">
+          <div className="hidden xxl:block">
+            <BeforeLastAddedItem />
+          </div>
           <AnimatePresence initial={false} mode={"sync"}>
             {calllistCards()}
           </AnimatePresence>
-          <AfterLastAddedItem />
+          <div className="hidden  xxl:block ">
+            <AfterLastAddedItem />
+          </div>
         </div>
       </div>
     </div>

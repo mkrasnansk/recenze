@@ -160,10 +160,7 @@ export const CategoriesContainer = () => {
   }
 
   return (
-    <div className="bg-neutral-300  relative overflow-hidden py-10">
-      <div className="absolute text-neutral-50 top-0 lg:top-1 left-2 text-xl ">
-        CATEGORIE
-      </div>
+    <div className="  relative overflow-hidden ">
       <AnimatePresence initial={false} mode={"sync"}>
         <div className=" flex flex-row gap-4 items-center justify-center ">
           {!!activeCategory ? (
