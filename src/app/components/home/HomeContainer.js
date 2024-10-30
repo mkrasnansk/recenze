@@ -1,6 +1,7 @@
 "use client";
 
 import SearchLayout from "../search/SearchLayout";
+import { SearchAddField } from "./create/SearchAddField";
 import { LastAdded } from "./LastAdded";
 import { TitlePage } from "./TitlePage";
 
@@ -10,10 +11,13 @@ export default function HomeContainer() {
       <div>
         <TitlePage />
       </div>
-      <div className="w-11/12 lg:w-2/3">
+      <div className="">
+        <SearchAddField />
+      </div>
+      <div className="mb-2 xl:mb-0 lg:min-h-[460px] w-full">
         <SearchLayout />
       </div>
-      <div >
+      <div className=" mb-2 xl:mb-0 lg:min-h-[325px] w-full">
         <LastAdded />
       </div>
     </div>

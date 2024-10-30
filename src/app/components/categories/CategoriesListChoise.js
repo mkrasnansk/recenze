@@ -3,6 +3,7 @@ import Image from "next/image";
 import React from "react";
 import { useDispatch } from "react-redux";
 import { motion } from "framer-motion";
+import { ImageWrapper } from "../ImageWrapper";
 
 export const CategoriesListChoise = ({ categories }) => {
   const dispatch = useDispatch();
@@ -19,19 +20,12 @@ export const CategoriesListChoise = ({ categories }) => {
             exit={{ opacity: 0 }}
             transition={{ duration: 0.4, ease: "easeInOut" }}
             key={idx}
-            className="bg-zinc-50 min-h-[150px] min-w-[150px] lg:min-h-[250px] lg:min-w-[250px] rounded-md relative cursor-pointer overflow-hidden flex justify-center items-center text-zinc-50 hover:text-chateau-green-300  transition delay-100 ease-out"
+            className="bg-zinc-50 min-h-[90px] min-w-[90px] lg:min-h-[135px] lg:min-w-[135px] rounded-md relative cursor-pointer overflow-hidden flex justify-center items-center text-zinc-50 hover:text-chateau-green-300  transition delay-100 ease-out"
             onClick={() => handleSetCategory(item.idCategory)}
           >
-            <Image
-              src={item.imgSrc}
-              alt={item.title}
-              width={250}
-              height={250}
-              objectFit="contain"
-              style={{ objectFit: "cover", width: "auto", height: "250px" }}
-              className="absolute top-0  brightness-[0.5] contrast-[1] hover:brightness-[1] hover:saturate-0 transition delay-100 ease-out  "
-            />
-            <div className="  absolute  lg:text-4xl  font-semibold  drop-shadow-[0_1.2px_1.2px_rgba(0,0,0,0.8)]  ">
+            <ImageWrapper src={item.imgSrc} alt={item.title} />
+
+            <div className="  absolute text-sm  lg:text-xl  lg:font-semibold  drop-shadow-[0_1.2px_1.2px_rgba(0,0,0,0.8)]  ">
               {item.title}
             </div>
           </motion.div>

@@ -1,4 +1,6 @@
 export const categoryFromId = (id) => {
+  console.log(id);
+  
   switch (id) {
     case 1:
       return "elektronika";
@@ -20,6 +22,16 @@ export const categoryFromId = (id) => {
       return "technologie";
     case 10:
       return "knihy";
+    case 11:
+      return "sluzby";
+    case 12:
+      return "cars";
+    case 13:
+      return "hotels";
+    case 14:
+      return "restaurants";
+    case 15:
+      return "ine";
 
     default:
       return "-";

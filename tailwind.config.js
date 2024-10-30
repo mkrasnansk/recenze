@@ -25,7 +25,11 @@ module.exports = {
           950: "#000000",
         },
       },
+      screens: {
+        xxs: "380px",
+        xs: "490px",
+      },
     },
+    plugins: [],
   },
-  plugins: [],
 };

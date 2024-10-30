@@ -11,7 +11,7 @@ export const LastAddedItem = ({ post, index }) => {
       exit={{ opacity: 0 }}
       transition={{ duration: 0.4, ease: "easeInOut" }}
       key={index}
-      className="relative bg-zinc-100 p-6 rounded  flex flex-col gap-8 lg:flex-row lg:w-[400px] h-auto"
+      className="relative bg-zinc-50 p-6 rounded  flex flex-col gap-8 lg:flex-row lg:w-[400px] h-auto"
     >
       <div className="relative w-[180px] h-[180px] lg:shrink-0 rounded overflow-hidden ">
         {!!post.imagesrc ? (
@@ -21,7 +21,7 @@ export const LastAddedItem = ({ post, index }) => {
             width={0}
             height={0}
             sizes="100vw"
-            style={{ width: "auto", height: "180px" }}
+            style={{  height: "180px" }}
             className="absolute top-0 filter saturate-50  hover:saturate-0 transition delay-100 ease-out  "
           />
         ) : (

@@ -4,46 +4,134 @@ import {
   handleSetCategories,
 } from "@/store/features/category/categorySlice";
 import Image from "next/image";
-import React, { useEffect } from "react";
+import React, { Suspense, useEffect } from "react";
 import { useDispatch, useSelector } from "react-redux";
 import { CategoriesListChoise } from "./CategoriesListChoise";
 import { AnimatePresence, motion } from "framer-motion";
 import { getCategories } from "@/actions/db/getCategories";
+import { ImageWrapper } from "../ImageWrapper";
+import placeholder from "/assets/image/image.png";
 
-const dummyCategories = [
+const dummy = [
   {
-    id: 1,
     idCategory: 1,
-    title: "Products",
-    imgSrc:
-      "https://img.freepik.com/free-photo/modern-stationary-collection-arrangement_23-2149309649.jpg",
+    title: "elektronika",
+    imgSrc: placeholder,
+    description: "Recenzie na elektronické zariadenia a gadgety.",
+    created_at: "2024-10-27T11:08:35.000Z",
+    updated_at: "2024-10-27T13:04:16.000Z",
   },
   {
-    id: 2,
     idCategory: 2,
-    title: "Cars",
-    imgSrc:
-      "https://www.sgcarmart.com/_next/image?url=https%3A%2F%2Fmedia.i-sgcm.com%2Farticle%2FarticleImages%2Fgallery%2F35145%2F35145_1.jpg&w=1920&q=75",
+    title: "moda",
+    imgSrc: placeholder,
+    description: "Recenzie na oblečenie, obuv a módne doplnky.",
+    created_at: "2024-10-27T11:08:35.000Z",
+    updated_at: "2024-10-27T13:05:32.000Z",
   },
   {
-    id: 3,
     idCategory: 3,
-    title: "Hotels",
-    imgSrc:
-      "https://www.cvent.com/sites/default/files/styles/focus_scale_and_crop_800x450/public/image/2021-08/gold%20sign%20on%20exterior%20of%20hotel.jpg?h=140710cd&itok=VirV0yDB",
+    title: "kozmetika",
+    imgSrc: placeholder,
+    description: "Recenzie na kozmetické produkty a starostlivosť o pleť.",
+    created_at: "2024-10-27T11:08:35.000Z",
+    updated_at: "2024-10-27T13:05:32.000Z",
   },
   {
-    id: 4,
     idCategory: 4,
-    title: "Services",
-    imgSrc: "https://cdn.cobone.com/deals/uae/181694/1.webp?v=17",
+    title: "potraviny",
+    imgSrc: placeholder,
+    description: "Recenzie na potraviny, nápoje a zdravé snacky.",
+    created_at: "2024-10-27T11:08:35.000Z",
+    updated_at: "2024-10-27T13:05:32.000Z",
   },
   {
-    id: 5,
     idCategory: 5,
-    title: "Restaurants",
-    imgSrc:
-      "https://dynamic-media-cdn.tripadvisor.com/media/photo-o/1d/30/54/b2/bidri-ambience.jpg?w=600&h=-1&s=1",
+    title: "domacnost",
+    imgSrc: placeholder,
+    description: "Recenzie na nábytok, spotrebiče a domácu výbavu.",
+    created_at: "2024-10-27T11:08:35.000Z",
+    updated_at: "2024-10-27T13:05:32.000Z",
+  },
+  {
+    idCategory: 6,
+    title: "zdravie",
+    imgSrc: placeholder,
+    description: "Recenzie na produkty súvisiace so zdravím a fitness.",
+    created_at: "2024-10-27T11:08:35.000Z",
+    updated_at: "2024-10-27T13:07:19.000Z",
+  },
+  {
+    idCategory: 7,
+    title: "hry",
+    imgSrc: placeholder,
+    description: "Recenzie na hry a hračky pre deti a dospelých.",
+    created_at: "2024-10-27T11:08:35.000Z",
+    updated_at: "2024-10-27T13:08:39.000Z",
+  },
+  {
+    idCategory: 8,
+    title: "cestovanie",
+    imgSrc: placeholder,
+    description: "Recenzie na cestovné služby, ubytovanie a zážitky.",
+    created_at: "2024-10-27T11:08:35.000Z",
+    updated_at: "2024-10-27T13:05:32.000Z",
+  },
+  {
+    idCategory: 9,
+    title: "technologie",
+    imgSrc: placeholder,
+    description: "Recenzie na softvér, aplikácie a technologické inovácia.",
+    created_at: "2024-10-27T11:08:35.000Z",
+    updated_at: "2024-10-27T13:05:32.000Z",
+  },
+  {
+    idCategory: 10,
+    title: "knihy",
+    imgSrc: placeholder,
+    description: "Recenzie na knihy, filmy a hudobné dielo.",
+    created_at: "2024-10-27T11:08:35.000Z",
+    updated_at: "2024-10-27T13:05:32.000Z",
+  },
+  {
+    idCategory: 11,
+    title: "sluzby",
+    imgSrc: placeholder,
+    description: null,
+    created_at: "2024-10-28T05:38:38.000Z",
+    updated_at: "2024-10-28T05:40:38.000Z",
+  },
+  {
+    idCategory: 12,
+    title: "cars",
+    imgSrc: placeholder,
+    description: null,
+    created_at: "2024-10-28T05:40:32.000Z",
+    updated_at: "2024-10-28T05:41:05.000Z",
+  },
+  {
+    idCategory: 13,
+    title: "hotels",
+    imgSrc: placeholder,
+    description: null,
+    created_at: "2024-10-28T05:42:31.000Z",
+    updated_at: "2024-10-28T05:43:11.000Z",
+  },
+  {
+    idCategory: 14,
+    title: "restaurants",
+    imgSrc: placeholder,
+    description: null,
+    created_at: "2024-10-28T05:42:42.000Z",
+    updated_at: "2024-10-28T05:43:12.000Z",
+  },
+  {
+    idCategory: 15,
+    title: "ine",
+    imgSrc: placeholder,
+    description: null,
+    created_at: "2024-10-28T06:50:58.000Z",
+    updated_at: "2024-10-30T07:31:37.000Z",
   },
 ];
 
@@ -70,38 +158,44 @@ export const CategoriesContainer = () => {
   if (!categories?.length) {
     return;
   }
+  console.log(categories);
+
   return (
-    <AnimatePresence initial={false} mode={"sync"}>
-      <div className="mt-10 flex flex-row gap-4 items-center justify-center">
-        {!!activeCategory ? (
-          <>
-            <motion.div
-              initial={{ opacity: 0 }}
-              animate={{ opacity: 1 }}
-              exit={{ opacity: 0 }}
-              transition={{ duration: 0.4, ease: "easeInOut" }}
-              key={5454}
-              onClick={() => dispatch(handleSetActiveCategory(null))}
-              className="bg-zinc-50 h-[250px] w-[250px] rounded-md relative cursor-pointer overflow-hidden flex justify-center items-center text-zinc-50 hover:text-chateau-green-300  transition delay-100 ease-out"
-            >
-              <Image
-                src={categories[activeCategory - 1].imgSrc}
-                alt={categories[activeCategory - 1].title}
-                width={250}
-                height={250}
-                objectFit="contain"
-                style={{ objectFit: "cover", width: "auto", height: "250px" }}
-                className="absolute top-0   contrast-[1] brightness-[1] saturate-0 lg:saturate-100  transition delay-100 ease-out  "
-              />
-            </motion.div>
-            <p className="  absolute text-5xl sm:text-7xl lg:text-9xl  font-semibold drop-shadow-[0_1.2px_1.2px_rgba(0,0,0,0.8)]  text-chateau-green-500  ">
-              {categories[activeCategory - 1].title}
-            </p>
-          </>
-        ) : (
-          <CategoriesListChoise categories={categories} />
-        )}
+    <div className="bg-zinc-300  relative overflow-hidden py-10">
+      <div className="absolute text-zinc-50 top-0 lg:top-1 left-2 text-xl ">
+        CATEGORIE
       </div>
-    </AnimatePresence>
+      <AnimatePresence initial={false} mode={"sync"}>
+        <div className=" flex flex-row gap-4 items-center justify-center ">
+          {!!activeCategory ? (
+            <div
+              className="relative flex justify-center items-center min-h-[473px] xxs:min-h-[375px] xs:min-h-[286px] md:min-h-[200px] lg:min-h-[400px] xl:min-h-[280px]"
+              onClick={() => dispatch(handleSetActiveCategory(null))}
+            >
+              <motion.div
+                initial={{ opacity: 0 }}
+                animate={{ opacity: 1 }}
+                exit={{ opacity: 0 }}
+                transition={{ duration: 0.4, ease: "easeInOut" }}
+                key={5454}
+                className="bg-zinc-50  w-[200px] h-[200px] lg:w-[250px] lg:h-[250px] rounded-md relative cursor-pointer overflow-hidden flex justify-center items-center text-zinc-50 hover:text-chateau-green-300  transition delay-100 ease-out"
+              >
+                <ImageWrapper
+                  h={250}
+                  w={250}
+                  src={categories[activeCategory - 1]?.imgSrc}
+                  alt={categories[activeCategory - 1]?.title}
+                />
+              </motion.div>
+              <p className="  absolute  text-5xl sm:text-7xl lg:text-9xl  font-semibold drop-shadow-[0_1.2px_1.2px_rgba(0,0,0,0.8)]  text-chateau-green-500  ">
+                {categories[activeCategory - 1].title}
+              </p>
+            </div>
+          ) : (
+            <CategoriesListChoise categories={categories} />
+          )}
+        </div>
+      </AnimatePresence>
+    </div>
   );
 };

@@ -11,7 +11,7 @@ export const TitlePage = () => {
       <div className=" w-1/2 hidden lg:flex rounded bg-zinc-600 items-center justify-center">
         <SiteTitle />
       </div>
-      <div className="w-1/2 bg-chateau-green-500  p-5 rounded">
+      <div className="w-full lg:w-1/2 bg-chateau-green-500  p-5 rounded">
         <SiteSubTitle />
       </div>
     </div>
