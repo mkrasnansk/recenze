@@ -8,17 +8,17 @@ import { TitlePage } from "./TitlePage";
 
 export default function HomeContainer() {
   return (
-    <div className=" flex flex-col gap-2 items-center ">
+    <div className=" flex flex-col gap-4 items-center ">
       <div>
         <TitlePage />
       </div>
       <div className="">
         <SearchAddField />
       </div>
-      <div className="mb-2 xl:mb-0 lg:min-h-[460px] w-full">
+      <div className="mb-2 xl:mb-0  w-full">
         <SearchLayout />
       </div>
-      <div className="min-h-[523px] xxs:min-h-[425px] xs:min-h-[323px] md:min-h-[228px] lg:min-h-[461px] xl:min-h-[320px]">
+      <div className="">
         <CategoriesContainer />
       </div>
       <div className=" mb-2 xl:mb-0 lg:min-h-[325px] w-full">
