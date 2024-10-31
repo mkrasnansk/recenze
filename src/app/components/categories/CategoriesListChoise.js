@@ -24,29 +24,21 @@ export const CategoriesListChoise = ({ categories }) => {
       <EmptyCategoryItem />
       {categories.map((item, idx) => {
         return (
-          <>
-            {/* {(idx === 3 || idx === 6 || idx === 10) && <EmptyCategoryItem />} */}
-            <motion.div
-              initial={{ opacity: 0 }}
-              animate={{ opacity: 1 }}
-              exit={{ opacity: 0 }}
-              transition={{ duration: 0.4, ease: "easeInOut" }}
-              key={idx}
-              className="bg-neutral-50 min-h-[90px] min-w-[90px] lg:min-h-[140px] lg:min-w-[140px] rounded-md relative cursor-pointer overflow-hidden flex justify-center items-center text-neutral-50 hover:text-chateau-green-300  transition delay-100 ease-out"
-              onClick={() => handleSetCategory(item.idCategory)}
-            >
-              <ImageWrapper
-                h={140}
-                w={140}
-                src={item.imgSrc}
-                alt={item.title}
-              />
+          <motion.div
+            initial={{ opacity: 0 }}
+            animate={{ opacity: 1 }}
+            exit={{ opacity: 0 }}
+            transition={{ duration: 0.4, ease: "easeInOut" }}
+            key={idx}
+            className="bg-neutral-50 min-h-[90px] min-w-[90px] lg:min-h-[140px] lg:min-w-[140px] rounded-md relative cursor-pointer overflow-hidden flex justify-center items-center text-neutral-50 hover:text-chateau-green-300  transition delay-100 ease-out"
+            onClick={() => handleSetCategory(item.idCategory)}
+          >
+            <ImageWrapper h={140} w={140} src={item.imgSrc} alt={item.title} />
 
-              <div className="  absolute text-sm  lg:text-xl  lg:font-semibold  drop-shadow-[0_1.2px_1.2px_rgba(0,0,0,0.8)]  ">
-                {item.title}
-              </div>
-            </motion.div>
-          </>
+            <div className="  absolute text-sm  lg:text-xl  lg:font-semibold  drop-shadow-[0_1.2px_1.2px_rgba(0,0,0,0.8)]  ">
+              {item.title}
+            </div>
+          </motion.div>
         );
       })}
       <EmptyCategoryItem />
