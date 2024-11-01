@@ -44,8 +44,13 @@ const sk = {
       miestoPre: "miesto pre život.",
     },
   },
+  search: {
+    notFound: "Nic nenajdene",
+    notFoundother: "Skuste vyhladat nieco ine",
+  },
   categories: {
     title: "Kategorie recenzii",
+    actualCategory: "Kategoria:",
   },
   last: {
     title: "Naposledy pridane recenzie",

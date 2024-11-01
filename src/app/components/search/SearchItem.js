@@ -1,10 +1,6 @@
-import { PhotoIcon, UserIcon } from "@heroicons/react/24/outline";
-import Image from "next/image";
-import React from "react";
 import { motion } from "framer-motion";
-import { ImageWrapper } from "../ImageWrapper";
-import { SquareVariant } from "./SquareVariant";
 import { RectangleVariant } from "./RectangleVariant";
+import { SquareVariant } from "./SquareVariant";
 
 export const SearchItem = ({ post, index, variant }) => {
   const delayNum = index * 0.2;

@@ -1,11 +1,6 @@
 "use client";
 import { useI18n } from "@/locales/client";
-import {
-  Bars3Icon,
-  MagnifyingGlassIcon,
-  QuestionMarkCircleIcon,
-} from "@heroicons/react/24/outline";
-import Link from "next/link";
+import { Bars3Icon, QuestionMarkCircleIcon } from "@heroicons/react/24/outline";
 import { usePathname } from "next/navigation";
 import DropdownMenu from "../DropdownMenu";
 import { ThreeSquares } from "../ThreeSquares";
@@ -17,14 +12,10 @@ export const StandardMenu = ({ open, setOpen }) => {
   return (
     <header className="relative">
       <nav aria-label="Top">
-        {/* Secondary navigation */}
         <div className="bg-neutral-200">
           <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
             <div className="border-b border-gray-200">
               <div className="flex h-28 items-center justify-between">
-                {/* Logo (lg+) */}
-
-                {/* Mobile menu and search (lg-) */}
                 <div className="flex flex-1 items-center lg:hidden">
                   <button
                     type="button"
@@ -41,16 +32,6 @@ export const StandardMenu = ({ open, setOpen }) => {
                     left
                     className="border-neutral-400 text-chateau-green-500 "
                   />
-                  {/* <a href="#">
-                    <span className="sr-only">Your Company</span>
-                    <ImageWrapper
-                      h={80}
-                      w={80}
-                      src={logo}
-                      alt="logo"
-                      classname="max-w-[80px]"
-                    />
-                  </a> */}
                   <div className=" ms-12 mb-5 font-bold tracking-tight text-chateau-green-500">
                     {t("logo.recenze")}
                     <span className="text-neutral-400">{t("logo.lomka")}</span>
@@ -58,24 +39,7 @@ export const StandardMenu = ({ open, setOpen }) => {
                   </div>
                 </div>
 
-                {/* Logo (lg-) */}
                 <div className="flex flex-1 items-center justify-end">
-                  {/* {path !== "/search" ? (
-                    <Link
-                      href="/search"
-                      className="hidden text-sm font-medium text-gray-700 hover:text-gray-800 lg:block"
-                    >
-                      {t("home.search")}
-                    </Link>
-                  ) : (
-                    <Link
-                      href="/"
-                      className="hidden text-sm font-medium text-gray-700 hover:text-gray-800 lg:block"
-                    >
-                      {t("create.add")}
-                    </Link>
-                  )} */}
-
                   <div className="flex items-center lg:ml-8">
                     {/* Help */}
                     <a
@@ -95,7 +59,6 @@ export const StandardMenu = ({ open, setOpen }) => {
                       {t("topbar.help")}
                     </a>
 
-                    {/* Cart */}
                     <div className="ml-4 flow-root lg:ml-8">
                       <div className="group -m-2 flex items-center p-2">
                         <DropdownMenu />

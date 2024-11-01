@@ -5,7 +5,7 @@ import { motion } from "framer-motion";
 import { ImageWrapper } from "../ImageWrapper";
 import { cn } from "@/lib/utils";
 
-export const LastAddedItem = ({ post, index }) => {
+export const LastAddedItem = ({ post, index, alowedDivider }) => {
   return (
     <motion.div
       initial={{ opacity: 0 }}
@@ -14,7 +14,7 @@ export const LastAddedItem = ({ post, index }) => {
       transition={{ duration: 0.4, ease: "easeInOut" }}
       key={index}
       className={cn("relative  ", {
-        "xl:pe-2 xxl:pe-5 xl:border-r-2 xl:border-neutral-400": index !== 3,
+        "xl:pe-2 xxl:pe-5 xl:border-r-2 xl:border-neutral-400": alowedDivider,
       })}
     >
       <div className=" flex flex-col gap-1 lg:gap-4">

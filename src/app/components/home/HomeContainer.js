@@ -21,7 +21,7 @@ export default function HomeContainer() {
       <div className=" w-full lg:w-2/3 px-4">
         <SearchAddField />
       </div>
-      <div className="  w-full ">
+      <div className=" w-full lg:w-2/3 px-4 ">
         <SearchLayout />
       </div>
       <DividerChecker title={t("categories.title")} />

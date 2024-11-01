@@ -15,7 +15,14 @@ export const LastAdded = () => {
 
   const calllistCards = useCallback(() => {
     return lastReviews.map((post, idx) => (
-      <LastAddedItem post={post} index={idx} key={idx} />
+      <LastAddedItem
+        post={post}
+        index={idx}
+        key={idx}
+        alowedDivider={
+          !!lastReviews.length ? idx !== lastReviews.length - 1 : false
+        }
+      />
     ));
   }, [category, lastReviews]);
 
