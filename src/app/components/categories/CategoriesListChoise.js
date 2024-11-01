@@ -4,6 +4,7 @@ import React from "react";
 import { useDispatch } from "react-redux";
 import { motion } from "framer-motion";
 import { ImageWrapper } from "../ImageWrapper";
+import { ThreeSquares } from "../ThreeSquares";
 
 const EmptyCategoryItem = () => {
   return (
@@ -30,13 +31,26 @@ export const CategoriesListChoise = ({ categories }) => {
             exit={{ opacity: 0 }}
             transition={{ duration: 0.4, ease: "easeInOut" }}
             key={idx}
-            className="bg-neutral-50 min-h-[90px] min-w-[90px] lg:min-h-[140px] lg:min-w-[140px] rounded-md relative cursor-pointer overflow-hidden flex justify-center items-center text-neutral-50 hover:text-chateau-green-300  transition delay-100 ease-out"
+            className=" bg-neutral-50 min-h-[90px] min-w-[90px] lg:min-h-[140px]  lg:min-w-[140px] h-[140px] w-[140px]  cursor-pointer   text-neutral-50 hover:text-chateau-green-300  transition delay-100 ease-out"
             onClick={() => handleSetCategory(item.idCategory)}
           >
-            <ImageWrapper h={140} w={140} src={item.imgSrc} alt={item.title} />
+            <div className="relative w-full h-full flex justify-center items-center overflow-hidden rounded">
+              <ImageWrapper
+                h={140}
+                w={140}
+                src={item.imgSrc}
+                alt={item.title}
+              />
 
-            <div className="  absolute text-sm  lg:text-xl  lg:font-semibold  drop-shadow-[0_1.2px_1.2px_rgba(0,0,0,0.8)]  ">
-              {item.title}
+              <div className="  absolute text-sm  lg:text-xl  lg:font-semibold  drop-shadow-[0_1.2px_1.2px_rgba(0,0,0,0.8)]  ">
+                {item.title}
+              </div>
+              <ThreeSquares
+                vertical
+                left
+                size="xs"
+                className="border-chateau-green-300 text-chateau-green-400"
+              />
             </div>
           </motion.div>
         );

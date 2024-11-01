@@ -8,6 +8,11 @@ const en = {
     darkTheme: "Dark",
     lightTheme: "Light",
   },
+  logo: {
+    recenze: "Reviews",
+    lomka: "",
+    ie: "",
+  },
   home: {
     searchPlaceholder: "Search",
     search: "Search reviews!",

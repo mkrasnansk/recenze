@@ -5,13 +5,10 @@ import {
   MagnifyingGlassIcon,
   QuestionMarkCircleIcon,
 } from "@heroicons/react/24/outline";
-import Image from "next/image";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import DropdownMenu from "../DropdownMenu";
-import logo from "/assets/logo.svg";
-import { SiteTitle } from "../SiteTitle";
-import { ImageWrapper } from "../ImageWrapper";
+import { ThreeSquares } from "../ThreeSquares";
 
 export const StandardMenu = ({ open, setOpen }) => {
   const t = useI18n();
@@ -27,8 +24,24 @@ export const StandardMenu = ({ open, setOpen }) => {
               <div className="flex h-28 items-center justify-between">
                 {/* Logo (lg+) */}
 
-                <div className="hidden lg:flex lg:flex-1 lg:items-center ms-2 ">
-                  <a href="#">
+                {/* Mobile menu and search (lg-) */}
+                <div className="flex flex-1 items-center lg:hidden">
+                  <button
+                    type="button"
+                    onClick={() => setOpen(true)}
+                    className="-ml-2 rounded-md p-2 text-neutral-500"
+                  >
+                    <span className="sr-only">Open menu</span>
+                    <Bars3Icon aria-hidden="true" className="h-6 w-6" />
+                  </button>
+                </div>
+                <div className="flex  items-center ms-2  ">
+                  <ThreeSquares
+                    vertical
+                    left
+                    className="border-neutral-400 text-chateau-green-500 "
+                  />
+                  {/* <a href="#">
                     <span className="sr-only">Your Company</span>
                     <ImageWrapper
                       h={80}
@@ -37,52 +50,15 @@ export const StandardMenu = ({ open, setOpen }) => {
                       alt="logo"
                       classname="max-w-[80px]"
                     />
-                  </a>
-                </div>
-
-                {/* Mobile menu and search (lg-) */}
-                <div className="flex flex-1 items-center lg:hidden">
-                  <button
-                    type="button"
-                    onClick={() => setOpen(true)}
-                    className="-ml-2 rounded-md bg-white p-2 text-gray-400"
-                  >
-                    <span className="sr-only">Open menu</span>
-                    <Bars3Icon aria-hidden="true" className="h-6 w-6" />
-                  </button>
-
-                  {/* Search */}
-                  {path !== "/search" ? (
-                    <Link
-                      href="/search"
-                      className="ml-2 p-2 text-gray-400 hover:text-gray-500"
-                    >
-                      <span className="sr-only">Search</span>
-                      <MagnifyingGlassIcon
-                        aria-hidden="true"
-                        className="h-6 w-6"
-                      />
-                    </Link>
-                  ) : (
-                    <Link
-                      href="/"
-                      className="ml-2 p-2 text-gray-400 hover:text-gray-500"
-                    >
-                      <span className="sr-only">{t("create.add")}</span>
-                      <MagnifyingGlassIcon
-                        aria-hidden="true"
-                        className="h-6 w-6"
-                      />
-                    </Link>
-                  )}
+                  </a> */}
+                  <div className=" ms-12 mb-5 font-bold tracking-tight text-chateau-green-500">
+                    {t("logo.recenze")}
+                    <span className="text-neutral-400">{t("logo.lomka")}</span>
+                    {t("logo.ie")}
+                  </div>
                 </div>
 
                 {/* Logo (lg-) */}
-                <a href="#" className="lg:hidden">
-                  <span className="sr-only">Your Company</span>
-                  <SiteTitle />
-                </a>
-
                 <div className="flex flex-1 items-center justify-end">
                   {/* {path !== "/search" ? (
                     <Link

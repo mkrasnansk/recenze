@@ -18,7 +18,7 @@ export const ImageWrapper = ({ src, alt, w = 150, h = 150, classname }) => {
         // style={{ width: `${w}px`, height: `${h}px` }}
         // style={{objectFit: 'cover'}}
         className={cn(
-          "absolute top-0  brightness-[0.5] contrast-[1] hover:brightness-[1] hover:saturate-0 transition delay-100 ease-out aspect-square",
+          "absolute top-0  brightness-[0.5] contrast-[1] hover:brightness-[1]  transition delay-100 ease-out aspect-square",
           classname
         )}
       />

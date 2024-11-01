@@ -37,16 +37,10 @@ export const LastAdded = () => {
   return (
     <div className=" relative overflow-hidden ">
       <div className="  flex flex-col rounded  ">
-        <div className="flex flex-wrap w-full  gap-2 xxl:gap-5 px-5 justify-center">
-          <div className="hidden xxl:block">
-            <BeforeLastAddedItem />
-          </div>
+        <div className="flex flex-wrap w-full  gap-2  xxl:gap-5 px-5 justify-center">
           <AnimatePresence initial={false} mode={"sync"}>
             {calllistCards()}
           </AnimatePresence>
-          <div className="hidden  xxl:block ">
-            <AfterLastAddedItem />
-          </div>
         </div>
       </div>
     </div>

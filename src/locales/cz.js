@@ -8,6 +8,11 @@ const cz = {
     darkTheme: "Dark",
     lightTheme: "Light",
   },
+  logo: {
+    recenze: "Recenze",
+    lomka: "/",
+    ie: "ie",
+  },
   home: {
     searchPlaceholder: "Hledat recenze",
     search: "Hledat recenze!",

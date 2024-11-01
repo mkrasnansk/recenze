@@ -2,7 +2,7 @@ import React from "react";
 
 export const BeforeLastAddedItem = () => {
   return (
-    <div className="p-6 w-[180px] h-[340px]">
+    <div className="p-2 w-[180px] h-[340px]">
       <div className="flex flex-col gap-4">
         <div>
           <div className="w-[140px] h-[140px] lg:shrink-0">

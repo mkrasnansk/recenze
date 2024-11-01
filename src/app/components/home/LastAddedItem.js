@@ -3,6 +3,7 @@ import Image from "next/image";
 import React from "react";
 import { motion } from "framer-motion";
 import { ImageWrapper } from "../ImageWrapper";
+import { cn } from "@/lib/utils";
 
 export const LastAddedItem = ({ post, index }) => {
   return (
@@ -12,7 +13,9 @@ export const LastAddedItem = ({ post, index }) => {
       exit={{ opacity: 0 }}
       transition={{ duration: 0.4, ease: "easeInOut" }}
       key={index}
-      className="relative p-1 lg:p-6 rounded   "
+      className={cn("relative  ", {
+        "xl:pe-2 xxl:pe-5 xl:border-r-2 xl:border-neutral-400": index !== 3,
+      })}
     >
       <div className=" flex flex-col gap-1 lg:gap-4">
         <div className="flex flex-row gap-1 lg:gap-4 ">

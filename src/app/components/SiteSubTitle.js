@@ -2,6 +2,7 @@
 import { useI18n } from "@/locales/client";
 import React from "react";
 import { AnimatePresence, delay, motion } from "framer-motion";
+import { ThreeSquares } from "./ThreeSquares";
 
 const variant1 = {
   anim: {
@@ -49,7 +50,8 @@ export const SiteSubTitle = () => {
     //   {/* {t("home.topSubTitle")} */}
 
     // </p>
-    <div className="my-10 text-xl lg:text-3xl font-semibold  text-neutral-300 flex flex-wrap gap-1 lg:gap-3 justify-center ">
+    <div className="relative py-8 px-4 text-xl lg:text-2xl font-semibold  w-full h-full items-center  text-neutral-300 flex flex-wrap gap-1   justify-center ">
+      <ThreeSquares vertical right size='xs' className='border-neutral-500 text-neutral-500' />
       {/* <AnimatePresence initial={false} mode={"sync"}> */}
       <motion.div
         //1

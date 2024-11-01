@@ -12,6 +12,11 @@ const sk = {
     lightTheme: "Light",
     help: "Pomoc",
   },
+  logo: {
+    recenze: "Recenze",
+    lomka: "/",
+    ie: "ie",
+  },
   home: {
     searchPlaceholder: "Hladaj recenziu",
     search: "Hladať recenzie!",
@@ -38,6 +43,12 @@ const sk = {
       prijemnejsie: "príjemnejšie",
       miestoPre: "miesto pre život.",
     },
+  },
+  categories: {
+    title: "Kategorie recenzii",
+  },
+  last: {
+    title: "Naposledy pridane recenzie",
   },
   create: {
     add: "Pridať recenziu!",

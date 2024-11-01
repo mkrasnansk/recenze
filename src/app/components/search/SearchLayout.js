@@ -3,7 +3,7 @@
 import { Squares2X2Icon } from "@heroicons/react/20/solid";
 import { TableCellsIcon } from "@heroicons/react/24/outline";
 import { AnimatePresence } from "framer-motion";
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { useSelector } from "react-redux";
 import { categoryFromId } from "../assets/converting";
 import { StaticSizeSpinner } from "../SpinnerDefault";
@@ -30,6 +30,11 @@ export default function SearchLayout() {
       : setSortedVariant("rectangle");
   };
 
+  useEffect(() => {}, [searchDataReviews]);
+
+  if (!searchDataReviews.length) {
+    return <div className="text-center">"{searchFieldText}" notfound</div>;
+  }
   return (
     <div>
       <div className={cn(" grid grid-cols-1 lg:grid-cols-3  ")}>
