@@ -1,17 +1,15 @@
 "use client";
 
+import { cn } from "@/lib/utils";
+import { useI18n } from "@/locales/client";
 import { Squares2X2Icon } from "@heroicons/react/20/solid";
 import { TableCellsIcon } from "@heroicons/react/24/outline";
 import { AnimatePresence } from "framer-motion";
 import { useEffect, useState } from "react";
 import { useSelector } from "react-redux";
-import { categoryFromId } from "../assets/converting";
 import { StaticSizeSpinner } from "../SpinnerDefault";
-import { SearchItem } from "./SearchItem";
-import { cn } from "@/lib/utils";
-import { NotFoundSearch } from "./NotFoundSearch";
-import { FunnelIcon } from "@heroicons/react/24/solid";
 import DropdownMenuFilter from "./DropdownMenuFilter";
+import { SearchItem } from "./SearchItem";
 
 const dummyNF = [
   {
@@ -41,6 +39,7 @@ const dummyNF = [
 ];
 
 export default function SearchLayout() {
+  const t = useI18n();
   const search = useSelector((state) => state.createRecenze.searching);
   const searchDataReviews = useSelector(
     (state) => state.createRecenze.searchDataReviews
@@ -62,9 +61,9 @@ export default function SearchLayout() {
   useEffect(() => {}, [searchDataReviews]);
 
   return (
-    <div className="col-span-2 border-x-2 border-b-2 rounded-md">
-      <div className="bg-neutral-200 flex flex-row justify-between items-center p-4">
-        <div className="uppercase">Vyhladavanie</div>
+    <div className="col-span-2 bg-neutral-200/30 rounded">
+      <div className="bg-neutral-200/30 rounded-t flex flex-row justify-between items-center p-4 border-b">
+        <div className="uppercase">{t("search.title")}</div>
         <div>
           <DropdownMenuFilter />
 
@@ -81,7 +80,7 @@ export default function SearchLayout() {
           </button>
         </div>
       </div>
-      <section className=" ">
+      <section className="py-3 px-1 ">
         <div className=" max-h-[350px] overflow-y-scroll ">
           <div
             className={cn(

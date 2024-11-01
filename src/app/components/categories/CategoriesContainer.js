@@ -13,6 +13,7 @@ import { ImageWrapper } from "../ImageWrapper";
 import placeholder from "/assets/image/image.png";
 import { ArrowUturnLeftIcon } from "@heroicons/react/24/outline";
 import { ThreeSquares } from "../ThreeSquares";
+import { useI18n } from "@/locales/client";
 
 const dummy = [
   {
@@ -147,6 +148,7 @@ const getCategoriesCall = async () => {
 };
 
 export const CategoriesContainer = () => {
+  const t = useI18n();
   const dispatch = useDispatch();
   const activeCategory = useSelector((state) => state.category.active);
   const categories = useSelector((state) => state.category.categories);
@@ -165,13 +167,13 @@ export const CategoriesContainer = () => {
     <div>
       <AnimatePresence initial={false} mode={"sync"}>
         <div className=" flex flex-row gap-4 items-center justify-center ">
-          {!!activeCategory ? (
+          {activeCategory !== null && activeCategory >= 0 ? (
             <div
               className=" relative flex justify-center items-center min-h-[473px] xxs:min-h-[375px] xs:min-h-[286px] md:min-h-[200px] lg:min-h-[400px] xl:min-h-[280px]  "
               onClick={() => dispatch(handleSetActiveCategory(null))}
             >
-              <p className="z-40  absolute  text-5xl sm:text-7xl  cursor-pointer   lg:text-9xl  font-semibold drop-shadow-[0_1.2px_1.2px_rgba(0,0,0,0.8)]  text-chateau-green-500  ">
-                {categories[activeCategory - 1].title}
+              <p className="z-40  absolute text-center text-4xl sm:text-5xl  cursor-pointer   lg:text-6xl  font-semibold drop-shadow-[0_1.2px_1.2px_rgba(0,0,0,0.8)]  text-chateau-green-500  ">
+                {t(`categories.list.${categories[activeCategory]?.title}`)}
               </p>
               <motion.div
                 initial={{ opacity: 0 }}
@@ -188,8 +190,8 @@ export const CategoriesContainer = () => {
                      33vw"
                   h={250}
                   w={250}
-                  src={categories[activeCategory - 1]?.imgSrc}
-                  alt={categories[activeCategory - 1]?.title}
+                  src={categories[activeCategory]?.imgSrc}
+                  alt={categories[activeCategory]?.title}
                 />
                 <ThreeSquares
                   horizontal

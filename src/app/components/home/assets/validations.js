@@ -1,7 +1,7 @@
 import { z } from "zod";
 
 export const validationAddReview = z.object({
-  title: z
+  productTitle: z
     .string()
     .trim()
     .max(50, {
@@ -10,9 +10,11 @@ export const validationAddReview = z.object({
     .min(1, {
       message: "Toto pole musi byť vyplnené.",
     }),
-  subtitle: z.string().trim().optional(),
+  subtitle: z.string().trim().min(1, {
+    message: "Toto pole musi byť vyplnené.",
+  }),
   base64: z.string().trim().optional(),
-  product: z.string().trim().min(1, {
+  companie: z.string().trim().min(1, {
     message: "Toto pole musi byť vyplnené.",
   }),
   urlLink: z

@@ -6,7 +6,7 @@ export const ImageWrapper = ({ src, alt, w = 150, h = 150, classname }) => {
     <>
       <Image
         src={!src ? placeholder : src}
-        alt={alt}
+        alt={!alt ? placeholder : alt}
         width={w}
         height={h}
         // layout="responsive"

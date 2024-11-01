@@ -20,8 +20,9 @@ export const ModalAdding = () => {
   const [imageId, setImageId] = useState(null);
   const [submitLoadingSubmit, setSubmitLoadingSubmit] = useState(false);
 
-  const title = useRef(createState.addingField);
+  const productTitle = useRef(createState.addingField);
   const subtitle = useRef();
+  const category = useRef();
   const product = useRef();
   const urlLink = useRef();
 
@@ -37,9 +38,10 @@ export const ModalAdding = () => {
   } = useForm({
     resolver: zodResolver(validationAddReview),
     defaultValues: {
-      title: createState.addingField,
+      productTitle: !!createState.addingField ? createState.addingField : "",
       subtitle: "",
-      product: "",
+      category: "",
+      companie: "",
       urlLink: "",
       base64: "",
     },
@@ -67,88 +69,147 @@ export const ModalAdding = () => {
       <div className="p-5 flex flex-col gap-4">
         <div>
           <h3 className="text-xl font-bold text-neutral-600 mb-3">
-            {t("create.addPlaceholder")}
+            {t("create.add")}
           </h3>
         </div>
-
         <div>
           <Controller
             control={control}
-            name="title"
+            name="productTitle"
             render={({ field, fieldState }) => {
               return (
                 <div>
                   <div className="mb-1 text-sm text-texts-basic-dim font-normal ">
                     <label className="text-neutral-500">
-                      Konkretny nadpis recenzie
+                      {t("create.productTitle")}
                     </label>
                   </div>
                   <input
                     className={cn(
                       "relative flex w-full h-10 px-3 py-1 md:text-sm transition-all duration-300 border border-borders-basic-subdued bg-backgrounds-primary focus-visible:outline-none focus-visible:border-borders-basic-subdued focus-visible:ring-0 file:border-0 file:bg-backgrounds-primary file:text-sm placeholder:text-texts-basic-dim rounded-esm "
                     )}
+                    onChange={field.onChange}
                     type="text"
-                    name="title"
-                    id="title"
+                    name="productTitle"
+                    id="productTitle"
                     value={field.value}
-                    ref={title}
-                    placeholder={"Strucny nadpis recenzie"}
+                    ref={productTitle}
                   />
-                  <ValidateTextInput state={state} name="title" />
+                  <ValidateTextInput state={state} name="productTitle" />
                 </div>
               );
             }}
           />
         </div>
-        <div>
-          <div className="mb-1 text-sm text-texts-basic-dim font-normal ">
-            <label className="text-neutral-500">Opis</label>
-          </div>
-          <textarea
-            className={cn(
-              "relative flex w-full  px-3 py-1 md:text-sm transition-all duration-300 border border-borders-basic-subdued bg-backgrounds-primary focus-visible:outline-none focus-visible:border-borders-basic-subdued focus-visible:ring-0 file:border-0 file:bg-backgrounds-primary file:text-sm placeholder:text-texts-basic-dim rounded-esm "
-            )}
-            type="text"
-            name="subtitle"
-            id="subtitle"
-            rows="7"
-            cols={7}
-            ref={subtitle}
-            placeholder={"Opis udalosti, ktore sa ti pacili / nepacili"}
-          />
-        </div>
-        <div>
-          <div className="mb-1 text-sm text-texts-basic-dim font-normal ">
-            <label className="text-neutral-500">Produkt / Sluzba</label>
-          </div>
-          <input
-            className={cn(
-              "relative flex w-full h-10 px-3 py-1 md:text-sm transition-all duration-300 border border-borders-basic-subdued bg-backgrounds-primary focus-visible:outline-none focus-visible:border-borders-basic-subdued focus-visible:ring-0 file:border-0 file:bg-backgrounds-primary file:text-sm placeholder:text-texts-basic-dim rounded-esm "
-            )}
-            type="text"
-            name="product"
-            id="product"
-            ref={product}
-            placeholder={"Vypln nazov firmy alebo sluzby"}
-          />
-          <ValidateTextInput state={state} name="product" />
-        </div>
-        <div>
-          <div className="mb-1 text-sm text-texts-basic-dim font-normal ">
-            <label className="text-neutral-500">Vloz link</label>
-          </div>
-          <input
-            className={cn(
-              "relative flex w-full h-10 px-3 py-1 md:text-sm transition-all duration-300 border border-borders-basic-subdued bg-backgrounds-primary focus-visible:outline-none focus-visible:border-borders-basic-subdued focus-visible:ring-0 file:border-0 file:bg-backgrounds-primary file:text-sm placeholder:text-texts-basic-dim rounded-esm "
-            )}
-            type="text"
-            name="urlLink"
-            id="urlLink"
-            ref={urlLink}
-            placeholder={"Vloz link kde sa sluzba / produkt nachadza"}
-          />
-          <ValidateTextInput state={state} name="urlLink" />
-        </div>
+
+        <Controller
+          control={control}
+          name="subtitle"
+          render={({ field, fieldState }) => {
+            return (
+              <div>
+                <div className="mb-1 text-sm text-texts-basic-dim font-normal ">
+                  <label className="text-neutral-500">
+                    {t("create.productDesc")}
+                  </label>
+                </div>
+                <textarea
+                  className={cn(
+                    "relative flex w-full  px-3 py-1 md:text-sm transition-all duration-300 border border-borders-basic-subdued bg-backgrounds-primary focus-visible:outline-none focus-visible:border-borders-basic-subdued focus-visible:ring-0 file:border-0 file:bg-backgrounds-primary file:text-sm placeholder:text-texts-basic-dim rounded-esm "
+                  )}
+                  type="text"
+                  name="subtitle"
+                  id="subtitle"
+                  rows="7"
+                  onChange={field.onChange}
+                  value={field.value}
+                  cols={7}
+                  ref={subtitle}
+                />
+                <ValidateTextInput state={state} name="subtitle" />
+              </div>
+            );
+          }}
+        />
+        <Controller
+          control={control}
+          name="category"
+          render={({ field, fieldState }) => {
+            return (
+              <div>
+                <div className="mb-1 text-sm text-texts-basic-dim font-normal ">
+                  <label className="text-neutral-500">
+                    {t("create.category")}
+                  </label>
+                </div>
+                <input
+                  className={cn(
+                    "relative flex w-full h-10 px-3 py-1 md:text-sm transition-all duration-300 border border-borders-basic-subdued bg-backgrounds-primary focus-visible:outline-none focus-visible:border-borders-basic-subdued focus-visible:ring-0 file:border-0 file:bg-backgrounds-primary file:text-sm placeholder:text-texts-basic-dim rounded-esm "
+                  )}
+                  onChange={field.onChange}
+                  value={field.value}
+                  type="text"
+                  name="category"
+                  id="category"
+                  ref={category}
+                />
+                <ValidateTextInput state={state} name="category" />
+              </div>
+            );
+          }}
+        />
+        <Controller
+          control={control}
+          name="companie"
+          render={({ field, fieldState }) => {
+            return (
+              <div>
+                <div className="mb-1 text-sm text-texts-basic-dim font-normal ">
+                  <label className="text-neutral-500">
+                    {t("create.company")}
+                  </label>
+                </div>
+                <input
+                  className={cn(
+                    "relative flex w-full h-10 px-3 py-1 md:text-sm transition-all duration-300 border border-borders-basic-subdued bg-backgrounds-primary focus-visible:outline-none focus-visible:border-borders-basic-subdued focus-visible:ring-0 file:border-0 file:bg-backgrounds-primary file:text-sm placeholder:text-texts-basic-dim rounded-esm "
+                  )}
+                  onChange={field.onChange}
+                  value={field.value}
+                  type="text"
+                  name="companie"
+                  id="companie"
+                  ref={product}
+                />
+                <ValidateTextInput state={state} name="companie" />
+              </div>
+            );
+          }}
+        />
+        <Controller
+          control={control}
+          name="urlLink"
+          render={({ field, fieldState }) => {
+            return (
+              <div>
+                <div className="mb-1 text-sm text-texts-basic-dim font-normal ">
+                  <label className="text-neutral-500">{t("create.link")}</label>
+                </div>
+                <input
+                  className={cn(
+                    "relative flex w-full h-10 px-3 py-1 md:text-sm transition-all duration-300 border border-borders-basic-subdued bg-backgrounds-primary focus-visible:outline-none focus-visible:border-borders-basic-subdued focus-visible:ring-0 file:border-0 file:bg-backgrounds-primary file:text-sm placeholder:text-texts-basic-dim rounded-esm "
+                  )}
+                  onChange={field.onChange}
+                  value={field.value}
+                  type="text"
+                  name="urlLink"
+                  id="urlLink"
+                  ref={urlLink}
+                />
+                <ValidateTextInput state={state} name="urlLink" />
+              </div>
+            );
+          }}
+        />
         <div className="flex flex-row justify-between">
           <div>
             <ButtonUploadImage id={imageId} set={(e) => setImageId(e)} />
