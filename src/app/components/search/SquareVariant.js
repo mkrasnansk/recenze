@@ -10,10 +10,10 @@ import { ImageWrapper } from "../ImageWrapper";
 export const SquareVariant = ({ post }) => {
   const t = useI18n();
   return (
-    <div className=" rounded  bg-neutral-50 h-[180px] w-[180px] border ">
+    <div className=" rounded  bg-neutral-50 h-[180px] w-[180px] border  ">
       <div className="p-2 flex flex-col gap-2 h-full  ">
         {!!post.created && (
-          <div className=" flex flex-row items-center relative">
+          <div className=" flex flex-row items-center relative gap-1">
             {!!post.imagesrc ? (
               <div className="min-w-[50px] min-h-[50px] border border-neutral-300">
                 <ImageWrapper
@@ -30,7 +30,7 @@ export const SquareVariant = ({ post }) => {
               </div>
             )}
             <div className=" w-full">
-              <h3 className=" font-semibold text-sm text-center text-neutral-900 ">
+              <h3 className=" font-semibold text-sm text-center text-neutral-900 line-clamp-2 ">
                 {post.title}
               </h3>
             </div>
@@ -38,13 +38,13 @@ export const SquareVariant = ({ post }) => {
         )}
         <div className="flex flex-col  w-full justify-center gap-1 h-full ">
           <div className="flex flex-col gap-1 ">
-            <p className=" text-sm leading-6 text-gray-600">
+            <p className=" text-xs  text-gray-600 line-clamp-5 sm:line-clamp-3">
               {post.subtitle === "notFound" || post.subtitle === "notFoundother"
                 ? t(`search.${post.subtitle}`)
                 : post.subtitle}
             </p>
           </div>
-          <div className="flex flex-col items-center justify-end gap-1 h-full ">
+          <div className="hidden sm:flex flex-col items-center justify-end gap-1 h-full ">
             {!!post.created && (
               <div className=" flex ">
                 <div className="relative flex items-center">

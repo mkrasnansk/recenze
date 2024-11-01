@@ -32,20 +32,17 @@ export const RectangleVariant = ({ post }) => {
             <div className="absolute inset-0 rounded overflow-hidden border  border-neutral-900/10" />
           </div>
         )}
-        <div className="flex flex-row  w-full justify-between gap-1">
+        <div className="flex flex-row items-center w-full justify-between gap-1">
           <div className="flex flex-col gap-1 ">
             {!!post.created && (
               <div>
-                <h3 className=" font-semibold leading-6 text-neutral-900 group-hover:text-neutral-600">
-                  <a href={"#"}>
-                    <span className="absolute " />
-                    {post.title}
-                  </a>
+                <h3 className="text-sm font-semibold text-neutral-900 group-hover:text-neutral-600">
+                  {post.title}
                 </h3>
               </div>
             )}
             <div className=" ">
-              <p className=" text-sm leading-6 text-gray-600">
+              <p className=" text-xs  text-gray-600 line-clamp-2">
                 {post.subtitle === "notFound" ||
                 post.subtitle === "notFoundother"
                   ? t(`search.${post.subtitle}`)
@@ -53,7 +50,7 @@ export const RectangleVariant = ({ post }) => {
               </p>
             </div>
           </div>
-          <div className="flex flex-col  gap-1">
+          <div className="hidden sm:flex flex-col gap-1">
             {!!post.created && (
               <div className=" flex ">
                 <div className="relative flex items-center gap-x-4">
@@ -74,7 +71,7 @@ export const RectangleVariant = ({ post }) => {
               <ExclamationTriangleIcon className="size-6  text-neutral-400 " />
             )}
             {!!post.created && (
-              <div className="text-neutral-500 text-end text-xs">
+              <div className="text-neutral-500 text-center text-[10px] w-fit text-nowrap">
                 {new Date(post.created).toLocaleDateString()}{" "}
                 {new Date(post.created).toLocaleTimeString()}
               </div>
