@@ -31,7 +31,7 @@ export const CategoriesListChoise = ({ categories }) => {
             exit={{ opacity: 0 }}
             transition={{ duration: 0.4, ease: "easeInOut" }}
             key={idx}
-            className=" bg-neutral-50 min-h-[90px] min-w-[90px] lg:min-h-[140px]  lg:min-w-[140px] h-[140px] w-[140px]  cursor-pointer   text-neutral-50 hover:text-chateau-green-300  transition delay-100 ease-out"
+            className=" bg-neutral-50 min-h-[90px] min-w-[90px] lg:min-h-[140px]  lg:min-w-[140px] h-[140px] w-[140px]  cursor-pointer filter hover:saturate-50  text-neutral-50 hover:text-chateau-green-300  transition delay-100 ease-out"
             onClick={() => handleSetCategory(item.idCategory)}
           >
             <div className="relative w-full h-full flex justify-center items-center overflow-hidden rounded">
@@ -45,12 +45,7 @@ export const CategoriesListChoise = ({ categories }) => {
               <div className="  absolute text-sm  lg:text-xl  lg:font-semibold  drop-shadow-[0_1.2px_1.2px_rgba(0,0,0,0.8)]  ">
                 {item.title}
               </div>
-              <ThreeSquares
-                vertical
-                left
-                size="xs"
-                className="border-chateau-green-300 text-chateau-green-400"
-              />
+              <ThreeSquares vertical left size="xs"  />
             </div>
           </motion.div>
         );
