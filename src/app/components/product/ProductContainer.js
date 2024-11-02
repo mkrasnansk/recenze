@@ -9,7 +9,7 @@ export const ProductContainer = ({ data }) => {
   return (
     <div className=" ">
       <div>{data.title}</div>
-      <div className="">
+      <div className="w-[500px] h-[500px]">
         {!!data.imagesrc ? (
           <div className=" border border-neutral-300">
             <ImageWrapper
@@ -21,8 +21,8 @@ export const ProductContainer = ({ data }) => {
             />
           </div>
         ) : (
-          <div className=" bg-neutral-200 flex items-center justify-center ">
-            <PhotoIcon className="size-8 text-neutral-300" />
+          <div className="w-[500px] h-[500px] bg-neutral-200 flex items-center justify-center ">
+            <PhotoIcon className="size-14 text-neutral-300" />
           </div>
         )}
       </div>

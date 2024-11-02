@@ -1,63 +1,48 @@
 "use client";
 import { useI18n } from "@/locales/client";
-import { Bars3Icon, QuestionMarkCircleIcon } from "@heroicons/react/24/outline";
-import { usePathname } from "next/navigation";
+import { Bars3Icon } from "@heroicons/react/24/outline";
+import { useRouter } from "next/navigation";
 import DropdownMenu from "../DropdownMenu";
 import { ThreeSquares } from "../ThreeSquares";
 
 export const StandardMenu = ({ open, setOpen }) => {
   const t = useI18n();
-  const path = usePathname();
+  const router = useRouter();
 
   return (
-    <div className="flex h-28 items-center justify-around border-b border-gray-200">
-      <div className="  h-full">
-        <div className="flex flex-1 items-center lg:hidden">
+    <div className=" h-28   border-b border-gray-200 flex justify-center">
+      <div className="flex flex-row max-w-7xl w-full  items-center justify-between  ">
+        <div className=" lg:h-full">
           <button
             type="button"
             onClick={() => setOpen(true)}
-            className="-ml-2 rounded-md p-2 text-neutral-500"
+            className=" ml-2 text-neutral-500 lg:hidden"
           >
-            <span className="sr-only">Open menu</span>
             <Bars3Icon aria-hidden="true" className="h-6 w-6" />
           </button>
-        </div>
-        <div className="flex relative  h-full  items-center ms-2  ">
-          <div className=" ms-12 mb-5 font-bold tracking-tight text-chateau-green-500">
-            {t("logo.recenze")}
-            <span className="text-neutral-400">{t("logo.lomka")}</span>
-            {t("logo.ie")}
+          <div
+            className="hidden lg:flex  relative lg:h-full  items-center ms-2 hover:saturate-50 cursor-pointer "
+            onClick={() => router.push("/")}
+          >
+            <div className="">
+              <ThreeSquares
+                vertical
+                left
+                className="border-neutral-400 text-chateau-green-500 "
+              />
+            </div>
+            <div className=" ms-12 mb-5 font-bold tracking-tight text-chateau-green-500">
+              {t("logo.recenze")}
+              <span className="text-neutral-400">{t("logo.lomka")}</span>
+              {t("logo.ie")}
+            </div>
           </div>
-          <ThreeSquares
-            vertical
-            left
-            className="border-neutral-400 text-chateau-green-500 "
-          />
         </div>
-      </div>
 
-      <div>
-        <div className="flex flex-1 items-center justify-end">
-          <div className="flex items-center lg:ml-8">
-            {/* Help */}
-            <a
-              href="#"
-              className="p-2 text-gray-400 hover:text-gray-500 lg:hidden"
-            >
-              <span className="sr-only">{t("topbar.help")}</span>
-              <QuestionMarkCircleIcon aria-hidden="true" className="h-6 w-6" />
-            </a>
-            <a
-              href="#"
-              className="hidden text-sm font-medium text-gray-700 hover:text-gray-800 lg:block"
-            >
-              {t("topbar.help")}
-            </a>
-
-            <div className="ml-4 flow-root lg:ml-8">
-              <div className="group -m-2 flex items-center p-2">
-                <DropdownMenu />
-              </div>
+        <div>
+          <div className="flex flex-row items-center gap-4">
+            <div className=" p-2">
+              <DropdownMenu className="h-6 w-6" />
             </div>
           </div>
         </div>

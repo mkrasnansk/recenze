@@ -1,22 +1,13 @@
-import {
-    Menu,
-    MenuButton,
-    MenuItem,
-    MenuItems
-} from "@headlessui/react";
+import { Menu, MenuButton, MenuItem, MenuItems } from "@headlessui/react";
 import { UserIcon } from "@heroicons/react/24/outline";
 import ThemeToggler from "./buttons/ThemeToggler";
 
 export default function DropdownMenu() {
   return (
     <Menu as="div" className="relative inline-block text-left">
-      <div>
-        <MenuButton className="flex items-center rounded-full  text-neutral-400 hover:text-gray-600 ">
-          <span className="sr-only">Open options</span>
-          <UserIcon aria-hidden="true" className="h-6 w-6" />
-        </MenuButton>
-      </div>
-
+      <MenuButton className="flex items-center   text-neutral-400 hover:text-gray-600 ">
+        <UserIcon aria-hidden="true" className="h-6 w-6" />
+      </MenuButton>
       <MenuItems
         transition
         className="absolute right-0 z-10 mt-2 w-56 origin-top-right rounded-md bg-white shadow-lg ring-1 ring-black ring-opacity-5 transition focus:outline-none data-[closed]:scale-95 data-[closed]:transform data-[closed]:opacity-0 data-[enter]:duration-100 data-[leave]:duration-75 data-[enter]:ease-out data-[leave]:ease-in"
