@@ -1,15 +1,11 @@
 "use client";
 import { getRecenze } from "@/actions/db/getRecenze";
-import { useI18n } from "@/locales/client";
 import { AnimatePresence } from "framer-motion";
 import { useCallback, useEffect, useState } from "react";
 import { useSelector } from "react-redux";
 import { LastAddedItem } from "./LastAddedItem";
-import { BeforeLastAddedItem } from "./BeforeLastAddedItem";
-import { AfterLastAddedItem } from "./AfterLastAddedItem";
 
 export const LastAdded = () => {
-  const t = useI18n();
   const category = useSelector((state) => state.category.active);
   const [lastReviews, setLastReviews] = useState([]);
 
