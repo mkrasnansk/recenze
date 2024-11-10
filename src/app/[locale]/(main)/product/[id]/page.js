@@ -1,3 +1,4 @@
+import { getCompany } from "@/actions/db/getCompany";
 import { getProductDetail } from "@/actions/db/getProductDetail";
 import Loading from "@/app/[locale]/loading";
 import { ProductContainer } from "@/app/components/product/ProductContainer";
@@ -16,6 +17,9 @@ const fetchDetail = async (id) => {
 
 const page = async ({ params }) => {
   const detailData = await fetchDetail(params.id);
+  console.log(detailData);
+  
+  const company = await getCompany(detailData[0].companyId);
 
   if (!detailData) {
     redirect("/");
@@ -23,7 +27,9 @@ const page = async ({ params }) => {
 
   return (
     <Suspense fallback={<Loading />}>
-      {detailData && <ProductContainer data={detailData[0]} />}
+      {detailData && (
+        <ProductContainer data={{ ...detailData[0], company: company.name }} />
+      )}
     </Suspense>
   );
 };

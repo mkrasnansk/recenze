@@ -7,6 +7,7 @@ import { useRouter } from "next/navigation";
 
 export const LastAddedItem = ({ post, index, alowedDivider }) => {
   const router = useRouter();
+console.log(post,'post');
 
   return (
     <motion.div
@@ -48,8 +49,8 @@ export const LastAddedItem = ({ post, index, alowedDivider }) => {
               </div>
               <div className="flex items-center gap-x-4 text-xs ">
                 <div className="text-neutral-500">
-                  {new Date(post.created).toLocaleDateString()}{" "}
-                  {new Date(post.created).toLocaleTimeString()}
+                  {new Date(post.created_at).toLocaleDateString()}{" "}
+                  {new Date(post.created_at).toLocaleTimeString()}
                 </div>
               </div>
             </div>

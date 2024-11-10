@@ -15,129 +15,6 @@ import { ArrowUturnLeftIcon } from "@heroicons/react/24/outline";
 import { ThreeSquares } from "../ThreeSquares";
 import { useI18n } from "@/locales/client";
 
-const dummy = [
-  {
-    idCategory: 1,
-    title: "elektronika",
-    imgSrc: placeholder,
-    description: "Recenzie na elektronické zariadenia a gadgety.",
-    created_at: "2024-10-27T11:08:35.000Z",
-    updated_at: "2024-10-27T13:04:16.000Z",
-  },
-  {
-    idCategory: 2,
-    title: "moda",
-    imgSrc: placeholder,
-    description: "Recenzie na oblečenie, obuv a módne doplnky.",
-    created_at: "2024-10-27T11:08:35.000Z",
-    updated_at: "2024-10-27T13:05:32.000Z",
-  },
-  {
-    idCategory: 3,
-    title: "kozmetika",
-    imgSrc: placeholder,
-    description: "Recenzie na kozmetické produkty a starostlivosť o pleť.",
-    created_at: "2024-10-27T11:08:35.000Z",
-    updated_at: "2024-10-27T13:05:32.000Z",
-  },
-  {
-    idCategory: 4,
-    title: "potraviny",
-    imgSrc: placeholder,
-    description: "Recenzie na potraviny, nápoje a zdravé snacky.",
-    created_at: "2024-10-27T11:08:35.000Z",
-    updated_at: "2024-10-27T13:05:32.000Z",
-  },
-  {
-    idCategory: 5,
-    title: "domacnost",
-    imgSrc: placeholder,
-    description: "Recenzie na nábytok, spotrebiče a domácu výbavu.",
-    created_at: "2024-10-27T11:08:35.000Z",
-    updated_at: "2024-10-27T13:05:32.000Z",
-  },
-  {
-    idCategory: 6,
-    title: "zdravie",
-    imgSrc: placeholder,
-    description: "Recenzie na produkty súvisiace so zdravím a fitness.",
-    created_at: "2024-10-27T11:08:35.000Z",
-    updated_at: "2024-10-27T13:07:19.000Z",
-  },
-  {
-    idCategory: 7,
-    title: "hry",
-    imgSrc: placeholder,
-    description: "Recenzie na hry a hračky pre deti a dospelých.",
-    created_at: "2024-10-27T11:08:35.000Z",
-    updated_at: "2024-10-27T13:08:39.000Z",
-  },
-  {
-    idCategory: 8,
-    title: "cestovanie",
-    imgSrc: placeholder,
-    description: "Recenzie na cestovné služby, ubytovanie a zážitky.",
-    created_at: "2024-10-27T11:08:35.000Z",
-    updated_at: "2024-10-27T13:05:32.000Z",
-  },
-  {
-    idCategory: 9,
-    title: "technologie",
-    imgSrc: placeholder,
-    description: "Recenzie na softvér, aplikácie a technologické inovácia.",
-    created_at: "2024-10-27T11:08:35.000Z",
-    updated_at: "2024-10-27T13:05:32.000Z",
-  },
-  {
-    idCategory: 10,
-    title: "knihy",
-    imgSrc: placeholder,
-    description: "Recenzie na knihy, filmy a hudobné dielo.",
-    created_at: "2024-10-27T11:08:35.000Z",
-    updated_at: "2024-10-27T13:05:32.000Z",
-  },
-  {
-    idCategory: 11,
-    title: "sluzby",
-    imgSrc: placeholder,
-    description: null,
-    created_at: "2024-10-28T05:38:38.000Z",
-    updated_at: "2024-10-28T05:40:38.000Z",
-  },
-  {
-    idCategory: 12,
-    title: "cars",
-    imgSrc: placeholder,
-    description: null,
-    created_at: "2024-10-28T05:40:32.000Z",
-    updated_at: "2024-10-28T05:41:05.000Z",
-  },
-  {
-    idCategory: 13,
-    title: "hotels",
-    imgSrc: placeholder,
-    description: null,
-    created_at: "2024-10-28T05:42:31.000Z",
-    updated_at: "2024-10-28T05:43:11.000Z",
-  },
-  {
-    idCategory: 14,
-    title: "restaurants",
-    imgSrc: placeholder,
-    description: null,
-    created_at: "2024-10-28T05:42:42.000Z",
-    updated_at: "2024-10-28T05:43:12.000Z",
-  },
-  {
-    idCategory: 15,
-    title: "ine",
-    imgSrc: placeholder,
-    description: null,
-    created_at: "2024-10-28T06:50:58.000Z",
-    updated_at: "2024-10-30T07:31:37.000Z",
-  },
-];
-
 const getCategoriesCall = async () => {
   try {
     const category = await getCategories();
@@ -173,7 +50,7 @@ export const CategoriesContainer = () => {
               onClick={() => dispatch(handleSetActiveCategory(null))}
             >
               <p className="z-40  absolute text-center text-4xl sm:text-5xl  cursor-pointer   lg:text-6xl  font-semibold drop-shadow-[0_1.2px_1.2px_rgba(0,0,0,0.8)]  text-chateau-green-500  ">
-                {t(`categories.list.${categories[activeCategory]?.title}`)}
+                {t(`categories.list.${categories[activeCategory-1]?.title}`)}
               </p>
               <motion.div
                 initial={{ opacity: 0 }}
@@ -190,8 +67,8 @@ export const CategoriesContainer = () => {
                      33vw"
                   h={250}
                   w={250}
-                  src={categories[activeCategory]?.imgSrc}
-                  alt={categories[activeCategory]?.title}
+                  src={categories[activeCategory - 1]?.imgsrc}
+                  alt={categories[activeCategory - 1]?.title}
                 />
                 <ThreeSquares
                   horizontal
