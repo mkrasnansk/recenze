@@ -18,11 +18,12 @@ const sk = {
     ie: "ie",
   },
   home: {
+    displaytitle: "Nepodliehajme emóciám!",
     searchPlaceholder: "Hladaj recenziu",
     search: "Hladať recenzie!",
     topTitle: "Recenze/ie",
     topSubTitle:
-      "Každý z nás môže prispieť k lepšiemu svetu.  Aj malý skutok má veľkú silu, ak ho urobí dosť ľudí.  Zapojte sa a to pomôže vášmu okoliu. Spoločne môžeme dosiahnuť viac a vytvoriť krajšie a príjemnejšie miesto pre život.",
+      "Nechaj svoju stopu. Vytvorme svet, v ktorom chceme žiť.",
     lastAddTitle: "Naposledy pridané",
     subtitle: {
       kazdy: "Každý",
