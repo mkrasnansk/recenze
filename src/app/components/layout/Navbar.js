@@ -10,6 +10,7 @@ import { motion } from "framer-motion";
 import { PlusGrid, PlusGridItem, PlusGridRow } from "./PlusGrid";
 import Link from "next/link";
 import { Logo } from "../assets/Logo";
+import { ThreeSquares } from "../ThreeSquares";
 
 const links = [
   // { href: "/pricing", label: "Pricing" },
@@ -25,7 +26,7 @@ function DesktopNav() {
         <PlusGridItem key={href} className="relative flex">
           <Link
             href={href}
-            className="flex items-center px-4 py-3 text-base font-medium text-gray-950 bg-blend-multiply data-[hover]:bg-black/[2.5%]"
+            className="flex items-center px-4 py-3 text-base font-medium text-gray-950 bg-blend-multiply hover:bg-black/5"
           >
             {label}
           </Link>
@@ -83,7 +84,15 @@ export function Navbar({ banner }) {
           <div className="relative flex gap-6">
             <PlusGridItem className="py-3">
               <Link href="/">
-                <Logo className="h-9" />
+                {/* <Logo className="h-9" /> */}
+                <div className="w-16 h-10" >
+                  <ThreeSquares
+                    vertical
+                    left
+                    size={'xs'}
+                    className="border-neutral-400 text-chateau-green-500 "
+                  />
+                </div>
               </Link>
             </PlusGridItem>
             {banner && (
