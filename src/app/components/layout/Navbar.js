@@ -90,7 +90,7 @@ export function Navbar({ banner }) {
                     vertical
                     left
                     size={'xs'}
-                    className="border-neutral-400 text-chateau-green-500 "
+                    className="border-amber-800 text-amber-900 "
                   />
                 </div>
               </Link>

@@ -1,28 +1,67 @@
 "use client";
+import { getLastFourReviews, searchReviews } from "@/actions/db/getRecenze";
 import { BentoCard } from "@/app/components/BentoCard";
+import { CategoryDropdown } from "@/app/components/categories/CategoryDropdown";
 import { Gradient } from "@/app/components/Gradient";
 import HomeContainer from "@/app/components/home/HomeContainer";
 import { Container } from "@/app/components/layout/Container";
 import { Footer } from "@/app/components/layout/Footer";
 import { Navbar } from "@/app/components/layout/Navbar";
 import { LinkedAvatars } from "@/app/components/LinkedAvatars";
-import { LogoCloud } from "@/app/components/LogoCloud";
 import { LogoCluster } from "@/app/components/LogoCluster";
 import { LogoTimeline } from "@/app/components/LogoTimeline";
 import { Map } from "@/app/components/Map";
-import { Testimonials } from "@/app/components/Testimonials";
+import { SearchingSection } from "@/app/components/SearchingSection";
 import { Subheading } from "@/app/components/Text";
 import { useI18n } from "@/locales/client";
-import { Button } from "@headlessui/react";
+import { handleSetDataReviews } from "@/store/features/createRecenze/createRecenzeSlice";
 import {
-  ChevronRightIcon,
-  ExclamationCircleIcon,
-} from "@heroicons/react/24/outline";
+  handleChangeSearchingValue,
+  handleSetIsSearching,
+  handleSetSearchSectionTitles,
+} from "@/store/features/searching/searchingSlice";
+import { ExclamationCircleIcon } from "@heroicons/react/24/outline";
 import { Heading } from "@radix-ui/themes";
-import Link from "next/link";
+import { useEffect } from "react";
+import { useDispatch, useSelector } from "react-redux";
 
 function Hero() {
   const t = useI18n();
+  const dispatch = useDispatch();
+  const searchingValue = useSelector((state) => state.searching.searchingValue);
+  const category = useSelector((state) => state.category.active);
+
+  const handleSearch = (e) => {
+    dispatch(handleChangeSearchingValue(e.target.value));
+    dispatch(handleSetIsSearching(true));
+  };
+
+  const getProducts = () => {
+    searchReviews(searchingValue, category).then((res) => {
+      dispatch(handleSetDataReviews(res));
+    });
+  };
+
+  useEffect(() => {
+    if (searchingValue === "") {
+      dispatch(handleSetSearchSectionTitles("last"));
+
+      getLastFourReviews(category)
+        .then((res) => {
+          dispatch(handleSetDataReviews(res));
+        })
+        .catch((e) => {
+          dispatch(handleSetDataReviews([]));
+        });
+    }
+  }, [searchingValue, category]);
+
+  const handleSubmit = (e) => {
+    e.preventDefault();
+    dispatch(handleSetSearchSectionTitles("search"));
+    getProducts();
+  };
+
   return (
     <div className="relative">
       <Gradient className="absolute inset-2 bottom-0 rounded-3xl ring-1 ring-inset ring-black/5" />
@@ -34,31 +73,23 @@ function Hero() {
               <span className="text-black">{t("logo.lomka")}</span>
               {t("logo.ie")}
             </div>
-            // <Link
-            //   href="/blog/radiant-raises-100m-series-a-from-tailwind-ventures"
-            //   className="flex items-center gap-1 rounded-full bg-amber-800/35 px-3 py-0.5 text-sm/6 font-medium text-white data-[hover]:bg-fuchsia-950/30"
-            // >
-            //   Radiant raises $100M Series A from Tailwind Ventures
-            //   <ChevronRightIcon className="size-4" />
-            // </Link>
           }
         />
-        <div className="pb-24 pt-16 sm:pb-32 sm:pt-24 md:pb-48 md:pt-32">
-          <h1 className="font-display text-balance text-6xl/[0.9] font-medium tracking-tight text-gray-950 sm:text-8xl/[0.8] md:text-9xl/[0.8]">
+        <div className="pb-8 pt-16 sm:pb-16 sm:pt-24 md:pb-28 md:pt-32">
+          <h1 className="font-display text-balance text-4xl/[0.9] font-medium tracking-tight text-gray-950 md:text-8xl/[0.8] lg:text-9xl/[0.8]">
             {t("home.displaytitle")}
           </h1>
-          <p className="mt-8 max-w-lg text-xl/7 font-medium text-gray-950/75 sm:text-2xl/8">
+          <p className="mt-8 max-w-lg text-lg/7 font-medium text-gray-950/75 sm:text-2xl/8">
             {t("home.topSubTitle")}
           </p>
           <div className="mt-12 flex flex-col gap-x-6 gap-y-4 sm:flex-row">
-            <form className=" flex max-w-md gap-x-4">
-              <label htmlFor="search" className="sr-only">
-                search
-              </label>
+            <form onSubmit={handleSubmit} className=" flex max-w-md gap-x-4">
               <input
                 id="search"
                 name="search"
                 type="text"
+                value={searchingValue}
+                onChange={(e) => handleSearch(e)}
                 required
                 placeholder="Search"
                 className="placeholder:text-white min-w-0 flex-auto rounded-md border-0 bg-amber-950/25 px-3.5 py-2 text-white shadow-sm ring-1 ring-inset ring-white/10 focus:ring-2 focus:ring-inset focus:ring-white sm:text-sm/6"
@@ -72,18 +103,9 @@ function Hero() {
             </form>
           </div>
         </div>
-      </Container>
-    </div>
-  );
-}
-
-function FeatureSection() {
-  return (
-    <div className="overflow-hidden">
-      <Container className="pb-24">
-        <Heading as="h2" className="max-w-3xl">
-          A snapshot of your entire sales pipeline.
-        </Heading>
+        <div className="flex justify-end pb-4 md:pb-8">
+          <CategoryDropdown />
+        </div>
       </Container>
     </div>
   );
@@ -203,25 +225,22 @@ function DarkBentoSection() {
   );
 }
 
-export default function Home() {
+const page = () => {
   return (
     <>
       <div className="overflow-hidden">
         <Hero />
         <main>
-          <Container className="mt-10">
-            <LogoCloud />
-          </Container>
-          <div className="bg-gradient-to-b from-white from-50% to-gray-100 py-32">
-            <FeatureSection />
+          <SearchingSection />
+          {/* <div className="bg-gradient-to-b from-white from-50% to-gray-100 py-32">
             <BentoSection />
           </div>
-          <DarkBentoSection />
+          <DarkBentoSection /> */}
         </main>
-        <Testimonials />
         <Footer />
       </div>
-      <HomeContainer />
+      {/* <HomeContainer /> */}
     </>
   );
-}
+};
+export default page;

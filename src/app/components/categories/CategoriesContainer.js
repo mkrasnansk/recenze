@@ -10,7 +10,6 @@ import { CategoriesListChoise } from "./CategoriesListChoise";
 import { AnimatePresence, motion } from "framer-motion";
 import { getCategories } from "@/actions/db/getCategories";
 import { ImageWrapper } from "../ImageWrapper";
-import placeholder from "/assets/image/image.png";
 import { ArrowUturnLeftIcon } from "@heroicons/react/24/outline";
 import { ThreeSquares } from "../ThreeSquares";
 import { useI18n } from "@/locales/client";

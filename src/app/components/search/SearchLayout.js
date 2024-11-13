@@ -51,8 +51,6 @@ export default function SearchLayout() {
   const [sortedVariant, setSortedVariant] = useState("square");
 
   const handleChangeSortingVariant = () => {
-    console.log(sortedVariant, "change");
-
     sortedVariant !== "square"
       ? setSortedVariant("square")
       : setSortedVariant("rectangle");

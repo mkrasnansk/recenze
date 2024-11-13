@@ -70,7 +70,6 @@ export const SearchAddField = () => {
         dispatch(handleSetDataReviews(res));
       });
     }
-    console.log("category callback");
   }, [category]);
 
   return (

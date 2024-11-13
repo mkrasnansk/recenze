@@ -1,5 +1,5 @@
 "use client";
-import { getRecenze } from "@/actions/db/getRecenze";
+import { getLastFourReviews, getRecenze } from "@/actions/db/getRecenze";
 import { AnimatePresence } from "framer-motion";
 import { useCallback, useEffect, useState } from "react";
 import { useSelector } from "react-redux";
@@ -23,7 +23,7 @@ export const LastAdded = () => {
   }, [category, lastReviews]);
 
   useEffect(() => {
-    getRecenze(category)
+    getLastFourReviews(category)
       .then((res) => {
         setLastReviews(res);
       })

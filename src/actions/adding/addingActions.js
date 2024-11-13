@@ -5,13 +5,9 @@ import { addProduct } from "../db/addProduct";
 const reCallback = async (f, s) => {
   const data = Object.fromEntries(f);
 
-  console.log(data);
   const p = s.safeParse(data);
 
-  console.log(p);
-
   if (p.success) {
-    console.log("SUCCESS");
     const bodyData = {
       title: data.productTitle,
       subtitle: data.subtitle,
@@ -23,7 +19,6 @@ const reCallback = async (f, s) => {
 
     try {
       const res = await addProduct(bodyData);
-      console.log(res, "THEN-------------------------");
       return res;
     } catch (error) {
       console.log(error, "ERR THEN CATCH");

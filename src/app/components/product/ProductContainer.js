@@ -5,7 +5,6 @@ import { ImageWrapper } from "../ImageWrapper";
 import { categoryFromId } from "../assets/converting";
 
 export const ProductContainer = ({ data }) => {
-  console.log(data,'aaaa');
 
   return (
     <div className="  m-5">

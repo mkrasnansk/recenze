@@ -3,17 +3,30 @@
 import * as Headless from "@headlessui/react";
 import { ArrowLongRightIcon } from "@heroicons/react/20/solid";
 import { clsx } from "clsx";
+
 import {
+  AnimatePresence,
   motion,
   useMotionValueEvent,
   useScroll,
   useSpring,
 } from "framer-motion";
-import { useCallback, useLayoutEffect, useRef, useState } from "react";
+import {
+  useCallback,
+  useEffect,
+  useLayoutEffect,
+  useRef,
+  useState,
+} from "react";
 import useMeasure from "react-use-measure";
 import { Heading, Subheading } from "./Text";
 import { Container } from "./layout/Container";
 import Link from "next/link";
+import { searchReviews } from "@/actions/db/getRecenze";
+import { useDispatch, useSelector } from "react-redux";
+import { handleSetDataReviews } from "@/store/features/createRecenze/createRecenzeSlice";
+import { ImageWrapper } from "./ImageWrapper";
+import Image from "next/image";
 
 const testimonials = [
   {
@@ -66,9 +79,12 @@ function TestimonialCard({
   children,
   bounds,
   scrollX,
+  date,
+  desc,
   ...props
 }) {
   let ref = useRef(null);
+  const [srcState, setSrcState] = useState(!img ? "/image/image.png" : img);
 
   let computeOpacity = useCallback(() => {
     let element = ref.current;
@@ -109,11 +125,16 @@ function TestimonialCard({
       {...props}
       className="relative flex aspect-[9/16] w-72 shrink-0 snap-start scroll-ml-[var(--scroll-padding)] flex-col justify-end overflow-hidden rounded-3xl sm:aspect-[3/4] sm:w-96"
     >
-      <img
-        alt=""
-        src={img}
+      <Image
+        loading="lazy"
+        alt={srcState}
+        width={384}
+        height={600}
+        onError={() => setSrcState("/image/image.png")}
+        src={srcState}
         className="absolute inset-x-0 top-0 aspect-square w-full object-cover"
       />
+
       <div
         aria-hidden="true"
         className="absolute inset-0 rounded-3xl bg-gradient-to-t from-black from-[calc(7/16*100%)] ring-1 ring-inset ring-gray-950/10 sm:from-25%"
@@ -124,7 +145,7 @@ function TestimonialCard({
             <span aria-hidden="true" className="absolute -translate-x-full">
               “
             </span>
-            {children}
+            {desc}
             <span aria-hidden="true" className="absolute">
               ”
             </span>
@@ -147,15 +168,14 @@ function CallToAction() {
   return (
     <div>
       <p className="max-w-sm text-sm/6 text-gray-600">
-        Join the best sellers in the business and start using Radiant to hit
-        your targets today.
+        Ak chces pridat produkt musis sa k nam pridat.
       </p>
       <div className="mt-2">
         <Link
           href="#"
           className="inline-flex items-center gap-2 text-sm/6 font-medium text-pink-600"
         >
-          Get started
+          Join us
           <ArrowLongRightIcon className="size-5" />
         </Link>
       </div>
@@ -163,11 +183,14 @@ function CallToAction() {
   );
 }
 
-export function Testimonials() {
+export const SearchingSection = () => {
   let scrollRef = useRef(null);
   let { scrollX } = useScroll({ container: scrollRef });
   let [setReferenceWindowRef, bounds] = useMeasure();
   let [activeIndex, setActiveIndex] = useState(0);
+
+  const reviews = useSelector((state) => state.createRecenze.searchDataReviews);
+  const titles = useSelector((state) => state.searching.searchingSectionTitles);
 
   useMotionValueEvent(scrollX, "change", (x) => {
     setActiveIndex(Math.floor(x / scrollRef.current.children[0].clientWidth));
@@ -179,52 +202,62 @@ export function Testimonials() {
     scrollRef.current.scrollTo({ left: (width + gap) * index });
   }
 
+  console.log(reviews);
+
   return (
-    <div className="overflow-hidden py-32">
+    <div className="overflow-hidden py-8 md:py-32">
       <Container>
         <div ref={setReferenceWindowRef}>
-          <Subheading>What everyone is saying</Subheading>
+          <Subheading>{titles.tag}</Subheading>
           <Heading as="h3" className="mt-2">
-            Trusted by professionals.
+            {titles.title}
           </Heading>
         </div>
       </Container>
       <div
         ref={scrollRef}
         className={clsx([
-          "mt-16 flex gap-8 px-[var(--scroll-padding)]",
+          "mt-4 md:mt-16 flex gap-8 px-[var(--scroll-padding)]",
           "[scrollbar-width:none] [&::-webkit-scrollbar]:hidden",
           "snap-x snap-mandatory overflow-x-auto overscroll-x-contain scroll-smooth",
           "[--scroll-padding:max(theme(spacing.6),calc((100vw-theme(maxWidth.2xl))/2))] lg:[--scroll-padding:max(theme(spacing.8),calc((100vw-theme(maxWidth.7xl))/2))]",
         ])}
       >
-        {testimonials.map(({ img, name, title, quote }, testimonialIndex) => (
-          <TestimonialCard
-            key={testimonialIndex}
-            name={name}
-            title={title}
-            img={img}
-            bounds={bounds}
-            scrollX={scrollX}
-            onClick={() => scrollTo(testimonialIndex)}
-          >
-            {quote}
-          </TestimonialCard>
-        ))}
+        <AnimatePresence initial={false} mode={"sync"}>
+          {reviews.map(
+            (
+              { title, firstname, lastname, subtitle, imagesrc, created_at },
+              testimonialIndex
+            ) => (
+              <TestimonialCard
+                key={created_at}
+                name={`${firstname} ${lastname}`}
+                title={title}
+                img={imagesrc}
+                bounds={bounds}
+                scrollX={scrollX}
+                date={created_at}
+                onClick={() => scrollTo(testimonialIndex)}
+                desc={subtitle}
+              ></TestimonialCard>
+            )
+          )}
+        </AnimatePresence>
         <div className="w-[42rem] shrink-0 sm:w-[54rem]" />
       </div>
-      <Container className="mt-16">
+      <Container className="mt-8 md:mt-16">
         <div className="flex justify-between">
           <CallToAction />
           <div className="hidden sm:flex sm:gap-2">
-            {testimonials.map(({ name }, testimonialIndex) => (
+            {reviews.map(({ title }, testimonialIndex) => (
               <Headless.Button
+                type="button"
                 key={testimonialIndex}
                 onClick={() => scrollTo(testimonialIndex)}
                 data-active={
                   activeIndex === testimonialIndex ? true : undefined
                 }
-                aria-label={`Scroll to testimonial from ${name}`}
+                aria-label={`Scroll to testimonial from ${title}`}
                 className={clsx(
                   "size-2.5 rounded-full border border-transparent bg-gray-300 transition",
                   "data-[active]:bg-gray-400 data-[hover]:bg-gray-400",
@@ -237,4 +270,4 @@ export function Testimonials() {
       </Container>
     </div>
   );
-}
+};

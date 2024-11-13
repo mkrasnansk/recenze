@@ -17,7 +17,6 @@ const fetchDetail = async (id) => {
 
 const page = async ({ params }) => {
   const detailData = await fetchDetail(params.id);
-  console.log(detailData);
   
   const company = await getCompany(detailData[0].companyId);
 

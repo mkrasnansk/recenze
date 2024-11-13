@@ -7,7 +7,6 @@ import { useRouter } from "next/navigation";
 
 export const LastAddedItem = ({ post, index, alowedDivider }) => {
   const router = useRouter();
-console.log(post,'post');
 
   return (
     <motion.div
