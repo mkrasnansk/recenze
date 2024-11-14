@@ -11,66 +11,14 @@ import {
   useScroll,
   useSpring,
 } from "framer-motion";
-import {
-  useCallback,
-  useEffect,
-  useLayoutEffect,
-  useRef,
-  useState,
-} from "react";
+import Image from "next/image";
+import Link from "next/link";
+import { useCallback, useLayoutEffect, useRef, useState } from "react";
+import { useSelector } from "react-redux";
 import useMeasure from "react-use-measure";
 import { Heading, Subheading } from "./Text";
 import { Container } from "./layout/Container";
-import Link from "next/link";
-import { searchReviews } from "@/actions/db/getRecenze";
-import { useDispatch, useSelector } from "react-redux";
-import { handleSetDataReviews } from "@/store/features/createRecenze/createRecenzeSlice";
-import { ImageWrapper } from "./ImageWrapper";
-import Image from "next/image";
-
-const testimonials = [
-  {
-    img: "/testimonials/tina-yards.jpg",
-    name: "Tina Yards",
-    title: "VP of Sales, Protocol",
-    quote:
-      "Thanks to Radiant, we’re finding new leads that we never would have found with legal methods.",
-  },
-  {
-    img: "/testimonials/conor-neville.jpg",
-    name: "Conor Neville",
-    title: "Head of Customer Success, TaxPal",
-    quote:
-      "Radiant made undercutting all of our competitors an absolute breeze.",
-  },
-  {
-    img: "/testimonials/amy-chase.jpg",
-    name: "Amy Chase",
-    title: "Head of GTM, Pocket",
-    quote:
-      "We closed a deal in literally a few minutes because we knew their exact budget.",
-  },
-  {
-    img: "/testimonials/veronica-winton.jpg",
-    name: "Veronica Winton",
-    title: "CSO, Planeteria",
-    quote:
-      "We’ve managed to put two of our main competitors out of business in 6 months.",
-  },
-  {
-    img: "/testimonials/dillon-lenora.jpg",
-    name: "Dillon Lenora",
-    title: "VP of Sales, Detax",
-    quote: "I was able to replace 80% of my team with RadiantAI bots.",
-  },
-  {
-    img: "/testimonials/harriet-arron.jpg",
-    name: "Harriet Arron",
-    title: "Account Manager, Commit",
-    quote:
-      "I’ve smashed all my targets without having to speak to a lead in months.",
-  },
-];
+import { EmptyReviewsList } from "./EmptyReviewsList";
 
 function TestimonialCard({
   name,
@@ -214,6 +162,9 @@ export const SearchingSection = () => {
           </Heading>
         </div>
       </Container>
+
+      {!reviews.length && <EmptyReviewsList />}
+
       <div
         ref={scrollRef}
         className={clsx([

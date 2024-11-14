@@ -1,4 +1,8 @@
-import { handleSetActiveCategory } from "@/store/features/category/categorySlice";
+import { getCategories } from "@/actions/db/getCategories";
+import {
+  handleSetActiveCategory,
+  handleSetCategories,
+} from "@/store/features/category/categorySlice";
 import {
   Button,
   Menu,
@@ -7,8 +11,7 @@ import {
   MenuItems,
 } from "@headlessui/react";
 import { CheckIcon, ChevronUpDownIcon } from "@heroicons/react/24/outline";
-import Link from "next/link";
-import React from "react";
+import { useEffect } from "react";
 import { useDispatch, useSelector } from "react-redux";
 
 export const CategoryDropdown = () => {
@@ -16,6 +19,12 @@ export const CategoryDropdown = () => {
   const categories = useSelector((state) => state.category.categories);
   const selected = useSelector((state) => state.category.active);
   console.log(selected);
+
+  useEffect(() => {
+    getCategories().then((res) => {
+      dispatch(handleSetCategories(res));
+    });
+  }, []);
 
   return (
     <Menu>
