@@ -11,20 +11,19 @@ function CallToAction() {
   return (
     <div className="relative pb-16 pt-20 text-center sm:py-24">
       <hgroup>
-        <Subheading>Get started</Subheading>
+        <Subheading>Poď s nami</Subheading>
         <p className="mt-6 text-3xl font-medium tracking-tight text-amber-950 sm:text-5xl">
-          Ready to dive in?
+          Recenzie šité na mieru
           <br />
-          Start your free trial today.
+          priamo pre teba.
         </p>
       </hgroup>
       <p className="mx-auto mt-6 max-w-xs text-sm/6 text-amber-800">
-        Get the cheat codes for selling and unlock your team&apos;s revenue
-        potential.
+        Prispôsob si svoje záujmy a buď informovaný
       </p>
       <div className="mt-6">
-        <Button className="w-full sm:w-auto text-amber-950" href="#">
-          Get started
+        <Button className="flex-none rounded-md bg-amber-950 px-3.5 py-2.5 text-sm font-semibold text-amber-100 shadow-sm hover:text-amber-200 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white">
+          Klikni a objavuj
         </Button>
       </div>
     </div>
@@ -32,11 +31,13 @@ function CallToAction() {
 }
 
 function SitemapHeading({ children }) {
-  return <h3 className="text-sm/6 font-medium text-gray-950/50">{children}</h3>;
+  return (
+    <h3 className="text-sm/3 font-medium text-amber-950/50">{children}</h3>
+  );
 }
 
 function SitemapLinks({ children }) {
-  return <ul className="mt-6 space-y-4 text-sm/6">{children}</ul>;
+  return <ul className="mt-3 text-sm/6">{children}</ul>;
 }
 
 function SitemapLink(props) {
@@ -44,7 +45,7 @@ function SitemapLink(props) {
     <li>
       <Link
         {...props}
-        className="font-medium text-gray-950 data-[hover]:text-gray-950/75"
+        className="font-medium text-amber-950 data-[hover]:text-amber-950/75"
       />
     </li>
   );
@@ -52,28 +53,12 @@ function SitemapLink(props) {
 
 function Sitemap() {
   return (
-    <>
-      <div>
-        <SitemapHeading>Product</SitemapHeading>
-        <SitemapLinks>
-          <SitemapLink href="/pricing">Pricing</SitemapLink>
-          <SitemapLink href="#">Analysis</SitemapLink>
-          <SitemapLink href="#">API</SitemapLink>
-        </SitemapLinks>
-      </div>
-      <div>
-        <SitemapHeading>Company</SitemapHeading>
-        <SitemapLinks>
-          <SitemapLink href="#">Careers</SitemapLink>
-          <SitemapLink href="/blog">Blog</SitemapLink>
-          <SitemapLink href="/company">Company</SitemapLink>
-        </SitemapLinks>
-      </div>
+    <div className="flex  w-full justify-end gap-10 p-2">
       <div>
         <SitemapHeading>Support</SitemapHeading>
         <SitemapLinks>
           <SitemapLink href="#">Help center</SitemapLink>
-          <SitemapLink href="#">Community</SitemapLink>
+          {/* <SitemapLink href="#">Community</SitemapLink> */}
         </SitemapLinks>
       </div>
       <div>
@@ -83,7 +68,7 @@ function Sitemap() {
           <SitemapLink href="#">Privacy policy</SitemapLink>
         </SitemapLinks>
       </div>
-    </>
+    </div>
   );
 }
 
@@ -148,8 +133,8 @@ function SocialLinks() {
 
 function Copyright() {
   return (
-    <div className="text-sm/6 text-amber-800">
-      &copy; {new Date().getFullYear()} Radiant Inc.
+    <div className="text-sm/6 text-amber-800 uppercase">
+      &copy; {new Date().getFullYear()} recenze
     </div>
   );
 }
@@ -163,7 +148,7 @@ export function Footer() {
           <CallToAction />
           <PlusGrid className="pb-16">
             <PlusGridRow>
-              <div className="grid grid-cols-2 gap-y-10  lg:grid-cols-6 lg:gap-8">
+              <div className="flex flex-row">
                 <div className="col-span-2 flex">
                   <PlusGridItem className="py-3">
                     <Link href="/">
@@ -179,9 +164,7 @@ export function Footer() {
                     </Link>
                   </PlusGridItem>
                 </div>
-                <div className="col-span-2 grid grid-cols-2 gap-x-8 gap-y-12 lg:col-span-4 lg:grid-cols-subgrid lg:pt-6">
-                  {/* <Sitemap /> */}
-                </div>
+                <Sitemap />
               </div>
             </PlusGridRow>
             <PlusGridRow className="flex justify-between">
