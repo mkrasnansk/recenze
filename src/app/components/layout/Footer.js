@@ -1,3 +1,4 @@
+"use client";
 import { Button } from "@headlessui/react";
 import { Subheading } from "../Text";
 import Link from "next/link";
@@ -6,8 +7,11 @@ import { Container } from "./Container";
 import { PlusGrid, PlusGridItem, PlusGridRow } from "./PlusGrid";
 import { Logo } from "../assets/Logo";
 import { ThreeSquares } from "../ThreeSquares";
+import { useDispatch } from "react-redux";
+import { handleOpenNotification } from "@/store/features/notification/notificationSlice";
 
 function CallToAction() {
+  const dispatch = useDispatch();
   return (
     <div className="relative pb-16 pt-20 text-center sm:py-24">
       <hgroup>
@@ -22,7 +26,10 @@ function CallToAction() {
         Prispôsob si svoje záujmy a buď informovaný
       </p>
       <div className="mt-6">
-        <Button className="flex-none rounded-md bg-amber-950 px-3.5 py-2.5 text-sm font-semibold text-amber-100 shadow-sm hover:text-amber-200 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white">
+        <Button
+          onClick={() => dispatch(handleOpenNotification(true))}
+          className="flex-none rounded-md bg-amber-950 px-3.5 py-2.5 text-sm font-semibold text-amber-100 shadow-sm hover:text-amber-200 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"
+        >
           Klikni a objavuj
         </Button>
       </div>

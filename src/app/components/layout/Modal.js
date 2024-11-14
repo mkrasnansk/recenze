@@ -16,6 +16,7 @@ import {
   DrawerTitle,
 } from "./Drawer";
 import { handleOpenModal } from "@/store/features/modal/modalSlice";
+import { Notification } from "../Notification";
 
 export function Modal({ open, set, children, cb = () => null }) {
   const isDesktop = useMediaQuery("(min-width: 768px)");
@@ -48,6 +49,7 @@ export function Modal({ open, set, children, cb = () => null }) {
 
 export const ModalWraper = ({ children }) => {
   const modalOpen = useSelector((state) => state.modalState.open);
+  const notificationOpen = useSelector((state) => state.notificationState.open);
   const dispatch = useDispatch();
   const handleModal = (isOpen) => {
     if (modalOpen !== isOpen) {
@@ -57,6 +59,7 @@ export const ModalWraper = ({ children }) => {
   return (
     <>
       <Modal open={modalOpen} set={handleModal} />
+      <Notification open={notificationOpen} />
       {children}
     </>
   );
