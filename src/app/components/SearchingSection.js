@@ -170,8 +170,6 @@ export const SearchingSection = () => {
     scrollRef.current.scrollTo({ left: (width + gap) * index });
   }
 
-  console.log(reviews);
-
   return (
     <div className="overflow-hidden py-8 md:py-32">
       <Container>

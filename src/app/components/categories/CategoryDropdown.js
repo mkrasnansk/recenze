@@ -18,7 +18,6 @@ export const CategoryDropdown = () => {
   const dispatch = useDispatch();
   const categories = useSelector((state) => state.category.categories);
   const selected = useSelector((state) => state.category.active);
-  console.log(selected);
 
   useEffect(() => {
     getCategories().then((res) => {

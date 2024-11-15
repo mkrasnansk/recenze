@@ -22,7 +22,7 @@ export const EmptyReviewsList = () => {
           initial={{ opacity: 0 }}
           animate={{ opacity: 1 }}
           exit={{ opacity: 0 }}
-          transition={{ duration: 0.4, delay: 0.4, ease: "easeInOut" }}
+          transition={{ duration: 0.5, delay: 0.4, ease: "easeInOut" }}
           key={"first"}
           className="bg-neutral-50 border border-amber-300 p-2 rounded-md"
         >
@@ -32,7 +32,7 @@ export const EmptyReviewsList = () => {
           initial={{ opacity: 0 }}
           animate={{ opacity: 1 }}
           exit={{ opacity: 0 }}
-          transition={{ duration: 0.4, delay: 0.8, ease: "easeInOut" }}
+          transition={{ duration: 0.5, delay: 1, ease: "easeInOut" }}
           key={"second"}
           className="bg-neutral-50 border border-amber-300 p-2 rounded-md"
         >
@@ -42,7 +42,7 @@ export const EmptyReviewsList = () => {
           initial={{ opacity: 0 }}
           animate={{ opacity: 1 }}
           exit={{ opacity: 0 }}
-          transition={{ duration: 0.4, delay: 1.2, ease: "easeInOut" }}
+          transition={{ duration: 0.5, delay: 1.6, ease: "easeInOut" }}
           key={"third"}
           className="bg-neutral-50 border border-amber-300 p-2 rounded-md"
         >
@@ -52,7 +52,17 @@ export const EmptyReviewsList = () => {
           initial={{ opacity: 0 }}
           animate={{ opacity: 1 }}
           exit={{ opacity: 0 }}
-          transition={{ duration: 0.4, delay: 1.2, ease: "easeInOut" }}
+          transition={{ duration: 0.5, delay: 2.2, ease: "easeInOut" }}
+          key={"fourth"}
+          className="text-md font-semibold text-amber-950 p-4 rounded-md uppercase"
+        >
+          or
+        </motion.div>
+        <motion.div
+          initial={{ opacity: 0 }}
+          animate={{ opacity: 1 }}
+          exit={{ opacity: 0 }}
+          transition={{ duration: 0.8, delay: 3, ease: "easeInOut" }}
           key={"btn"}
           className=" mt-2"
         >
