@@ -10,7 +10,25 @@ import {
 } from "framer-motion";
 import { ExclamationTriangleIcon } from "@heroicons/react/24/outline";
 import { Button } from "@headlessui/react";
+import { ModalAdding } from "./home/create/ModalAdding";
+import { useDispatch } from "react-redux";
+import {
+  handleOpenModal,
+  handleTemplateModal,
+} from "@/store/features/modal/modalSlice";
 export const EmptyReviewsList = () => {
+  const dispatch = useDispatch();
+
+  const openAddProduct = () => {
+    dispatch(
+      handleTemplateModal(() => (
+        <div className=" w-[500px] ">
+          <ModalAdding />
+        </div>
+      ))
+    );
+    dispatch(handleOpenModal(true));
+  };
   return (
     <div className=" flex flex-col mt-4 md:px-16 md:py-10 text-center ">
       <div className="flex justify-center">
@@ -24,7 +42,7 @@ export const EmptyReviewsList = () => {
           exit={{ opacity: 0 }}
           transition={{ duration: 0.5, delay: 0.4, ease: "easeInOut" }}
           key={"first"}
-          className="bg-neutral-50 border border-amber-300 p-2 rounded-md"
+          className=" border-b border-amber-300 p-2 "
         >
           We can’t find anything with that term
         </motion.div>{" "}
@@ -34,7 +52,7 @@ export const EmptyReviewsList = () => {
           exit={{ opacity: 0 }}
           transition={{ duration: 0.5, delay: 1, ease: "easeInOut" }}
           key={"second"}
-          className="bg-neutral-50 border border-amber-300 p-2 rounded-md"
+          className="  border-b border-amber-300 p-2 "
         >
           at the moment, try searching
         </motion.div>
@@ -44,7 +62,7 @@ export const EmptyReviewsList = () => {
           exit={{ opacity: 0 }}
           transition={{ duration: 0.5, delay: 1.6, ease: "easeInOut" }}
           key={"third"}
-          className="bg-neutral-50 border border-amber-300 p-2 rounded-md"
+          className="  p-2 "
         >
           something else.
         </motion.div>
@@ -54,7 +72,7 @@ export const EmptyReviewsList = () => {
           exit={{ opacity: 0 }}
           transition={{ duration: 0.5, delay: 2.2, ease: "easeInOut" }}
           key={"fourth"}
-          className="text-md font-semibold text-amber-950 p-4 rounded-md uppercase"
+          className="text-md font-semibold text-amber-950 p-4  uppercase"
         >
           or
         </motion.div>
@@ -69,7 +87,7 @@ export const EmptyReviewsList = () => {
           <Button
             type="button"
             className="flex-none rounded-md bg-amber-950 px-3.5 py-2.5 text-sm font-semibold text-amber-100 shadow-sm hover:text-amber-200 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"
-            onClick={() => {}}
+            onClick={openAddProduct}
           >
             Add new product
           </Button>

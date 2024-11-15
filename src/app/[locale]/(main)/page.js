@@ -3,6 +3,7 @@ import { getLastFourReviews, searchReviews } from "@/actions/db/getRecenze";
 import { BentoCard } from "@/app/components/BentoCard";
 import { CategoryDropdown } from "@/app/components/categories/CategoryDropdown";
 import { Gradient } from "@/app/components/Gradient";
+import { ModalAdding } from "@/app/components/home/create/ModalAdding";
 import { Container } from "@/app/components/layout/Container";
 import { Footer } from "@/app/components/layout/Footer";
 import { Navbar } from "@/app/components/layout/Navbar";
@@ -15,10 +16,15 @@ import { Subheading } from "@/app/components/Text";
 import { useI18n } from "@/locales/client";
 import { handleSetDataReviews } from "@/store/features/createRecenze/createRecenzeSlice";
 import {
+  handleOpenModal,
+  handleTemplateModal,
+} from "@/store/features/modal/modalSlice";
+import {
   handleChangeSearchingValue,
   handleSetIsSearching,
   handleSetSearchSectionTitles,
 } from "@/store/features/searching/searchingSlice";
+import { Button } from "@headlessui/react";
 import { ExclamationCircleIcon } from "@heroicons/react/24/outline";
 import { Heading } from "@radix-ui/themes";
 import { useEffect } from "react";
@@ -61,6 +67,17 @@ function Hero() {
     getProducts();
   };
 
+  const handleOpenAddingModal = () => {
+    dispatch(
+      handleTemplateModal(() => (
+        <div className=" w-2/3 ">
+          <ModalAdding />
+        </div>
+      ))
+    );
+    dispatch(handleOpenModal(true));
+  };
+
   return (
     <div className="relative">
       <Gradient className="absolute inset-2 bottom-0 rounded-3xl ring-1 ring-inset ring-black/5" />
@@ -81,25 +98,37 @@ function Hero() {
           <p className="mt-8 max-w-lg text-lg/7 font-medium text-gray-950/75 sm:text-2xl/8">
             {t("home.topSubTitle")}
           </p>
-          <div className="mt-12 flex flex-col gap-x-6 gap-y-4 sm:flex-row">
-            <form onSubmit={handleSubmit} className=" flex max-w-md gap-x-4">
-              <input
-                id="search"
-                name="search"
-                type="text"
-                value={searchingValue}
-                onChange={(e) => handleSearch(e)}
-                required
-                placeholder="Search"
-                className="placeholder:text-white min-w-0 flex-auto rounded-md border-0 bg-amber-950/25 px-3.5 py-2 text-white shadow-sm ring-1 ring-inset ring-white/10 focus:ring-2 focus:ring-inset focus:ring-white sm:text-sm/6"
-              />
-              <button
-                type="submit"
-                className="flex-none rounded-md bg-amber-950 px-3.5 py-2.5 text-sm font-semibold text-amber-100 shadow-sm hover:text-amber-200 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"
+          <div className="flex flex-col gap-4">
+            <div className="mt-12 flex flex-col gap-x-6 gap-y-4 sm:flex-row">
+              <form
+                onSubmit={handleSubmit}
+                className=" flex flex-row max-w-md gap-x-4"
               >
-                Search
-              </button>
-            </form>
+                <input
+                  id="search"
+                  name="search"
+                  type="text"
+                  value={searchingValue}
+                  onChange={(e) => handleSearch(e)}
+                  required
+                  placeholder="Search"
+                  className="placeholder:text-white min-w-0 flex-auto rounded-md border-0 bg-amber-950/25 px-3.5 py-2 text-white shadow-sm ring-1 ring-inset ring-white/10 focus:ring-2 focus:ring-inset focus:ring-white sm:text-sm/6"
+                />
+                <Button
+                  type="submit"
+                  className="flex-none rounded-md bg-amber-950 px-3.5 py-2.5 text-sm font-semibold text-amber-100 shadow-sm hover:text-amber-200 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white min-w-[105px]"
+                >
+                  Search
+                </Button>
+              </form>
+            </div>
+            <Button
+              type="button"
+              className="max-w-xs flex-none rounded-md bg-amber-950 px-3.5 py-2.5 text-sm font-semibold text-amber-100 shadow-sm hover:text-amber-200 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"
+              onClick={handleOpenAddingModal}
+            >
+              {t("create.add")}
+            </Button>
           </div>
         </div>
         <div className="flex justify-end pb-4 md:pb-8">

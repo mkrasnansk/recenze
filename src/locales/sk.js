@@ -22,8 +22,7 @@ const sk = {
     searchPlaceholder: "Hladaj recenziu",
     search: "Hladať recenzie!",
     topTitle: "Recenze/ie",
-    topSubTitle:
-      "Nechaj svoju stopu. Vytvorme svet, v ktorom chceme žiť.",
+    topSubTitle: "Nechaj svoju stopu. Vytvorme svet, v ktorom chceme žiť.",
     lastAddTitle: "Naposledy pridané",
     subtitle: {
       kazdy: "Každý",
@@ -77,12 +76,16 @@ const sk = {
   },
   create: {
     add: "Pridať produkt / sluzbu!",
+    addWarn:
+      "Tieto informácie sa budú zobrazovať verejne, takže buďte opatrní, čo zdieľate.",
     addPlaceholder: "Pridať / hladať recenziu",
     productTitle: "Nazov produktu / sluzby",
     productDesc: "Opis produktu / sluzby",
     company: "Previazane s firmou",
     link: "Prepojenie na web",
     category: "Produk spada do kategorie",
+    aboutHelpText: "Write a few sentences about produkte / sluzbe.",
+    addPhotos: "add photo",
   },
 };
 export default sk;

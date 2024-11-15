@@ -12,6 +12,7 @@ import { Controller, useForm } from "react-hook-form";
 import { validationAddReview } from "../assets/validations";
 import { addingActions } from "@/actions/adding/addingActions";
 import { ValidateTextInput } from "../../ValidateTextInput";
+import FormExample from "./FormExample";
 
 export const ModalAdding = () => {
   const t = useI18n();
@@ -65,6 +66,7 @@ export const ModalAdding = () => {
 
   return (
     <form action={onSubmit} control={control}>
+      <FormExample />
       <div className="text-lg text-red-400">{t(errorsCall())}</div>
       <div className="p-5 flex flex-col gap-4">
         <div>

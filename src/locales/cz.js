@@ -42,7 +42,14 @@ const cz = {
   },
   create: {
     add: "Pridat recenzi!",
+    addWarn:
+      "Tieto informácie sa budú zobrazovať verejne, takže buďte opatrní, čo zdieľate.",
     addPlaceholder: "Pridat / hledat recenzi",
+    productTitle: "Nazov produktu / sluzby",
+    productDesc: "Opis produktu / sluzby",
+    company: "Previazane s firmou",
+    link: "Prepojenie na web",
+    category: "Produk spada do kategorie",
   },
 };
 
