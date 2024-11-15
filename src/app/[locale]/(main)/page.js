@@ -3,7 +3,6 @@ import { getLastFourReviews, searchReviews } from "@/actions/db/getRecenze";
 import { BentoCard } from "@/app/components/BentoCard";
 import { CategoryDropdown } from "@/app/components/categories/CategoryDropdown";
 import { Gradient } from "@/app/components/Gradient";
-import HomeContainer from "@/app/components/home/HomeContainer";
 import { Container } from "@/app/components/layout/Container";
 import { Footer } from "@/app/components/layout/Footer";
 import { Navbar } from "@/app/components/layout/Navbar";
@@ -227,20 +226,17 @@ function DarkBentoSection() {
 
 const page = () => {
   return (
-    <>
-      <div className="overflow-hidden">
-        <Hero />
-        <main>
-          <SearchingSection />
-          {/* <div className="bg-gradient-to-b from-white from-50% to-gray-100 py-32">
+    <div className="overflow-hidden">
+      <Hero />
+      <main>
+        <SearchingSection />
+        {/* <div className="bg-gradient-to-b from-white from-50% to-gray-100 py-32">
             <BentoSection />
           </div>
           <DarkBentoSection /> */}
-        </main>
-        <Footer />
-      </div>
-      {/* <HomeContainer /> */}
-    </>
+      </main>
+      <Footer />
+    </div>
   );
 };
 export default page;

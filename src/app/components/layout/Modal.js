@@ -17,6 +17,7 @@ import {
 } from "./Drawer";
 import { handleOpenModal } from "@/store/features/modal/modalSlice";
 import { Notification } from "../Notification";
+import { Fragment } from "react";
 
 export function Modal({ open, set, children, cb = () => null }) {
   const isDesktop = useMediaQuery("(min-width: 768px)");
@@ -57,10 +58,10 @@ export const ModalWraper = ({ children }) => {
     }
   };
   return (
-    <>
+    <Fragment>
       <Modal open={modalOpen} set={handleModal} />
       <Notification open={notificationOpen} />
       {children}
-    </>
+    </Fragment>
   );
 };

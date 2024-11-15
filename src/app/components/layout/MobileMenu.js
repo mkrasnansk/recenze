@@ -53,7 +53,7 @@ export const MobileMenu = ({ open, setOpen }) => {
                 ))}
               </TabList>
             </div>
-            <TabPanels as={Fragment}>
+            <TabPanels>
               {navigation.categories.map((category) => (
                 <TabPanel key={category.name} className="space-y-12 px-4 py-6">
                   <div className="grid grid-cols-2 gap-x-4 gap-y-10">

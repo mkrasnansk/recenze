@@ -1,17 +1,27 @@
 "use client";
+import {
+  handleOpenNotification,
+  handleTemplateNotification,
+} from "@/store/features/notification/notificationSlice";
 import { Button } from "@headlessui/react";
-import { Subheading } from "../Text";
 import Link from "next/link";
+import { useDispatch } from "react-redux";
 import { Gradient } from "../Gradient";
+import { NotificationSoon } from "../NotificationSoon";
+import { Subheading } from "../Text";
+import { ThreeSquares } from "../ThreeSquares";
 import { Container } from "./Container";
 import { PlusGrid, PlusGridItem, PlusGridRow } from "./PlusGrid";
-import { Logo } from "../assets/Logo";
-import { ThreeSquares } from "../ThreeSquares";
-import { useDispatch } from "react-redux";
-import { handleOpenNotification } from "@/store/features/notification/notificationSlice";
+import { Fragment } from "react";
 
 function CallToAction() {
   const dispatch = useDispatch();
+
+  const handleNotification = () => {
+    dispatch(handleTemplateNotification(() => <NotificationSoon />));
+    dispatch(handleOpenNotification(true));
+  };
+
   return (
     <div className="relative pb-16 pt-20 text-center sm:py-24">
       <hgroup>
@@ -27,7 +37,7 @@ function CallToAction() {
       </p>
       <div className="mt-6">
         <Button
-          onClick={() => dispatch(handleOpenNotification(true))}
+          onClick={handleNotification}
           className="flex-none rounded-md bg-amber-950 px-3.5 py-2.5 text-sm font-semibold text-amber-100 shadow-sm hover:text-amber-200 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"
         >
           Klikni a objavuj
@@ -109,7 +119,7 @@ function SocialIconLinkedIn(props) {
 
 function SocialLinks() {
   return (
-    <>
+    <Fragment>
       <Link
         href="https://facebook.com"
         target="_blank"
@@ -134,7 +144,7 @@ function SocialLinks() {
       >
         <SocialIconLinkedIn className="size-4" />
       </Link>
-    </>
+    </Fragment>
   );
 }
 

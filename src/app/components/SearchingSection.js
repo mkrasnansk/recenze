@@ -1,9 +1,13 @@
 "use client";
 
-import * as Headless from "@headlessui/react";
 import { ArrowLongRightIcon } from "@heroicons/react/20/solid";
 import { clsx } from "clsx";
 
+import {
+  handleOpenNotification,
+  handleTemplateNotification,
+} from "@/store/features/notification/notificationSlice";
+import { Button } from "@headlessui/react";
 import {
   AnimatePresence,
   motion,
@@ -12,13 +16,13 @@ import {
   useSpring,
 } from "framer-motion";
 import Image from "next/image";
-import Link from "next/link";
 import { useCallback, useLayoutEffect, useRef, useState } from "react";
-import { useSelector } from "react-redux";
+import { useDispatch, useSelector } from "react-redux";
 import useMeasure from "react-use-measure";
+import { EmptyReviewsList } from "./EmptyReviewsList";
+import { NotificationSoon } from "./NotificationSoon";
 import { Heading, Subheading } from "./Text";
 import { Container } from "./layout/Container";
-import { EmptyReviewsList } from "./EmptyReviewsList";
 
 function TestimonialCard({
   name,
@@ -77,10 +81,11 @@ function TestimonialCard({
         loading="lazy"
         alt={srcState}
         width={384}
-        height={600}
+        height={400}
+        // style={{ width: "auto", height: "auto", objectFit:'cover' }}
         onError={() => setSrcState("/image/image.png")}
         src={srcState}
-        className="absolute inset-x-0 top-0 aspect-square w-full object-cover"
+        className="absolute  top-0   aspect-[9/16] sm:aspect-[3/4] h-[400px]  object-cover"
       />
 
       <div
@@ -112,24 +117,39 @@ function TestimonialCard({
   );
 }
 
-function CallToAction() {
+const CallToAction = () => {
+  const dispatch = useDispatch();
+
+  const handleSoonNotification = () => {
+    dispatch(handleTemplateNotification(() => <NotificationSoon />));
+    dispatch(handleOpenNotification(true));
+  };
+
   return (
     <div>
       <p className="max-w-sm text-sm/6 text-gray-600">
         Ak chces pridat produkt musis sa k nam pridat.
       </p>
       <div className="mt-2">
-        <Link
+        <Button
+          onClick={handleSoonNotification}
+          type="button"
+          className="inline-flex items-center gap-2 text-sm/6 font-medium text-pink-600"
+        >
+          Join us
+          <ArrowLongRightIcon className="size-5" />
+        </Button>
+        {/* <Link
           href="#"
           className="inline-flex items-center gap-2 text-sm/6 font-medium text-pink-600"
         >
           Join us
           <ArrowLongRightIcon className="size-5" />
-        </Link>
+        </Link> */}
       </div>
     </div>
   );
-}
+};
 
 export const SearchingSection = () => {
   let scrollRef = useRef(null);
@@ -181,16 +201,18 @@ export const SearchingSection = () => {
               testimonialIndex
             ) => (
               <TestimonialCard
-                key={created_at}
+                key={`${created_at}${title}${testimonialIndex}`}
                 name={`${firstname} ${lastname}`}
                 title={title}
                 img={imagesrc}
                 bounds={bounds}
                 scrollX={scrollX}
                 date={created_at}
-                onClick={() => scrollTo(testimonialIndex)}
+                onClick={() =>
+                  scrollTo(`${created_at}${title}${testimonialIndex}`)
+                }
                 desc={subtitle}
-              ></TestimonialCard>
+              />
             )
           )}
         </AnimatePresence>
@@ -200,11 +222,13 @@ export const SearchingSection = () => {
         <div className="flex justify-between">
           <CallToAction />
           <div className="hidden sm:flex sm:gap-2">
-            {reviews.map(({ title }, testimonialIndex) => (
-              <Headless.Button
+            {reviews.map(({ title, created_at }, testimonialIndex) => (
+              <Button
                 type="button"
-                key={testimonialIndex}
-                onClick={() => scrollTo(testimonialIndex)}
+                key={`${title}${created_at}${testimonialIndex}`}
+                onClick={() =>
+                  scrollTo(`${title}${created_at}${testimonialIndex}`)
+                }
                 data-active={
                   activeIndex === testimonialIndex ? true : undefined
                 }

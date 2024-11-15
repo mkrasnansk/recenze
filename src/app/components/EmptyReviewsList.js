@@ -9,14 +9,15 @@ import {
   useSpring,
 } from "framer-motion";
 import { ExclamationTriangleIcon } from "@heroicons/react/24/outline";
+import { Button } from "@headlessui/react";
 export const EmptyReviewsList = () => {
   return (
-    <div class=" flex flex-col mt-4 md:px-16 md:py-10 text-center ">
+    <div className=" flex flex-col mt-4 md:px-16 md:py-10 text-center ">
       <div className="flex justify-center">
         <ExclamationTriangleIcon className="size-8 text-amber-900" />
       </div>
-      <h2 class="font-semibold text-amber-950">No results found</h2>
-      <div class="flex flex-col justify-center items-center text-sm/3 text-amber-900 ">
+      <h2 className="font-semibold text-amber-950">No results found</h2>
+      <div className="flex flex-col justify-center items-center text-sm/3 text-amber-900 ">
         <motion.div
           initial={{ opacity: 0 }}
           animate={{ opacity: 1 }}
@@ -46,6 +47,22 @@ export const EmptyReviewsList = () => {
           className="bg-neutral-50 border border-amber-300 p-2 rounded-md"
         >
           something else.
+        </motion.div>
+        <motion.div
+          initial={{ opacity: 0 }}
+          animate={{ opacity: 1 }}
+          exit={{ opacity: 0 }}
+          transition={{ duration: 0.4, delay: 1.2, ease: "easeInOut" }}
+          key={"btn"}
+          className=" mt-2"
+        >
+          <Button
+            type="button"
+            className="flex-none rounded-md bg-amber-950 px-3.5 py-2.5 text-sm font-semibold text-amber-100 shadow-sm hover:text-amber-200 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"
+            onClick={() => {}}
+          >
+            Add new product
+          </Button>
         </motion.div>
       </div>
     </div>

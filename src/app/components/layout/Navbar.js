@@ -1,6 +1,7 @@
 "use client";
 
 import {
+  Button,
   Disclosure,
   DisclosureButton,
   DisclosurePanel,
@@ -11,6 +12,12 @@ import { PlusGrid, PlusGridItem, PlusGridRow } from "./PlusGrid";
 import Link from "next/link";
 import { Logo } from "../assets/Logo";
 import { ThreeSquares } from "../ThreeSquares";
+import { NotificationSoon } from "../NotificationSoon";
+import { useDispatch } from "react-redux";
+import {
+  handleOpenNotification,
+  handleTemplateNotification,
+} from "@/store/features/notification/notificationSlice";
 
 const links = [
   // { href: "/pricing", label: "Pricing" },
@@ -19,22 +26,36 @@ const links = [
   { href: "/login", label: "Login" },
 ];
 
-function DesktopNav() {
+const DesktopNav = () => {
+  const dispatch = useDispatch();
+
+  const handleSoonNotification = () => {
+    dispatch(handleTemplateNotification(() => <NotificationSoon />));
+    dispatch(handleOpenNotification(true));
+  };
+
   return (
     <nav className="relative hidden lg:flex">
       {links.map(({ href, label }) => (
         <PlusGridItem key={href} className="relative flex">
-          <Link
+          <Button
+            type="button"
+            className="flex items-center px-4 py-3 text-base font-medium text-gray-950 bg-blend-multiply hover:bg-black/5"
+            onClick={handleSoonNotification}
+          >
+            {label}
+          </Button>
+          {/* <Link
             href={href}
             className="flex items-center px-4 py-3 text-base font-medium text-gray-950 bg-blend-multiply hover:bg-black/5"
           >
             {label}
-          </Link>
+          </Link> */}
         </PlusGridItem>
       ))}
     </nav>
   );
-}
+};
 
 function MobileNavButton() {
   return (
@@ -78,18 +99,18 @@ function MobileNav() {
 
 export function Navbar({ banner }) {
   return (
-    <Disclosure as="Fragment">
+    <Disclosure >
       <PlusGrid className="pt-12 sm:pt-16">
         <PlusGridRow className="relative flex justify-between">
           <div className="relative flex gap-6">
             <PlusGridItem className="py-3">
               <Link href="/">
                 {/* <Logo className="h-9" /> */}
-                <div className="w-16 h-10" >
+                <div className="w-16 h-10">
                   <ThreeSquares
                     vertical
                     left
-                    size={'xs'}
+                    size={"xs"}
                     className="border-amber-800 text-amber-900 "
                   />
                 </div>

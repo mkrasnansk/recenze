@@ -11,6 +11,10 @@ export const notificationSlice = createSlice({
   reducers: {
     handleOpenNotification: (state, action) => {
       state.open = action.payload;
+
+      if (!action.payload) {
+        state.template = null;
+      }
     },
     handleTemplateNotification: (state, action) => {
       state.template = action.payload;
