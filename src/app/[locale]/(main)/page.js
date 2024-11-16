@@ -70,7 +70,7 @@ function Hero() {
   const handleOpenAddingModal = () => {
     dispatch(
       handleTemplateModal(() => (
-        <div className=" w-2/3 ">
+        <div className=" w-5/6 ">
           <ModalAdding />
         </div>
       ))

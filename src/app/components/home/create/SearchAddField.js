@@ -31,7 +31,7 @@ export const SearchAddField = () => {
     setWarnfield(false);
     dispatch(
       handleTemplateModal(() => (
-        <div className=" w-[500px] ">
+        <div className=" w-5/6 ">
           <ModalAdding />
         </div>
       ))

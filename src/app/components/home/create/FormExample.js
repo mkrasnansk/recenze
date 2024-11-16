@@ -6,7 +6,7 @@ import { ButtonIcon } from "../../ButtonIcon";
 export default function FormExample() {
   const t = useI18n();
   return (
-    <form>
+    <div>
       <div className="space-y-12">
         <div className="border-b border-amber-900/10 pb-12">
           <h2 className="text-base/7 font-semibold text-amber-950">
@@ -116,7 +116,8 @@ export default function FormExample() {
 
         <div className="border-b border-amber-950/10 pb-12">
           <h2 className="text-base/7 font-semibold text-amber-950">
-            Detail Information
+            Detail Information{" "}
+            <span className="text-xs uppercase font-thin">(optional)</span>
           </h2>
           <p className="mt-1 text-sm/6 text-amber-950">
             Pre spresnenie produktu aby sa predchadzalo dezinformaciam
@@ -336,16 +337,19 @@ export default function FormExample() {
       </div>
 
       <div className="mt-6 flex items-center justify-end gap-x-6">
-        <button type="button" className="text-sm/6 font-semibold text-gray-900">
+        <button
+          type="button"
+          className="flex-none rounded-md  px-3.5 py-2.5 text-sm font-semibold text-amber-950 shadow-sm hover:text-amber-900 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"
+        >
           Cancel
         </button>
         <button
           type="submit"
-          className="rounded-md bg-amber-900 px-3 py-2 text-sm font-semibold text-amber-50 shadow-sm hover:bg-amber-950 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-indigo-600"
+          className="flex-none rounded-md bg-amber-950 px-3.5 py-2.5 text-sm font-semibold text-amber-100 shadow-sm hover:text-amber-200 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"
         >
           Save
         </button>
       </div>
-    </form>
+    </div>
   );
 }
