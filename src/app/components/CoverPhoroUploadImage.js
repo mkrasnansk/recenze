@@ -1,0 +1,109 @@
+"use client";
+import React, { useEffect, useRef, useState } from "react";
+import { ButtonIcon } from "./ButtonIcon";
+import { TrashIcon } from "@heroicons/react/24/outline";
+import { TextTruncate } from "./TextTruncate";
+import { cn, getBase64String } from "@/lib/utils";
+import { useI18n } from "@/locales/client";
+import { PaperAirplaneIcon, PhotoIcon } from "@heroicons/react/24/outline";
+
+export const CoverPhoroUploadImage = ({ base64, set }) => {
+	const t = useI18n();
+	const fileRef = useRef(null);
+	const [stateBase64, setStateBase64] = useState("");
+	const [image, setImage] = useState(null);
+	const [imageProps, setImageProps] = useState(null);
+	const [unloadImage, setUnloadImage] = useState(false);
+	const [imageBase, setImageBase] = useState(base64);
+
+	const handleAddFromFile = async (e) => {
+		setUnloadImage(false);
+		setImageProps(e.target.files[0]);
+		setImage(URL.createObjectURL(e.target.files[0]));
+		const base = await getBase64String(e.target.files[0]);
+		setStateBase64(base);
+	};
+
+	const handleClearImage = async (e) => {
+		setImage(null);
+		setImageProps(null);
+		fileRef.current.value = null;
+		setStateBase64("");
+		setImageBase(null);
+		setUnloadImage(true);
+		!!set && set(null);
+	};
+
+	useEffect(() => {
+		setImageBase(base64);
+	}, [base64]);
+
+	return (
+		<div>
+			<div
+				className={cn(
+					"relative mt-2 flex justify-center rounded-lg border border-dashed border-gray-900/25 overflow-hidden  max-h-[300px] max-w-[250px] h-[300px] w-[250px]",
+					!!image || !!imageBase ? "" : "hover:border-gray-900/35 cursor-pointer"
+				)}
+				onClick={() => (!!image || !!imageBase ? {} : fileRef.current.click())}
+			>
+				<input
+					type="file"
+					ref={fileRef}
+					onChange={handleAddFromFile}
+					name="image"
+					id="image"
+					className="hidden"
+					accept="image/*"
+				/>
+				<input type="hidden" value={stateBase64} name="base64" />
+				<input type="hidden" value={unloadImage ? "unload" : ""} name="unloadImage" />
+				{!!image || !!imageBase ? (
+					<>
+						<div className=" flex-1 bg-black ">
+							{!image ? (
+								<img alt="imageId" src={imageBase} className="object-cover h-full  min-w-full min-h-full " />
+							) : (
+								<img alt="imageIdi" src={image} className="object-cover min-w-full min-h-full" />
+							)}
+							{!imageProps?.name && (
+								<div className="absolute p-2 rounded-full bg-neutral-50 opacity-80 transform -translate-x-1/2 -translate-y-1/2 top-1/2 left-1/2 ">
+									<TrashIcon
+										className="size-5 cursor-pointer text-icons-basic-intense z-40 "
+										onClick={handleClearImage}
+									/>
+								</div>
+							)}
+						</div>
+						{imageProps?.name && (
+							<div
+								className="absolute p-2 cursor-pointer bg-amber-200 hover:text-amber-700 rounded-full  opacity-80 transform -translate-x-1/2 -translate-y-1/2 top-1/2 left-1/2 "
+								onClick={handleClearImage}
+							>
+								<div className="  flex flex-col  gap-2 items-center justify-center  h-[40px] w-[40px] ">
+									<div>
+										<TrashIcon className="size-6  text-icons-basic-intense" />
+									</div>
+								</div>
+							</div>
+						)}
+					</>
+				) : (
+					<div className="text-center py-10">
+						<PhotoIcon aria-hidden="true" className="mx-auto size-12 text-gray-300" />
+						<div className="mt-4 flex justify-center text-sm/6 text-gray-600">
+							<label
+								htmlFor="file-upload"
+								className="relative  border rounded-md p-1 px-2 shadow-sm mb-1 bg-white font-semibold text-amber-700  "
+							>
+								<span>Upload a photo</span>
+								<input id="file-upload" name="file-upload" type="file" className="sr-only" />
+							</label>
+						</div>
+						<p className="text-xs/5 text-neutral-600">PNG, JPG, GIF up to 10MB</p>
+					</div>
+				)}
+			</div>
+		</div>
+	);
+};
