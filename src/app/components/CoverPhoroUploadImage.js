@@ -56,7 +56,7 @@ export const CoverPhoroUploadImage = ({ base64, set }) => {
 					className="hidden"
 					accept="image/*"
 				/>
-				<input type="hidden" value={stateBase64} name="base64" />
+				<input type="hidden" value={stateBase64} name="base64cover" />
 				<input type="hidden" value={unloadImage ? "unload" : ""} name="unloadImage" />
 				{!!image || !!imageBase ? (
 					<>

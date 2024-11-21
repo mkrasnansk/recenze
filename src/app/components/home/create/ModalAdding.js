@@ -11,6 +11,7 @@ import { PhotoListUploadImages } from "../../PhotoListUploadImages";
 import { StaticSizeSpinner } from "../../SpinnerDefault";
 import { ValidateTextInput } from "../../ValidateTextInput";
 import { validationAddReview } from "../assets/validations";
+import { Checkbox, Field, Label } from "@headlessui/react";
 
 export const ModalAdding = () => {
 	const t = useI18n();
@@ -25,6 +26,7 @@ export const ModalAdding = () => {
 	const country = useRef();
 	const city = useRef();
 	const address = useRef();
+	const policy = useRef();
 
 	const {
 		values: TFieldValues,
@@ -35,6 +37,7 @@ export const ModalAdding = () => {
 		formState: { errors, isSubmitting },
 		watch,
 		setValue,
+		register,
 	} = useForm({
 		resolver: zodResolver(validationAddReview),
 		defaultValues: {
@@ -45,7 +48,7 @@ export const ModalAdding = () => {
 			country: "",
 			city: "",
 			address: "",
-			policy: null,
+			policy: false,
 		},
 		mode: "onChange",
 	});
@@ -74,14 +77,14 @@ export const ModalAdding = () => {
 						<h2 className="text-base/7 font-semibold text-amber-950">{t("create.add")}</h2>
 						<p className="mt-1 text-sm/6 text-amber-900">{t("create.addWarn")}</p>
 
-						<div className="mt-10 grid grid-cols-1 gap-x-6 gap-y-8 sm:grid-cols-6">
-							<Controller
-								control={control}
-								name="productTitle"
-								render={({ field, fieldState }) => {
-									return (
-										<>
-											<div className="sm:col-span-4">
+						<div className="mt-10 grid grid-cols-1 gap-x-6 gap-y-8 md:grid-cols-6">
+							<div className="col-span-1 md:col-span-4">
+								<Controller
+									control={control}
+									name="productTitle"
+									render={({ field, fieldState }) => {
+										return (
+											<div className="relative flex flex-col gap-1">
 												<label
 													htmlFor="productTitle"
 													className="block text-sm/6 text-nowrap font-medium text-amber-950"
@@ -98,13 +101,13 @@ export const ModalAdding = () => {
 														ref={productTitle}
 														onChange={field.onChange}
 													/>
-													<ValidateTextInput state={state} name="productTitle" />
 												</div>
+												<ValidateTextInput state={state} name="productTitle" />
 											</div>
-										</>
-									);
-								}}
-							/>
+										);
+									}}
+								/>
+							</div>
 
 							<div className="col-span-full">
 								<Controller
@@ -112,7 +115,7 @@ export const ModalAdding = () => {
 									name="subtitle"
 									render={({ field, fieldState }) => {
 										return (
-											<div>
+											<div className="relative flex flex-col gap-1">
 												<label htmlFor="subtitle" className="block text-sm/6 text-nowrap font-medium text-amber-950">
 													{t("create.productDesc")}
 												</label>
@@ -127,7 +130,7 @@ export const ModalAdding = () => {
 													cols={5}
 													ref={subtitle}
 												/>
-												<p className="mt-1 text-sm/6 text-amber-800">{t("create.aboutHelpText")}</p>
+												<p className=" text-sm/6 text-amber-800">{t("create.aboutHelpText")}</p>
 												<ValidateTextInput state={state} name="subtitle" />
 											</div>
 										);
@@ -135,14 +138,14 @@ export const ModalAdding = () => {
 								/>
 							</div>
 
-							<div className="flex flex-row gap-4 col-span-full">
-								<div className=" w-3/5">
+							<div className="flex flex-col justify-center md:justify-start md:flex-row gap-4 col-span-full">
+								<div className="w-full md:w-3/5 flex flex-col md:flex-none items-center md:items-start ">
 									<label htmlFor="cover-photo" className="block text-sm/6 font-medium text-amber-950">
 										Cover photo
 									</label>
 									<CoverPhoroUploadImage id={imageId} set={(e) => setImageId(e)} />
 								</div>
-								<div className="">
+								<div className="w-full md:w-3/5 flex flex-col md:flex-none items-center md:items-start ">
 									<label htmlFor="photo" className="block text-sm/6 font-medium text-amber-950">
 										Photos
 									</label>
@@ -294,88 +297,130 @@ export const ModalAdding = () => {
 
 						<div className="mt-10 space-y-10">
 							<fieldset>
-								<legend className="text-sm/6 font-semibold text-amber-950">Povolenia</legend>
-								<div className="mt-6 space-y-6">
-									<div className="relative flex gap-x-3">
-										<div className="flex h-6 items-center">
-											<input
-												id="comments"
-												name="comments"
-												type="checkbox"
-												checked
-												disabled
-												className="size-4 rounded border-gray-300 "
-											/>
-										</div>
-										<div className="text-sm/6">
-											<label htmlFor="comments" className="font-medium text-amber-950">
-												Comments
-											</label>
-											<p className="text-amber-900">Komentare pod recenziou su defaultne zapnute.</p>
-										</div>
-									</div>
-									<div className="relative flex gap-x-3">
-										<div className="flex h-6 items-center">
-											<input
-												id="candidates"
-												name="candidates"
-												type="checkbox"
-												className="size-4 rounded border-gray-300 text-amber-950"
-											/>
-										</div>
-										<div className="text-sm/6">
-											<label htmlFor="candidates" className="font-medium text-amber-950">
-												Anonimne
-											</label>
-											<p className="text-amber-900 max-w-[300px]">Recenzia a jej autor ostane v anonimite.</p>
-										</div>
-									</div>
-									<div className="relative flex gap-x-3">
-										<div className="flex h-6 items-center">
-											<input
-												id="offers"
-												name="offers"
-												type="checkbox"
-												className="size-4 rounded border-gray-300 text-indigo-600 focus:ring-indigo-600"
-											/>
-										</div>
-										<div className="text-sm/6">
-											<label htmlFor="offers" className="font-medium text-amber-950">
-												Editovatelne
-											</label>
-											<p className="text-amber-900">
-												Kazdy uzivatel kory bude mat minimalne skore moze editovat recenziu.
-											</p>
-										</div>
-									</div>
+								<h2 className="text-base/7 font-semibold text-amber-950">
+									Povolenia <span className="text-xs uppercase font-thin">(optional)</span>
+								</h2>
+								<div className="flex flex-col gap-3 mt-6 space-y-6">
+									<Field className="relative flex gap-x-3">
+										<Checkbox
+											checked={true}
+											disabled={true}
+											id="comments"
+											name="comments"
+											className="group block size-5 rounded  border border-neutral-600 data-[disabled]:bg-amber-300 data-[disabled]:border-amber-400 data-[checked]:border-amber-600 bg-white data-[checked]:bg-amber-500"
+										>
+											<svg
+												className="stroke-white opacity-0 group-data-[disabled]:stroke-amber-950 group-data-[checked]:opacity-100"
+												viewBox="0 0 14 14"
+												fill="none"
+											>
+												<path d="M3 8L6 11L11 3.5" strokeWidth={2} strokeLinecap="round" strokeLinejoin="round" />
+											</svg>
+										</Checkbox>
+										<Label htmlFor="comments" className="text-sm font-medium text-amber-950">
+											Comments
+										</Label>
+										<p className="absolute -bottom-8 xs:-bottom-5 text-xs text-amber-600 font-light">
+											Komentare pod recenziou su defaultne zapnute.
+										</p>
+									</Field>
+
+									<Field className="relative flex gap-x-3">
+										<Checkbox
+											id="anonim"
+											name="anonim"
+											className="group block size-5 rounded  border border-neutral-600 data-[disabled]:bg-amber-300 data-[disabled]:border-amber-400 data-[checked]:border-amber-600 bg-white data-[checked]:bg-amber-500"
+										>
+											<svg
+												className="stroke-white opacity-0 group-data-[disabled]:stroke-amber-950 group-data-[checked]:opacity-100"
+												viewBox="0 0 14 14"
+												fill="none"
+											>
+												<path d="M3 8L6 11L11 3.5" strokeWidth={2} strokeLinecap="round" strokeLinejoin="round" />
+											</svg>
+										</Checkbox>
+										<Label htmlFor="anonim" className="text-sm font-medium text-amber-950">
+											Anonimne
+										</Label>
+										<p className="absolute -bottom-5 text-xs text-amber-600 font-light">
+											Recenzia a jej autor ostane v anonimite.
+										</p>
+									</Field>
+									<Field className="relative flex gap-x-3">
+										<Checkbox
+											id="edited"
+											name="edited"
+											className="group block size-5 rounded  border border-neutral-600 data-[disabled]:bg-amber-300 data-[disabled]:border-amber-400 data-[checked]:border-amber-600 bg-white data-[checked]:bg-amber-500"
+										>
+											<svg
+												className="stroke-white opacity-0 group-data-[disabled]:stroke-amber-950 group-data-[checked]:opacity-100"
+												viewBox="0 0 14 14"
+												fill="none"
+											>
+												<path d="M3 8L6 11L11 3.5" strokeWidth={2} strokeLinecap="round" strokeLinejoin="round" />
+											</svg>
+										</Checkbox>
+										<Label htmlFor="edited" className="text-sm font-medium text-amber-950">
+											Editovatelne
+										</Label>
+										<p className="absolute -bottom-8 xs:-bottom-5 text-xs text-amber-600 font-light">
+											Kazdy uzivatel kory bude mat minimalne skore moze editovat recenziu.
+										</p>
+									</Field>
 								</div>
 							</fieldset>
 							<fieldset>
-								<legend className="text-sm/6 font-semibold text-gray-900">Podmienky</legend>
+								<h2 className="text-base/7 font-semibold text-amber-950">
+									Podmienky <span className="text-xs uppercase font-thin">(required)</span>
+								</h2>
 								<p className="mt-1 text-sm/6 text-gray-600">Suhlasi s podmienkami na zdielanie</p>
 								<div className="mt-6 space-y-6">
-									<div className="relative flex gap-x-3">
-										<div className="flex h-6 items-center">
-											<input id="policy" name="policy" type="checkbox" className="size-4 rounded border-gray-300 " />
-										</div>
-										<div className="text-sm/6">
-											<label htmlFor="comments" className="font-medium text-amber-950">
-												{t("create.policy")}
-											</label>
-											<p className="text-amber-900">{/* Komentare pod recenziou su defaultne zapnute. */}</p>
-											<ValidateTextInput state={state} name="policy" />
-										</div>
-									</div>
+									<Controller
+										control={control}
+										name="policy"
+										render={({ field, fieldState }) => {
+											return (
+												<Field className="relative flex flex-col gap-1">
+													<div className="flex flex-row itemsce gap-3">
+														<Checkbox
+															{...field}
+															checked={field.value}
+															id="policy"
+															onChange={field.onChange}
+															className="group block size-5 min-w-5 rounded  border border-neutral-600 data-[checked]:border-amber-600 bg-white data-[checked]:bg-amber-500"
+														>
+															<svg
+																className="stroke-white opacity-0 group-data-[checked]:opacity-100"
+																viewBox="0 0 14 14"
+																fill="none"
+															>
+																<path
+																	d="M3 8L6 11L11 3.5"
+																	strokeWidth={2}
+																	strokeLinecap="round"
+																	strokeLinejoin="round"
+																/>
+															</svg>
+														</Checkbox>
+														<Label htmlFor="policy" className="text-sm font-medium text-amber-950">
+															{t("create.policy")}
+														</Label>
+													</div>
+													<ValidateTextInput state={state} name="policy" />
+												</Field>
+											);
+										}}
+									/>
 								</div>
 							</fieldset>
 						</div>
 					</div>
 				</div>
 
-				<div className="mt-6 flex items-center justify-end gap-x-6">
+				<div className="mt-6 flex flex-col sm:flex-row items-center justify-end gap-x-6">
 					<button
 						type="button"
-						className="flex-none rounded-md  px-3.5 py-2.5 text-sm font-semibold text-amber-950  hover:text-amber-900 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"
+						className=" rounded-md  px-3.5 py-2.5 text-sm font-semibold text-amber-950  hover:text-amber-900 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"
 					>
 						Cancel
 					</button>

@@ -16,7 +16,7 @@ export const validationAddReview = z.object({
 	base64: z.string().trim().optional(),
 	policy: z.boolean({
 		required_error: "policy",
-		invalid_type_error: "Policy must be a boolean",
+		// invalid_type_error: "Policy must be a boolean",
 	}),
 	urlLink: z
 		.string()

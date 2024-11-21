@@ -20,9 +20,11 @@ export const PhotoListUploadImages = ({ base64, set }) => {
 	const handleAddFromFile = async (e) => {
 		setUnloadImage(false);
 		setImageProps(e.target.files[0]);
-		setImageList([...imageList, URL.createObjectURL(e.target.files[0])]);
 		setImage(URL.createObjectURL(e.target.files[0]));
+		const fileType = e.target.files[0].type;
+		console.log(fileType);
 		const base = await getBase64String(e.target.files[0]);
+		setImageList([...imageList, { src: URL.createObjectURL(e.target.files[0]), base, fileType }]);
 		setStateBase64(base);
 	};
 
@@ -45,16 +47,23 @@ export const PhotoListUploadImages = ({ base64, set }) => {
 
 	const loadList = useCallback(() => {
 		return (
-			<div>
+			<div className="flex flex-row md:flex-col">
 				{imageList.map((item, index) => (
 					<div key={item} className="relative">
-						<div className={cn("  h-[80px] w-[80px] rounded-full overflow-hidden shadow-lg", "-mb-10")}>
-							<img alt="imageIdi" src={item} className="object-cover min-w-full min-h-full" />
+						<input type="hidden" value={item.base} name={`base64${index}`} />
+						<input type="hidden" value={item.fileType} name={`imageType${index}`} />
+						<div
+							className={cn(
+								"h-[60px] w-[60px]  md:h-[80px] md:w-[80px] rounded-full overflow-hidden shadow-lg",
+								"-ml-7 md:ml-0 md:-mb-10"
+							)}
+						>
+							<img alt="imageIdi" src={item.src} className="object-cover min-w-full min-h-full" />
 							<div
-								className="absolute bg-amber-200 shadow-md rounded-full  transform -translate-x-1/2 -translate-y-1/2 top-1/3 left-1/2 hover:text-amber-800  cursor-pointer p-2 "
+								className="absolute bg-amber-200 shadow-md rounded-full  transform -translate-x-1/2 -translate-y-1/2 top-1/2 md:top-1/3 -left-1/3 md:left-1/2 hover:text-amber-800  cursor-pointer  p-1.5 md:p-2 "
 								onClick={(e) => handleClearImage(e, item)}
 							>
-								<TrashIcon className="size-4 " />
+								<TrashIcon className="size-3 md:size-4 " />
 							</div>
 						</div>
 					</div>
@@ -75,7 +84,6 @@ export const PhotoListUploadImages = ({ base64, set }) => {
 					className="hidden"
 					accept="image/*"
 				/>
-				<input type="hidden" value={stateBase64} name="base64" />
 				<input type="hidden" value={unloadImage ? "unload" : ""} name="unloadImage" />
 				{imageList.length ? (
 					<>{loadList()}</>
