@@ -1,7 +1,6 @@
 "use server";
 import { validationAddReview } from "@/app/components/home/assets/validations";
-import { addProduct } from "../db/addProduct";
-import { b64toBlob } from "@/app/components/assets/fn";
+import { addProduct } from "../db/inserts/addProduct";
 
 const toBlob = async (a) => {
 	const stream = await fetch(a).then((res) => res.blob());

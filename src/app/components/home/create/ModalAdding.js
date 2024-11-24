@@ -1,20 +1,29 @@
 "use client";
 import { addingActions } from "@/actions/adding/addingActions";
+import { getCities } from "@/actions/db/getCities";
+import { getCountries } from "@/actions/db/getCountries";
 import { useI18n } from "@/locales/client";
+import { Checkbox, Field, Label } from "@headlessui/react";
 import { PaperAirplaneIcon } from "@heroicons/react/24/outline";
 import { zodResolver } from "@hookform/resolvers/zod";
-import { useCallback, useRef, useState } from "react";
+import { useCallback, useEffect, useRef, useState } from "react";
 import { useFormState } from "react-dom";
 import { Controller, useForm } from "react-hook-form";
+import AsyncCreatableSelect from "react-select/async-creatable";
 import { CoverPhoroUploadImage } from "../../CoverPhoroUploadImage";
 import { PhotoListUploadImages } from "../../PhotoListUploadImages";
 import { StaticSizeSpinner } from "../../SpinnerDefault";
 import { ValidateTextInput } from "../../ValidateTextInput";
 import { validationAddReview } from "../assets/validations";
-import { Checkbox, Field, Label } from "@headlessui/react";
+import { getSellers } from "@/actions/db/getSellers";
+import { getBrands } from "@/actions/db/getBrands";
 
 export const ModalAdding = () => {
 	const t = useI18n();
+
+	const [brandsList, setBrandsList] = useState([]);
+	const [sellersList, setSellersList] = useState([]);
+	const [countriesList, setCountriesList] = useState([]);
 
 	const [imageId, setImageId] = useState(null);
 	const [submitLoadingSubmit, setSubmitLoadingSubmit] = useState(false);
@@ -27,6 +36,60 @@ export const ModalAdding = () => {
 	const city = useRef();
 	const address = useRef();
 	const policy = useRef();
+
+	const citiesList = useRef([]);
+
+	function letsDebounce(fn, d) {
+		let timer;
+		return function () {
+			clearTimeout(timer);
+			timer = setTimeout(fn, d);
+		};
+	}
+
+	const loadOptionsCity = (inputValue, callback) => {
+		let searchtimer;
+		clearTimeout(searchtimer); // <--- The solution is here
+		searchtimer = setTimeout(() => {
+			getCities(inputValue).then((e) => {
+				console.log(e);
+
+				citiesList.current = e.map((j) => {
+					return { label: j.title, value: j.id };
+				});
+				return callback(filterCities(inputValue));
+			});
+		}, 800);
+
+		// const time = setTimeout(() => {
+		// 	callback(filterCities(inputValue));
+		// 	return clearTimeout(time);
+		// }, 500);
+	};
+
+	const loadOptionsCountry = (inputValue, callback) => {
+		setTimeout(() => {
+			callback(filterCountry(inputValue));
+			clearTimeout(this);
+		}, 500);
+	};
+	const loadOptionsSellers = (inputValue, callback) => {
+		setTimeout(() => {
+			callback(filterSellers(inputValue));
+			clearTimeout(this);
+		}, 500);
+	};
+	const loadOptionsBrands = (inputValue, callback) => {
+		setTimeout(() => {
+			callback(filterBrands(inputValue));
+			clearTimeout(this);
+		}, 500);
+	};
+
+	const filterBrands = (e) => brandsList.filter((f) => f.label.toLowerCase().includes(e.toLowerCase()));
+	const filterCities = (e) => citiesList.current;
+	const filterCountry = (e) => countriesList.filter((f) => f.label.toLowerCase().includes(e.toLowerCase()));
+	const filterSellers = (e) => sellersList.filter((f) => f.label.toLowerCase().includes(e.toLowerCase()));
 
 	const {
 		values: TFieldValues,
@@ -45,8 +108,8 @@ export const ModalAdding = () => {
 			subtitle: "",
 			seller: "",
 			brand: "",
-			country: "",
-			city: "",
+			country: { value: "", label: "" },
+			city: { value: "", label: "" },
 			address: "",
 			policy: false,
 		},
@@ -67,6 +130,36 @@ export const ModalAdding = () => {
 	const errorsCall = useCallback(() => {
 		return state.message;
 	}, [state]);
+
+	useEffect(() => {
+		getSellers().then((e) =>
+			setSellersList(
+				e.map((j) => {
+					return { label: j.title, value: j.id };
+				})
+			)
+		);
+		getCountries().then((e) =>
+			setCountriesList(
+				e.map((j) => {
+					return { label: j.title, value: j.id };
+				})
+			)
+		);
+		getCities().then(
+			(e) =>
+				(citiesList.current = e.map((j) => {
+					return { label: j.title, value: j.id };
+				}))
+		);
+		getBrands().then((e) =>
+			setBrandsList(
+				e.map((j) => {
+					return { label: j.title, value: j.id };
+				})
+			)
+		);
+	}, []);
 
 	return (
 		<form action={onSubmit} control={control}>
@@ -173,16 +266,13 @@ export const ModalAdding = () => {
 											<label htmlFor="seller" className="block text-sm/6 text-nowrap font-medium text-amber-950">
 												{t("create.seller")}
 											</label>
-											<input
-												onChange={field.onChange}
-												value={field.value}
-												ref={seller}
-												id="seller"
+											<AsyncCreatableSelect
+												cacheOptions
+												loadOptions={loadOptionsSellers}
+												isClearable
 												name="seller"
-												type="text"
-												className="block w-full flex-1 border rounded-md outline-none  py-1.5 pl-1 text-amber-950 placeholder:text-amber-800  sm:text-sm/6"
+												defaultOptions={sellersList}
 											/>
-											<ValidateTextInput state={state} name="seller" />
 										</div>
 									);
 								}}
@@ -197,16 +287,13 @@ export const ModalAdding = () => {
 											<label htmlFor="brand" className="block text-sm/6 text-nowrap font-medium text-amber-950">
 												{t("create.brand")}
 											</label>
-											<input
-												onChange={field.onChange}
-												value={field.value}
-												ref={brand}
-												id="brand"
+											<AsyncCreatableSelect
+												cacheOptions
+												loadOptions={loadOptionsBrands}
+												isClearable
 												name="brand"
-												type="text"
-												className="block w-full flex-1 border rounded-md outline-none  py-1.5 pl-1 text-amber-950 placeholder:text-amber-800  sm:text-sm/6"
+												defaultOptions={brandsList}
 											/>
-											<ValidateTextInput state={state} name="brand" />
 										</div>
 									);
 								}}
@@ -221,25 +308,39 @@ export const ModalAdding = () => {
 											<label htmlFor="country" className="block text-sm/6 text-nowrap font-medium text-amber-950">
 												{t("create.country")}
 											</label>
-
-											<select
-												onChange={field.onChange}
-												value={field.value}
-												ref={country}
-												id="country"
+											<AsyncCreatableSelect
+												cacheOptions
+												loadOptions={loadOptionsCountry}
+												isClearable
 												name="country"
-												className="block w-full flex-1 border rounded-md outline-none  py-2.5 pl-1 text-amber-950 placeholder:text-amber-800  sm:text-sm/6"
-											>
-												<option>Slovensko</option>
-												<option>Česko</option>
-												<option>Zahraničie</option>
-											</select>
-											<ValidateTextInput state={state} name="country" />
+												defaultOptions={countriesList}
+											/>
 										</div>
 									);
 								}}
 							/>
 							<Controller
+								control={control}
+								name="city"
+								render={({ field, fieldState }) => {
+									return (
+										<div className="sm:col-span-3">
+											<label htmlFor="city" className="block text-sm/6 text-nowrap font-medium text-amber-950">
+												{t("create.city")}
+											</label>
+
+											<AsyncCreatableSelect
+												cacheOptions
+												loadOptions={loadOptionsCity}
+												isClearable
+												name="city"
+												defaultOptions={citiesList.current}
+											/>
+										</div>
+									);
+								}}
+							/>
+							{/* <Controller
 								control={control}
 								name="city"
 								render={({ field, fieldState }) => {
@@ -261,7 +362,7 @@ export const ModalAdding = () => {
 										</div>
 									);
 								}}
-							/>
+							/> */}
 
 							<Controller
 								control={control}
@@ -307,10 +408,10 @@ export const ModalAdding = () => {
 											disabled={true}
 											id="comments"
 											name="comments"
-											className="group block size-5 rounded  border border-neutral-600 data-[disabled]:bg-amber-300 data-[disabled]:border-amber-400 data-[checked]:border-amber-600 bg-white data-[checked]:bg-amber-500"
+											className="group block size-5 rounded  border border-neutral-600 data-[disabled]:bg-neutral-200 data-[disabled]:border-neutral-400 data-[checked]:border-amber-600 bg-white data-[checked]:bg-amber-500"
 										>
 											<svg
-												className="stroke-white opacity-0 group-data-[disabled]:stroke-amber-950 group-data-[checked]:opacity-100"
+												className="stroke-white opacity-0 group-data-[disabled]:stroke-neutral-500 group-data-[checked]:opacity-100"
 												viewBox="0 0 14 14"
 												fill="none"
 											>
