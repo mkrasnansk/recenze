@@ -8,6 +8,10 @@ import { useRouter } from "next/navigation";
 export const LastAddedItem = ({ post, index, alowedDivider }) => {
   const router = useRouter();
 
+
+  console.log(post);
+  
+
   return (
     <motion.div
       initial={{ opacity: 0 }}

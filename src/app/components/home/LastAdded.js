@@ -6,46 +6,46 @@ import { useSelector } from "react-redux";
 import { LastAddedItem } from "./LastAddedItem";
 
 export const LastAdded = () => {
-  const category = useSelector((state) => state.category.active);
-  const [lastReviews, setLastReviews] = useState([]);
+	const category = useSelector((state) => state.category.active);
+	const [lastReviews, setLastReviews] = useState([]);
 
-  const calllistCards = useCallback(() => {
-    return lastReviews.map((post, idx) => (
-      <LastAddedItem
-        post={post}
-        index={idx}
-        key={idx}
-        alowedDivider={
-          !!lastReviews.length ? idx !== lastReviews.length - 1 : false
-        }
-      />
-    ));
-  }, [category, lastReviews]);
+	const calllistCards = useCallback(() => {
+		return lastReviews.map((post, idx) => (
+			<LastAddedItem
+				post={post}
+				index={idx}
+				key={idx}
+				alowedDivider={!!lastReviews.length ? idx !== lastReviews.length - 1 : false}
+			/>
+		));
+	}, [category, lastReviews]);
 
-  useEffect(() => {
-    getLastFourReviews(category)
-      .then((res) => {
-        setLastReviews(res);
-      })
-      .catch((e) => {
-        setLastReviews([]);
-        console.log(e, "errrrrrr");
-      });
-  }, [category]);
+	useEffect(() => {
+		getLastFourReviews(category)
+			.then((res) => {
+				console.log(res);
 
-  if (!lastReviews.length) {
-    return;
-  }
+				setLastReviews(res);
+			})
+			.catch((e) => {
+				setLastReviews([]);
+				console.log(e, "errrrrrr");
+			});
+	}, [category]);
 
-  return (
-    <div className=" relative overflow-hidden ">
-      <div className="  flex flex-col rounded  ">
-        <div className="flex flex-wrap w-full  gap-2  xxl:gap-5 px-5 justify-center">
-          <AnimatePresence initial={false} mode={"sync"}>
-            {calllistCards()}
-          </AnimatePresence>
-        </div>
-      </div>
-    </div>
-  );
+	if (!lastReviews.length) {
+		return;
+	}
+
+	return (
+		<div className=" relative overflow-hidden ">
+			<div className="  flex flex-col rounded  ">
+				<div className="flex flex-wrap w-full  gap-2  xxl:gap-5 px-5 justify-center">
+					<AnimatePresence initial={false} mode={"sync"}>
+						{calllistCards()}
+					</AnimatePresence>
+				</div>
+			</div>
+		</div>
+	);
 };

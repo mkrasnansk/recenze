@@ -1,4 +1,5 @@
 "use client";
+import { getImages, getLastCoverImages } from "@/actions/db/getImages";
 import { getLastFourReviews, searchReviews } from "@/actions/db/getRecenze";
 import { BentoCard } from "@/app/components/BentoCard";
 import { CategoryDropdown } from "@/app/components/categories/CategoryDropdown";
@@ -50,7 +51,20 @@ function Hero() {
 
 			getLastFourReviews(category)
 				.then((res) => {
-					dispatch(handleSetDataReviews(res));
+					console.log(res);
+
+					const prodictIds = res.map((e) => e.productId);
+					getLastCoverImages(prodictIds).then((resImages) => {
+						console.log("SET DATA REVIEWS");
+
+						const arrData = res.map((e) => {
+							const cover = resImages.find((i) => i.idProduct === e.productId);
+							return { ...e, cover: cover?.cover };
+						});
+						console.log(arrData);
+
+						dispatch(handleSetDataReviews(arrData));
+					});
 				})
 				.catch((e) => {
 					dispatch(handleSetDataReviews([]));

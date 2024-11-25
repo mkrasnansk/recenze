@@ -1,27 +1,18 @@
 "use server";
 import { validationAddReview } from "@/app/components/home/assets/validations";
 import { addProduct } from "../db/inserts/addProduct";
-
-const toBlob = async (a) => {
-	const stream = await fetch(a).then((res) => res.blob());
-
-	const blob = URL.createObjectURL(stream);
-	console.log(blob);
-	return blob;
-};
+import { base64decode, base64encode, base64ToBytes } from "@/lib/base64";
 
 const reCallback = async (f, s) => {
 	const data = Object.fromEntries(f);
 
-	// const buf = b64toBlob(data.base64);
-
 	let blobs = {
-		...(!!data.base64cover && { cover: await toBlob(data.base64cover) }),
-		...(!!data.base640 && { image0: await toBlob(data.base640) }),
-		...(!!data.base641 && { image1: await toBlob(data.base641) }),
-		...(!!data.base642 && { image2: await toBlob(data.base642) }),
-		...(!!data.base643 && { image3: await toBlob(data.base643) }),
-		...(!!data.base644 && { image4: await toBlob(data.base644) }),
+		...(!!data.base64cover && { cover: base64encode(data.base64cover) }),
+		...(!!data.base640 && { image0: base64encode(data.base640) }),
+		...(!!data.base641 && { image1: base64encode(data.base641) }),
+		...(!!data.base642 && { image2: base64encode(data.base642) }),
+		...(!!data.base643 && { image3: base64encode(data.base643) }),
+		...(!!data.base644 && { image4: base64encode(data.base644) }),
 	};
 
 	const mutateData = {
@@ -38,7 +29,7 @@ const reCallback = async (f, s) => {
 		blobs,
 	};
 
-	console.log({ ...mutateData });
+	// console.log({ ...mutateData });
 
 	const p = s.safeParse({ ...mutateData });
 

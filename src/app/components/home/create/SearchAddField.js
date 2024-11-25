@@ -38,6 +38,8 @@ export const SearchAddField = () => {
 
 	const loadingReviews = (text) => {
 		searchReviews(text, category).then((res) => {
+			console.log(res, "LOADING REVIEWS");
+
 			dispatch(handleSetDataReviews(res));
 		});
 	};
