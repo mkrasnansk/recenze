@@ -6,6 +6,8 @@ import { TextTruncate } from "./TextTruncate";
 import { cn, getBase64String } from "@/lib/utils";
 import { useI18n } from "@/locales/client";
 import { PaperAirplaneIcon, PhotoIcon } from "@heroicons/react/24/outline";
+import Resizer from "react-image-file-resizer";
+import { isBase64GreaterThan64KB } from "@/lib/base64";
 
 export const CoverPhoroUploadImage = ({ base64, set }) => {
 	const t = useI18n();
@@ -15,13 +17,44 @@ export const CoverPhoroUploadImage = ({ base64, set }) => {
 	const [imageProps, setImageProps] = useState(null);
 	const [unloadImage, setUnloadImage] = useState(false);
 	const [imageBase, setImageBase] = useState(base64);
+	const [showCompresion, setShowCompresion] = useState(false);
+	const [compresion, setCompresion] = useState(100);
 
 	const handleAddFromFile = async (e) => {
+		setShowCompresion(false);
 		setUnloadImage(false);
 		setImageProps(e.target.files[0]);
 		setImage(URL.createObjectURL(e.target.files[0]));
 		const base = await getBase64String(e.target.files[0]);
-		setStateBase64(base);
+		// setStateBase64(base);
+
+		let type = e.target.files[0].type;
+		type = type.split("/");
+		console.log(type[1].toUpperCase(), "BASEEEEEEEEEEEEEEEEEEEE");
+
+		Resizer.imageFileResizer(
+			e.target.files[0],
+			500, // max šírka
+			600, // max výška
+			type[1].toUpperCase(), // formát
+			compresion, // kvalita (0-100)
+			0, // otočenie (0 je bez zmeny)
+			(uri) => {
+				// uri je výsledný base64 obrázok
+				//   setImage(uri);
+				console.log(uri);
+				const isGreater = isBase64GreaterThan64KB(uri);
+				console.log(isGreater);
+
+				if (isGreater) {
+					setShowCompresion(true);
+					handleClearImage();
+				} else {
+					setStateBase64(uri);
+				}
+			},
+			"base64" // výstupný formát
+		);
 	};
 
 	const handleClearImage = async (e) => {
@@ -39,7 +72,7 @@ export const CoverPhoroUploadImage = ({ base64, set }) => {
 	}, [base64]);
 
 	return (
-		<div>
+		<div className="flex flex-col">
 			<div
 				className={cn(
 					"relative mt-2 flex justify-center rounded-lg border border-dashed border-gray-900/25 overflow-hidden  max-h-[300px] max-w-[250px] h-[300px] w-[250px]",
@@ -100,10 +133,43 @@ export const CoverPhoroUploadImage = ({ base64, set }) => {
 								<input id="file-upload" name="file-upload" type="file" className="sr-only" />
 							</label>
 						</div>
-						<p className="text-xs/5 text-neutral-600">PNG, JPG, GIF up to 10MB</p>
+						<p className="text-xs/5 text-neutral-600">JPG, PNG, WEBP</p>
 					</div>
 				)}
 			</div>
+
+			{showCompresion && (
+				<div className=" text-white z-50">
+					<div className="relative flex flex-col space-y-2 p-2 w-full">
+						<input
+							type="range"
+							className=" appearance-none bg-transparent [&::-webkit-slider-runnable-track]:rounded-full [&::-webkit-slider-runnable-track]:bg-amber-500/25 [&::-webkit-slider-thumb]:appearance-none [&::-webkit-slider-thumb]:h-[20px] [&::-webkit-slider-thumb]:w-[20px] [&::-webkit-slider-thumb]:rounded-full [&::-webkit-slider-thumb]:bg-amber-900 "
+							min="40"
+							max="100"
+							step="1"
+							value={compresion}
+							onChange={(e) => setCompresion(e.target.value)}
+						/>
+						<div className="absolute transform -translate-x-1/2 -translate-y-1/2 top-[15px] left-1/2 text-amber-950 text-center">
+							{compresion}
+						</div>
+						<ul className="flex justify-between w-full text-black px-4">
+							<li className="flex justify-center relative">
+								<span className="absolute">40</span>
+							</li>
+							<li className="flex justify-center relative">
+								<span className="absolute">60</span>
+							</li>
+							<li className="flex justify-center relative">
+								<span className="absolute">80</span>
+							</li>
+							<li className="flex justify-center relative">
+								<span className="absolute">100</span>
+							</li>
+						</ul>
+					</div>
+				</div>
+			)}
 		</div>
 	);
 };
