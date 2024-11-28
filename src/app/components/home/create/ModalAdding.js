@@ -30,12 +30,7 @@ export const ModalAdding = () => {
 
 	const productTitle = useRef();
 	const subtitle = useRef();
-	const seller = useRef();
-	const brand = useRef();
-	const country = useRef();
-	const city = useRef();
 	const address = useRef();
-	const policy = useRef();
 
 	const citiesList = useRef([]);
 
@@ -52,8 +47,6 @@ export const ModalAdding = () => {
 		clearTimeout(searchtimer); // <--- The solution is here
 		searchtimer = setTimeout(() => {
 			getCities(inputValue).then((e) => {
-				console.log(e);
-
 				citiesList.current = e.map((j) => {
 					return { label: j.title, value: j.id };
 				});

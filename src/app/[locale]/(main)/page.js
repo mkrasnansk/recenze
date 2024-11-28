@@ -12,7 +12,7 @@ import { LinkedAvatars } from "@/app/components/LinkedAvatars";
 import { LogoCluster } from "@/app/components/LogoCluster";
 import { LogoTimeline } from "@/app/components/LogoTimeline";
 import { Map } from "@/app/components/Map";
-import { SearchingSection } from "@/app/components/SearchingSection";
+import { SearchingSection } from "@/app/components/review/SearchingSection";
 import { Subheading } from "@/app/components/Text";
 import { useI18n } from "@/locales/client";
 import { handleSetDataReviews } from "@/store/features/createRecenze/createRecenzeSlice";
@@ -51,17 +51,14 @@ function Hero() {
 
 			getLastFourReviews(category)
 				.then((res) => {
-					console.log(res);
 
 					const prodictIds = res.map((e) => e.productId);
 					getLastCoverImages(prodictIds).then((resImages) => {
-						console.log("SET DATA REVIEWS");
 
 						const arrData = res.map((e) => {
 							const cover = resImages.find((i) => i.idProduct === e.productId);
 							return { ...e, cover: cover?.cover };
 						});
-						console.log(arrData);
 
 						dispatch(handleSetDataReviews(arrData));
 					});

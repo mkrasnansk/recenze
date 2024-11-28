@@ -23,7 +23,6 @@ export const LastAdded = () => {
 	useEffect(() => {
 		getLastFourReviews(category)
 			.then((res) => {
-				console.log(res);
 
 				setLastReviews(res);
 			})

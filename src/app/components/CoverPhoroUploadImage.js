@@ -30,7 +30,6 @@ export const CoverPhoroUploadImage = ({ base64, set }) => {
 
 		let type = e.target.files[0].type;
 		type = type.split("/");
-		console.log(type[1].toUpperCase(), "BASEEEEEEEEEEEEEEEEEEEE");
 
 		Resizer.imageFileResizer(
 			e.target.files[0],
@@ -42,9 +41,7 @@ export const CoverPhoroUploadImage = ({ base64, set }) => {
 			(uri) => {
 				// uri je výsledný base64 obrázok
 				//   setImage(uri);
-				console.log(uri);
 				const isGreater = isBase64GreaterThan64KB(uri);
-				console.log(isGreater);
 
 				if (isGreater) {
 					setShowCompresion(true);

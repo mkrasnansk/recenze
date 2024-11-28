@@ -29,8 +29,6 @@ const reCallback = async (f, s) => {
 		blobs,
 	};
 
-	// console.log({ ...mutateData });
-
 	const p = s.safeParse({ ...mutateData });
 
 	if (p.success) {

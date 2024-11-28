@@ -6,30 +6,17 @@ import { redirect } from "next/navigation";
 import { Suspense } from "react";
 
 const fetchDetail = async (id) => {
-  try {
-    const res = await getProductDetail(id);
-
-    return !!res.length ? res : false;
-  } catch (error) {
-    return false;
-  }
+	try {
+		const res = await getProductDetail(id);
+		return res;
+	} catch (error) {
+		return false;
+	}
 };
 
 const page = async ({ params }) => {
-  const detailData = await fetchDetail(params.id);
-  
-  const company = await getCompany(detailData[0].companyId);
+	const detailData = await fetchDetail(params.id);
 
-  if (!detailData) {
-    redirect("/");
-  }
-
-  return (
-    <Suspense fallback={<Loading />}>
-      {detailData && (
-        <ProductContainer data={{ ...detailData[0], company: company.name }} />
-      )}
-    </Suspense>
-  );
+	return <Suspense fallback={<Loading />}>{detailData && <ProductContainer data={detailData} />}</Suspense>;
 };
 export default page;

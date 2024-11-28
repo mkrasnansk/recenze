@@ -1,20 +1,24 @@
 import { cn } from "@/lib/utils";
 import Image from "next/image";
 import { useState } from "react";
-export const ImageWrapper = ({ src, alt, w = 150, h = 150, classname }) => {
-  const [srcState, setSrcState] = useState(!src ? "/image/image.png" : src);
+export const ImageWrapper = ({ src, alt, w = 150, h = 150, className }) => {
+	const [srcState, setSrcState] = useState(!src ? "/image/image.png" : src);
 
-  return (
-    <Image
-      src={!srcState ? "/image/image.png" : srcState}
-      alt={!alt ? "/image/image.png" : alt}
-      width={w}
-      height={h}
-      onError={() => setSrcState("/image/image.png")}
-      className={cn(
-        "brightness-[0.5] contrast-[1] hover:brightness-[1]  transition delay-100 ease-out aspect-square",
-        classname
-      )}
-    />
-  );
+	return (
+		<Image
+			loading="lazy"
+			alt={srcState}
+			width={w}
+			height={h}
+			// style={{ width: "auto", height: "auto", objectFit:'cover' }}
+			onError={() => setSrcState("/image/image.png")}
+			src={srcState}
+			className={cn(
+				"  top-0   aspect-[9/16] sm:aspect-[3/4]   object-cover",
+				!!h ? `h-[${h}px]` : "",
+				!!w ? `h-[${w}px]` : "",
+				className
+			)}
+		/>
+	);
 };

@@ -18,11 +18,9 @@ export const PhotoListUploadImages = ({ set }) => {
 	const handleAddFromFile = async (e) => {
 		setUnloadImage(false);
 		const fileType = e.target.files[0].type;
-		console.log(fileType);
 
 		let type = e.target.files[0].type;
 		type = type.split("/");
-		console.log(type[1].toUpperCase(), "BASEEEEEEEEEEEEEEEEEEEE");
 
 		Resizer.imageFileResizer(
 			e.target.files[0],
@@ -32,9 +30,7 @@ export const PhotoListUploadImages = ({ set }) => {
 			compresion,
 			0,
 			(uri) => {
-				console.log(uri);
 				const isGreater = isBase64GreaterThan64KB(uri);
-				console.log(isGreater);
 				setShowCompresion(isGreater);
 
 				if (isGreater) {
@@ -48,10 +44,7 @@ export const PhotoListUploadImages = ({ set }) => {
 	};
 
 	const handleClearImage = async (item) => {
-		console.log(item, "---------------------");
-
 		const newList = imageList.filter((e) => e !== item);
-		console.log(newList);
 		fileRef.current.value = null;
 		setUnloadImage(true);
 		!!set && set(null);

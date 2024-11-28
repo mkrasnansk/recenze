@@ -20,7 +20,6 @@ export const CategoriesListChoise = ({ categories }) => {
   const t = useI18n();
   const dispatch = useDispatch();
   const handleSetCategory = (id) => {
-    console.log(id);
 
     dispatch(handleSetActiveCategory(id));
   };

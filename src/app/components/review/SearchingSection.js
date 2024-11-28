@@ -1,0 +1,115 @@
+"use client";
+
+import { clsx } from "clsx";
+
+import { Button } from "@headlessui/react";
+import { AnimatePresence, useMotionValueEvent, useScroll } from "framer-motion";
+import { useRef, useState } from "react";
+import { useSelector } from "react-redux";
+import useMeasure from "react-use-measure";
+import { Heading, Subheading } from "../Text";
+import { Container } from "../layout/Container";
+import { ReviewCard } from "./ReviewCard";
+import { ReviewSectionCTA } from "./ReviewSectionCTA";
+import { EmptyReviewsList } from "../EmptyReviewsList";
+
+export const SearchingSection = () => {
+	let scrollRef = useRef(null);
+	let { scrollX } = useScroll({ container: scrollRef });
+	let [setReferenceWindowRef, bounds] = useMeasure();
+	let [activeIndex, setActiveIndex] = useState(0);
+
+	const reviews = useSelector((state) => state.createRecenze.searchDataReviews);
+	const titles = useSelector((state) => state.searching.searchingSectionTitles);
+
+	useMotionValueEvent(scrollX, "change", (x) => {
+		setActiveIndex(Math.floor(x / scrollRef.current.children[0].clientWidth));
+	});
+
+	function scrollTo(index) {
+		let gap = 32;
+		let width = scrollRef.current.children[0].offsetWidth;
+		scrollRef.current.scrollTo({ left: (width + gap) * index });
+	}
+
+	if (!reviews.length) {
+		return (
+			<div className="overflow-hidden py-8 md:py-32">
+				<Container>
+					<div ref={setReferenceWindowRef}>
+						<Subheading>{titles.tag}</Subheading>
+						<Heading as="h3" className="mt-2">
+							{titles.title}
+						</Heading>
+					</div>
+				</Container>
+
+				{!reviews.length && <EmptyReviewsList />}
+			</div>
+		);
+	}
+
+	console.log(reviews, "reviewsreviewsreviews");
+
+	return (
+		<div className="overflow-hidden py-8 md:py-32">
+			<Container>
+				<div ref={setReferenceWindowRef}>
+					<Subheading>{titles.tag}</Subheading>
+					<Heading as="h3" className="mt-2">
+						{titles.title}
+					</Heading>
+				</div>
+			</Container>
+
+			<div
+				ref={scrollRef}
+				className={clsx([
+					"mt-4 md:mt-16 flex gap-8 px-[var(--scroll-padding)]",
+					"[scrollbar-width:none] [&::-webkit-scrollbar]:hidden",
+					"snap-x snap-mandatory overflow-x-auto overscroll-x-contain scroll-smooth",
+					"[--scroll-padding:max(theme(spacing.6),calc((100vw-theme(maxWidth.2xl))/2))] lg:[--scroll-padding:max(theme(spacing.8),calc((100vw-theme(maxWidth.7xl))/2))]",
+				])}
+			>
+				<AnimatePresence initial={false} mode={"sync"}>
+					{reviews.map(({ productId, title, firstname, lastname, subtitle, cover, created_at }, testimonialIndex) => (
+						<ReviewCard
+							key={`${created_at}${title}${testimonialIndex}`}
+							name={`${firstname} ${lastname}`}
+							title={title}
+							img={cover}
+							bounds={bounds}
+							scrollX={scrollX}
+							date={created_at}
+							id={productId}
+							onClick={() => scrollTo(`${created_at}${title}${testimonialIndex}`)}
+							desc={subtitle}
+						/>
+					))}
+				</AnimatePresence>
+				<div className="w-[42rem] shrink-0 sm:w-[54rem]" />
+			</div>
+			<Container className="mt-8 md:mt-16">
+				<div className="flex justify-between">
+					<ReviewSectionCTA />
+					<div className="hidden sm:flex sm:gap-2">
+						{reviews.map(({ title, created_at }, testimonialIndex) => (
+							<Button
+								type="button"
+								key={`${title}${created_at}${testimonialIndex}`}
+								onClick={() => scrollTo(`${title}${created_at}${testimonialIndex}`)}
+								data-active={activeIndex === testimonialIndex ? true : undefined}
+								aria-label={`Scroll to testimonial from ${title}`}
+								className={clsx(
+									"size-2.5 rounded-full border border-transparent bg-gray-300 transition",
+									"data-[active]:bg-gray-400 data-[hover]:bg-gray-400",
+									"forced-colors:data-[active]:bg-[Highlight] forced-colors:data-[focus]:outline-offset-4"
+								)}
+							/>
+						))}
+					</div>
+				</div>
+			</Container>
+		</div>
+	);
+};
