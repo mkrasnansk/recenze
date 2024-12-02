@@ -51,36 +51,30 @@ function PricingCard({ tier }) {
 }
 export const Cover = ({ cover }) => {
 	return (
-		<div className="flex flex-row gap-4">
-			<div className="-m-2 grid grid-cols-1 rounded-4xl shadow-[inset_0_0_2px_1px_#ffffff4d] ring-1 ring-black/5 max-lg:mx-auto max-lg:w-full max-lg:max-w-md">
-				<div className="grid grid-cols-1 rounded-4xl p-2 shadow-md shadow-black/5">
-					<div className="rounded-3xl bg-white  shadow-2xl ring-1 ring-black/5">
-						<div className="absolute top-8 left-10 z-40">
-							<Subheading>cover image</Subheading>
-						</div>
-						<div className="w-[500px] h-[500px] ">
-							{!!cover ? (
-								<div>
-									<div className="w-[500px] h-[500px]  ">
-										<ImageWrapper
-											src={cover}
-											alt={"cover image"}
-											h={500}
-											w={500}
-											className=" rounded-xl  filter saturate-50  hover:saturate-0 transition delay-100 ease-out border border-neutral-300 "
-										/>
-									</div>
-								</div>
-							) : (
-								<div>
-									<div className="w-[500px] h-[500px]  rounded-xl bg-neutral-200  flex items-center justify-center ">
-										<PhotoIcon className="size-14 text-neutral-300 " />
-									</div>
-								</div>
-							)}
+		<div className="relative rounded-3xl bg-white  shadow-2xl ring-1 ring-black/5">
+			<div className="absolute top-6 left-6 z-40">
+				<Subheading>cover image</Subheading>
+			</div>
+			<div className="w-[500px] h-[500px] ">
+				{!!cover ? (
+					<div>
+						<div className="w-[500px] h-[500px]  ">
+							<ImageWrapper
+								src={cover}
+								alt={"cover image"}
+								h={500}
+								w={500}
+								className=" rounded-xl  filter saturate-50  hover:saturate-0 transition delay-100 ease-out border border-neutral-300 "
+							/>
 						</div>
 					</div>
-				</div>
+				) : (
+					<div>
+						<div className="w-[500px] h-[500px]  rounded-xl bg-neutral-200  flex items-center justify-center ">
+							<PhotoIcon className="size-14 text-neutral-300 " />
+						</div>
+					</div>
+				)}
 			</div>
 		</div>
 	);

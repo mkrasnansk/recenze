@@ -22,7 +22,7 @@ export const ListProductImages = ({ images }) => {
 	};
 
 	return (
-		<div className="flex flex-row gap-6 absolute -top-20">
+		<div className="flex flex-row gap-6 absolute -top-12">
 			{images.map((img, index) => {
 				if (!img) {
 					return;
@@ -32,7 +32,7 @@ export const ListProductImages = ({ images }) => {
 						key={index}
 						className="-m-2 grid grid-cols-1 rounded-4xl ring-1 ring-neutral-300/20 max-lg:mx-auto max-lg:w-full max-lg:max-w-md"
 					>
-						<div className="grid grid-cols-1 rounded-4xl p-1 shadow-md shadow-neutral-300/20">
+						<div className="grid grid-cols-1 rounded-4xl p-1 bg-white/10 shadow-md shadow-neutral-300/20">
 							<div className=" cursor-pointer" onClick={() => handleOpenImageModal(img)}>
 								<ImageWrapper
 									src={img}
