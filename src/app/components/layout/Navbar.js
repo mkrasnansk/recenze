@@ -10,12 +10,14 @@ import { ThreeSquares } from "../ThreeSquares";
 import { NotificationSoon } from "../NotificationSoon";
 import { useDispatch } from "react-redux";
 import { handleOpenNotification, handleTemplateNotification } from "@/store/features/notification/notificationSlice";
+import { toggleVisible } from "@/store/features/overlay/overlaySlice";
 
 const links = [
 	// { href: "/pricing", label: "Pricing" },
 	// { href: "/company", label: "Company" },
 	// { href: "/blog", label: "Blog" },
 	{ href: "/login", label: "Login" },
+	{ href: "/profile", label: "Profile" },
 ];
 
 const DesktopNav = () => {
@@ -32,7 +34,7 @@ const DesktopNav = () => {
 				<PlusGridItem key={href} className="relative flex">
 					<Button
 						type="button"
-						className="flex items-center px-4 py-3 text-base font-medium text-gray-950 bg-blend-multiply hover:bg-black/5"
+						className="flex items-center px-4 py-3 text-base font-medium text-amber-950  "
 						onClick={handleSoonNotification}
 					>
 						{label}
@@ -52,7 +54,7 @@ const DesktopNav = () => {
 function MobileNavButton() {
 	return (
 		<DisclosureButton
-			className="flex size-12 items-center justify-center self-center rounded-lg data-[hover]:bg-black/5 lg:hidden"
+			className="flex size-12 items-center justify-center self-center rounded-lg data-[hover]:bg-amber-200/20 lg:hidden"
 			aria-label="Open main menu"
 		>
 			<Bars2Icon className="size-6" />
@@ -62,8 +64,8 @@ function MobileNavButton() {
 
 function MobileNav() {
 	return (
-		<DisclosurePanel className="lg:hidden">
-			<div className="flex flex-col gap-6 py-4">
+		<DisclosurePanel visible={"hide"} className="lg:hidden relative">
+			<div className="absolute w-full flex flex-col gap-6 py-3 bg-amber-50/90 rounded-md items-center">
 				{links.map(({ href, label }, linkIndex) => (
 					<motion.div
 						initial={{ opacity: 0, rotateX: -90 }}
@@ -90,26 +92,54 @@ function MobileNav() {
 }
 
 export function Navbar({ banner }) {
+	const dispatch = useDispatch();
 	return (
 		<Disclosure>
-			<PlusGrid className="pt-12 sm:pt-16">
-				<PlusGridRow className="relative flex justify-between">
-					<div className="relative flex gap-6">
-						<PlusGridItem className="py-3">
-							<Link href="/">
-								{/* <Logo className="h-9" /> */}
-								<div className="w-16 h-10">
-									<ThreeSquares vertical left size={"xs"} className="border-amber-800 text-amber-900 " />
+			{(panel) => {
+				const { open, close } = panel;
+				if (open) {
+					console.log(open);
+					dispatch(toggleVisible(open));
+				}
+				return (
+					<>
+						<PlusGrid className="pt-12 sm:pt-16">
+							<PlusGridRow className="relative flex justify-between">
+								<div className="relative flex gap-6">
+									<PlusGridItem className="py-3">
+										<Link href="/">
+											{/* <Logo className="h-9" /> */}
+											<div className="w-16 h-10">
+												<ThreeSquares vertical left size={"xs"} className="border-amber-800 text-amber-900 " />
+											</div>
+										</Link>
+									</PlusGridItem>
+									{banner && <div className="relative hidden items-center py-3 lg:flex">{banner}</div>}
 								</div>
-							</Link>
-						</PlusGridItem>
-						{banner && <div className="relative hidden items-center py-3 lg:flex">{banner}</div>}
-					</div>
-					<DesktopNav />
-					<MobileNavButton />
-				</PlusGridRow>
-			</PlusGrid>
-			<MobileNav />
+								<DesktopNav />
+								<MobileNavButton />
+							</PlusGridRow>
+						</PlusGrid>
+
+						<MobileNav />
+
+						{/* <Disclosure.Button onClick={ () => {                        
+							if (!open) {
+							  // On the first click, the panel is opened but the "open" prop's value is still false. Therefore the falsey verification
+							  // This will make so the panel close itself when we click it while open 
+							  close(); 
+							}
+		
+							// Now we call the function to close the other opened panels (if any)
+							togglePanels({ ...panel, key: index });
+						  }}>
+						  </Disclosure.Button>
+						  <Disclosure.Panel>
+							{ item }
+						  </Disclosure.Panel> */}
+					</>
+				);
+			}}
 		</Disclosure>
 	);
 }

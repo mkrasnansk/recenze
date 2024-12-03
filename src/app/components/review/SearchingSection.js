@@ -49,8 +49,6 @@ export const SearchingSection = () => {
 		);
 	}
 
-	console.log(reviews, "reviewsreviewsreviews");
-
 	return (
 		<div className="overflow-hidden py-8 md:py-32">
 			<Container>

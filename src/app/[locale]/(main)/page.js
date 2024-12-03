@@ -94,14 +94,19 @@ function Hero() {
 					}
 				/>
 				<div className="pb-4 pt-6 sm:pb-8 sm:pt-10 md:pb-20 md:pt-24">
-					<h1 className="font-display text-balance text-6xl/[0.9] font-medium tracking-tight text-gray-950 sm:text-8xl/[0.8] md:text-9xl/[0.8]">
+					<h1 className="font-display text-balance text-4xl/[0.9] font-medium tracking-tight text-gray-950 sm:text-7xl/[0.8] lg:text-9xl/[0.8]">
 						{t("home.displaytitle")}
 					</h1>
-					<p className="mt-8 max-w-lg text-xl/7 font-medium text-gray-950/75 sm:text-2xl/8">{t("home.topSubTitle")}</p>
-					<div className="flex flex-row justify-between items-end gap-4">
-						<div className="flex flex-col gap-4">
-							<div className="mt-12 flex flex-col gap-x-6 gap-y-4 sm:flex-row">
-								<form onSubmit={handleSubmit} className=" flex flex-row max-w-md gap-x-4">
+					<p className="mt-8 max-w-lg text-lg/7 font-medium text-gray-950/75  sm:text-xl/8 lg:text-2xl/8">
+						{t("home.topSubTitle")}
+					</p>
+					<div className="flex flex-col md:flex-row md:justify-between md:items-end gap-4">
+						<div className=" flex flex-col gap-4">
+							<div className=" mt-12 flex flex-col gap-x-6 gap-y-4 sm:flex-row">
+								<form
+									onSubmit={handleSubmit}
+									className="w-full md:w-fit flex flex-col gap-1 md:flex-row md:max-w-md gap-x-4"
+								>
 									<input
 										id="search"
 										name="search"
@@ -109,7 +114,7 @@ function Hero() {
 										value={searchingValue}
 										onChange={(e) => handleSearch(e)}
 										required
-										placeholder="write"
+										placeholder="what are you looking for?"
 										className="placeholder:text-white min-w-0 flex-auto rounded-md border-0 bg-amber-950/25 px-3.5 py-2 text-white shadow-sm ring-1 ring-inset ring-white/10 focus:ring-2 focus:ring-inset focus:ring-white sm:text-sm/6"
 									/>
 									<Button
@@ -122,7 +127,7 @@ function Hero() {
 							</div>
 							<Button
 								type="button"
-								className="max-w-xs flex-none rounded-md bg-amber-950 px-3.5 py-2.5 text-sm font-semibold text-amber-100 shadow-sm hover:text-amber-200 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"
+								className=" md:max-w-xs flex-none rounded-md bg-amber-950 px-3.5 py-2.5 text-sm font-semibold text-amber-100 shadow-sm hover:text-amber-200 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"
 								onClick={handleOpenAddingModal}
 							>
 								{t("create.add")}

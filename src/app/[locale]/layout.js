@@ -3,6 +3,7 @@ import { I18nProviderClient } from "@/locales/client";
 import { ThemeProvider } from "next-themes";
 import { ModalWraper } from "../components/layout/Modal";
 import { ReduxProvider } from "../components/providers/reduxProvider";
+import { Overlay } from "../components/layout/Overlay";
 
 export default function MainLayout({ params: { locale }, children }) {
 	return (
@@ -13,7 +14,8 @@ export default function MainLayout({ params: { locale }, children }) {
 						{/* <TopBar /> */}
 						<div className="  text-neutral-700 antialiased">{children}</div>
 					</ModalWraper>
-				</ReduxProvider>
+					<Overlay />
+					</ReduxProvider>
 			</I18nProviderClient>
 		</ThemeProvider>
 	);

@@ -13,6 +13,7 @@ const persistConfig = {
     "createRecenze",
     "category",
     "searching",
+    "overlay",
   ],
 };
 const persistedReducer = persistReducer(persistConfig, rootReducer);

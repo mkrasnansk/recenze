@@ -6,14 +6,16 @@ import notificationStateReducer from "./features/notification/notificationSlice"
 import createRecenzeReducer from "./features/createRecenze/createRecenzeSlice";
 import categoryReducer from "./features/category/categorySlice";
 import searchingReducer from "./features/searching/searchingSlice";
+import overlayReducer from "./features/overlay/overlaySlice";
 
 const rootReducer = combineReducers({
-  recenze: recenzeReducer,
-  createRecenze: createRecenzeReducer,
-  modalState: modalStateReducer,
-  notificationState: notificationStateReducer,
-  category: categoryReducer,
-  searching: searchingReducer,
+	recenze: recenzeReducer,
+	createRecenze: createRecenzeReducer,
+	modalState: modalStateReducer,
+	notificationState: notificationStateReducer,
+	category: categoryReducer,
+	searching: searchingReducer,
+	overlay: overlayReducer,
 });
 
 export default rootReducer;

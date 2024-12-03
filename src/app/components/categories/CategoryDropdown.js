@@ -19,9 +19,9 @@ export const CategoryDropdown = () => {
 
 	return (
 		<Menu as="div" className="flex">
-			<MenuButton className="text-nowrap flex items-center justify-between text-2xl p-2 rounded-md gap-2 hover:bg-amber-200/5 font-semibold text-amber-950 ">
+			<MenuButton className="text-nowrap flex items-center justify-between text-lg md:text-2xl p-2 rounded-md gap-2 hover:bg-amber-200/5 font-semibold text-amber-950 ">
 				{categories.find(({ id }) => id === selected)?.title || "All categories"}
-				<ChevronUpDownIcon className="size-6 text-amber-50 " />
+				<ChevronUpDownIcon className="size-5 md:size-6 md:text-amber-50 " />
 			</MenuButton>
 			<MenuItems
 				anchor="bottom start"

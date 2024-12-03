@@ -19,7 +19,6 @@ export const ReviewSectionCTA = () => {
 			<div className="mt-2">
 				<Button
 					onClick={handleSoonNotification}
-					O
 					type="button"
 					className="inline-flex items-center gap-2 text-sm/6 font-medium text-pink-600"
 				>
