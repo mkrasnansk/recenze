@@ -55,7 +55,7 @@ export const Cover = ({ cover }) => {
 			<div className="absolute top-6 left-6 z-40">
 				<Subheading>cover image</Subheading>
 			</div>
-			<div className="w-[500px] h-[500px] ">
+			<div className="w-full h-[500px] ">
 				{!!cover ? (
 					<div>
 						<div className="w-[500px] h-[500px]  ">

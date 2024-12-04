@@ -10,7 +10,7 @@ import { ThreeSquares } from "../ThreeSquares";
 import { NotificationSoon } from "../NotificationSoon";
 import { useDispatch } from "react-redux";
 import { handleOpenNotification, handleTemplateNotification } from "@/store/features/notification/notificationSlice";
-import { toggleVisible } from "@/store/features/overlay/overlaySlice";
+import { handleSetCallbackOverlay, toggleVisible } from "@/store/features/overlay/overlaySlice";
 
 const links = [
 	// { href: "/pricing", label: "Pricing" },
@@ -54,7 +54,7 @@ const DesktopNav = () => {
 function MobileNavButton() {
 	return (
 		<DisclosureButton
-			className="flex size-12 items-center justify-center self-center rounded-lg data-[hover]:bg-amber-200/20 lg:hidden"
+			className="flex  size-12 items-center justify-center self-center rounded-lg data-[hover]:bg-amber-200/20 lg:hidden"
 			aria-label="Open main menu"
 		>
 			<Bars2Icon className="size-6" />
@@ -64,25 +64,34 @@ function MobileNavButton() {
 
 function MobileNav() {
 	return (
-		<DisclosurePanel visible={"hide"} className="lg:hidden relative">
-			<div className="absolute w-full flex flex-col gap-6 py-3 bg-amber-50/90 rounded-md items-center">
+		<DisclosurePanel visible={"hide"} className="transition ease-in-out  duration-300 lg:hidden relative z-20">
+			<motion.div
+				initial={{ opacity: 0 }}
+				animate={{ opacity: 1 }}
+				transition={{
+					duration: 0.4,
+					ease: "easeInOut",
+				}}
+				className="absolute    w-full flex flex-col  overflow-hidden bg-amber-50/90 rounded-md items-center"
+			>
 				{links.map(({ href, label }, linkIndex) => (
 					<motion.div
-						initial={{ opacity: 0, rotateX: -90 }}
-						animate={{ opacity: 1, rotateX: 0 }}
+						initial={{ opacity: 0 }}
+						animate={{ opacity: 1 }}
 						transition={{
-							duration: 0.15,
+							duration: 0.4,
 							ease: "easeInOut",
-							rotateX: { duration: 0.3, delay: linkIndex * 0.1 },
+							delay: (linkIndex + 1) * 0.3,
 						}}
+						className="cursor-pointer text-gray-800  hover:bg-amber-200/50 transition ease-in-out  duration-700  text-center w-full py-1.5"
 						key={href}
 					>
-						<Link href={href} className="text-base font-medium text-gray-950">
+						<Link href={href} className="text-base  font-semibold uppercase ">
 							{label}
 						</Link>
 					</motion.div>
 				))}
-			</div>
+			</motion.div>
 			<div className="absolute left-1/2 w-screen -translate-x-1/2">
 				<div className="absolute inset-x-0 top-0 border-t border-black/5" />
 				<div className="absolute inset-x-0 top-2 border-t border-black/5" />
@@ -99,12 +108,17 @@ export function Navbar({ banner }) {
 				const { open, close } = panel;
 				if (open) {
 					console.log(open);
+					dispatch(handleSetCallbackOverlay(() => close()));
 					dispatch(toggleVisible(open));
 				}
+				if (close) {
+					dispatch(toggleVisible(open));
+				}
+
 				return (
 					<>
 						<PlusGrid className="pt-12 sm:pt-16">
-							<PlusGridRow className="relative flex justify-between">
+							<PlusGridRow className="relative flex justify-between z-20">
 								<div className="relative flex gap-6">
 									<PlusGridItem className="py-3">
 										<Link href="/">

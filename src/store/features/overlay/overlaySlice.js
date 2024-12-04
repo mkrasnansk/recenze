@@ -2,9 +2,7 @@ import { createSlice } from "@reduxjs/toolkit";
 
 const initialState = {
 	visible: false,
-	cb: () => {
-		console.log("cb");
-	},
+	cb: () => {},
 };
 
 export const overlaySlice = createSlice({
@@ -13,7 +11,9 @@ export const overlaySlice = createSlice({
 	reducers: {
 		toggleVisible: (state, action) => {
 			state.visible = action.payload;
-			console.log("toggel", state.visible);
+			if (!action.payload) {
+				state.cb = initialState.cb;
+			}
 		},
 		handleSetCallbackOverlay: (state, action) => {
 			state.cb = action.payload;

@@ -1,7 +1,6 @@
 "use client";
 import { cn } from "@/lib/utils";
-import React from "react";
-import { useDispatch, useSelector } from "react-redux";
+import { useSelector } from "react-redux";
 
 export const Overlay = () => {
 	const visible = useSelector((state) => state.overlay.visible);
@@ -9,7 +8,7 @@ export const Overlay = () => {
 
 	return (
 		<div
-			className={cn("absolute bg-black/20 w-screen h-full inset-0", visible ? "" : "hidden")}
+			className={cn("absolute bg-black/40 w-screen h-full inset-0 z-10", visible ? "" : "hidden")}
 			onClick={() => cb()}
 		></div>
 	);
