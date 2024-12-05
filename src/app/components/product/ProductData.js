@@ -1,10 +1,12 @@
-import React, { useState } from "react";
-import { ImageWrapper } from "../ImageWrapper";
-import { HeartIcon, MinusIcon, PhotoIcon, PlusIcon } from "@heroicons/react/24/outline";
-import { Subheading } from "../Text";
-import { Button } from "@headlessui/react";
+"use client";
+import { updateProductRating } from "@/actions/db/update/productRating";
 import { cn } from "@/lib/utils";
 import { HandThumbDownIcon, HandThumbUpIcon } from "@heroicons/react/20/solid";
+import { HeartIcon, MinusIcon, PlusIcon } from "@heroicons/react/24/outline";
+import { useState } from "react";
+import { Subheading } from "../Text";
+import { useDispatch, useSelector } from "react-redux";
+import { toggleRating } from "@/store/features/rating/ratingSlice";
 
 function PlusItem({ description, disabled = false }) {
 	return (
@@ -48,12 +50,23 @@ function MinusItem({ description, disabled = false }) {
 	);
 }
 
-const HeartIconToRating = () => {
-	const [favorites, setFavorites] = useState(false);
+const HeartIconToRating = ({ id }) => {
+	const productsRating = useSelector((state) => state.rating.products);
+	const [favorites, setFavorites] = useState(productsRating.includes(id));
+	const dispatch = useDispatch();
+
+	const handleSetFavorite = () => {
+		dispatch(toggleRating({ id: id, favorite: !favorites }));
+		updateProductRating({ id: id, increase: !favorites });
+	};
+
 	return (
 		<HeartIcon
-			onClick={() => setFavorites(!favorites)}
-			className={cn("size-5 text-amber-700 cursor-pointer hover:scale-105 ", favorites ? "fill-amber-600" : "")}
+			onClick={handleSetFavorite}
+			className={cn(
+				"size-5 text-amber-700 cursor-pointer hover:scale-105 ",
+				productsRating.includes(id) ? "fill-amber-600" : ""
+			)}
 		/>
 	);
 };
@@ -148,7 +161,7 @@ export const ProductData = ({ data, rating, brand, properties, comments }) => {
 						{!!rating && (
 							<div className="flex gap-1">
 								<div>
-									<HeartIconToRating />
+									<HeartIconToRating id={data.id} />
 								</div>
 								<Subheading className={cn(!!data.rating ? "" : "text-neutral-300")}>
 									{!!data.rating ? data.rating : "first rate"}

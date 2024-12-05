@@ -4,26 +4,19 @@ import storage from "redux-persist/lib/storage";
 import rootReducer from "./reducer";
 
 const persistConfig = {
-  key: "root",
-  storage: storage,
-  whitelist: ["recenze"],
-  blacklist: [
-    "modalState",
-    "notificationState",
-    "createRecenze",
-    "category",
-    "searching",
-    "overlay",
-  ],
+	key: "root",
+	storage: storage,
+	whitelist: ["recenze", "rating"],
+	blacklist: ["modalState", "notificationState", "createRecenze", "category", "searching", "overlay"],
 };
 const persistedReducer = persistReducer(persistConfig, rootReducer);
 export const store = configureStore({
-  reducer: persistedReducer,
-  middleware: (getDefaultMiddleware) =>
-    getDefaultMiddleware({
-      immutableCheck: false,
-      serializableCheck: false,
-    }),
+	reducer: persistedReducer,
+	middleware: (getDefaultMiddleware) =>
+		getDefaultMiddleware({
+			immutableCheck: false,
+			serializableCheck: false,
+		}),
 });
 export const persistor = persistStore(store, null, () => {});
 
