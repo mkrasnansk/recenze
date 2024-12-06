@@ -1,6 +1,6 @@
 "use client";
 
-import { Gradient } from "../Gradient";
+import { BackButton } from "../layout/BackButton";
 import { Container } from "../layout/Container";
 import { Subheading } from "../Text";
 import { Cover } from "./Cover";
@@ -21,8 +21,11 @@ export const ProductContainer = ({ data }) => {
 								<ListProductImages size={60} images={data.images.list} />
 							</div>
 						</div>
-						<div className="lg:w-2/3 lg:h-[500px]">
+						<div className="relative lg:w-2/3 lg:h-[500px]">
 							<ProductData data={data} rating brand />
+							<div className="hidden absolute top-6 right-6 z-40 lg:block">
+								<BackButton />
+							</div>
 						</div>
 					</div>
 					<div className=" hidden md:flex">
