@@ -8,7 +8,6 @@ import { ListProductImages } from "./ListProductImages";
 import { ProductData } from "./ProductData";
 
 export const ProductContainer = ({ data }) => {
-	console.log(data);
 
 	return (
 		<div className="lg:m-5 relative">
