@@ -53,7 +53,7 @@ function PricingCard({ tier }) {
 }
 export const Cover = ({ cover, data, rating }) => {
 	return (
-		<div className="relative md:rounded-3xl bg-white  lg:shadow-2xl ring-1 ring-black/5">
+		<div className="relative md:rounded-3xl bg-white lg:shadow-2xl ring-1 ring-black/5">
 			<div className="hidden lg:block absolute top-6 left-6 z-40">
 				<Subheading>cover image</Subheading>
 			</div>
