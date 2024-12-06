@@ -1,12 +1,9 @@
 "use client";
-import { updateProductRating } from "@/actions/db/update/productRating";
 import { cn } from "@/lib/utils";
 import { HandThumbDownIcon, HandThumbUpIcon } from "@heroicons/react/20/solid";
-import { HeartIcon, MinusIcon, PlusIcon } from "@heroicons/react/24/outline";
-import { useState } from "react";
+import { MinusIcon, PlusIcon } from "@heroicons/react/24/outline";
 import { Subheading } from "../Text";
-import { useDispatch, useSelector } from "react-redux";
-import { toggleRating } from "@/store/features/rating/ratingSlice";
+import { HeartIconToRating } from "./HeartIconToRating";
 
 function PlusItem({ description, disabled = false }) {
 	return (
@@ -49,27 +46,6 @@ function MinusItem({ description, disabled = false }) {
 		</li>
 	);
 }
-
-const HeartIconToRating = ({ id }) => {
-	const productsRating = useSelector((state) => state.rating.products);
-	const [favorites, setFavorites] = useState(productsRating.includes(id));
-	const dispatch = useDispatch();
-
-	const handleSetFavorite = () => {
-		dispatch(toggleRating({ id: id, favorite: !favorites }));
-		updateProductRating({ id: id, increase: !favorites });
-	};
-
-	return (
-		<HeartIcon
-			onClick={handleSetFavorite}
-			className={cn(
-				"size-5 text-amber-700 cursor-pointer hover:scale-105 ",
-				productsRating.includes(id) ? "fill-amber-600" : ""
-			)}
-		/>
-	);
-};
 
 const BrandContent = ({ data }) => {
 	return (
@@ -155,17 +131,12 @@ const CommentsContent = ({ data }) => {
 export const ProductData = ({ data, rating, brand, properties, comments }) => {
 	return (
 		<div className={cn(" flex-1 justify-end", !!brand ? " h-full" : "")}>
-			<div className="-m-2 grid grid-cols-1 rounded-4xl ring-1 h-full ring-neutral-200/5  max-lg:w-lg max-lg:max-w-lg bg-neutral-300/5">
-				<div className="grid grid-cols-1 rounded-4xl p-2 shadow-md shadow-black/5">
-					<div className="rounded-3xl bg-neutral-100/5 p-10 pb-9 shadow-md ">
+			<div className=" grid grid-cols-1 rounded-4xl ring-1 h-full ring-neutral-200/5  max-lg:w-lg max-lg:max-w-lg bg-neutral-300/5">
+				<div className="grid grid-cols-1 rounded-4xl p-2 shadow shadow-black/5">
+					<div className="md:rounded-3xl bg-neutral-100/5 px-10 lg:pt-10 pb-9  shadow-md ">
 						{!!rating && (
-							<div className="flex gap-1">
-								<div>
-									<HeartIconToRating id={data.id} />
-								</div>
-								<Subheading className={cn(!!data.rating ? "" : "text-neutral-300")}>
-									{!!data.rating ? data.rating : "first rate"}
-								</Subheading>
+							<div className="hidden lg:block">
+								<HeartIconToRating id={data.id} data={data.rating} />
 							</div>
 						)}
 						{!!brand && <BrandContent data={data} />}

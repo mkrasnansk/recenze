@@ -1,15 +1,14 @@
 import React from "react";
 import { ImageWrapper } from "./ImageWrapper";
+import { cn } from "@/lib/utils";
 
-export const ModalImageView = ({ src }) => {
+export const ModalImageView = ({ src, size = 300 }) => {
 	return (
 		<div>
 			<ImageWrapper
 				src={src}
 				alt={"modalImage"}
-				h={600}
-				w={600}
-				className=" rounded-md  border border-neutral-300  w-full"
+				className={cn(" rounded-md  border border-neutral-300 w-full aspect-square  ")}
 			/>
 		</div>
 	);

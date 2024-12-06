@@ -2,6 +2,7 @@
 
 import { Gradient } from "../Gradient";
 import { Container } from "../layout/Container";
+import { Subheading } from "../Text";
 import { Cover } from "./Cover";
 import { ListProductImages } from "./ListProductImages";
 import { ProductData } from "./ProductData";
@@ -10,22 +11,31 @@ export const ProductContainer = ({ data }) => {
 	console.log(data);
 
 	return (
-		<div className="m-5 relative">
+		<div className="lg:m-5 relative">
 			<Container className="relative">
 				<div className="relative flex flex-col gap-4">
-					<div className="flex flex-row justify-between gap-10 ">
-						<div>
-							<Cover cover={data.images.cover} />
+					<div className="  flex flex-col lg:flex-row justify-between gap-2 lg:gap-10 ">
+						<div className="relative">
+							<Cover cover={data.images.cover} data={data} rating />
+							<div className="absolute bottom-0 flex md:hidden justify-center">
+								<ListProductImages size={60} images={data.images.list} />
+							</div>
 						</div>
-						<div className="w-2/3 h-[500px]">
+						<div className="lg:w-2/3 lg:h-[500px]">
 							<ProductData data={data} rating brand />
 						</div>
 					</div>
-					<div className="flex justify-center">
-						<ListProductImages images={data.images.list} />
-					</div>
-					<div>
-						<div className="border border-t-0 border-x-0 border-neutral-300 w-full mb-6 mt-4 border-dashed"></div>
+					<div className=" hidden md:flex">
+						<div className=" grid grid-cols-1 w-full rounded-4xl ring-1 h-full ring-neutral-200/5  max-lg:w-lg max-lg:max-w-lg bg-neutral-300/5">
+							<div className="grid grid-cols-1 rounded-4xl p-2 shadow shadow-black/5">
+								<div className="relative rounded-3xl bg-neutral-100/5 p-10 pb-9 shadow-md  ">
+									<div className="absolute">
+										<Subheading>images</Subheading>
+									</div>
+									<ListProductImages images={data.images.list} />
+								</div>
+							</div>
+						</div>
 					</div>
 					<div className="relative">
 						<ProductData data={data} properties />

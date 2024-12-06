@@ -3,6 +3,8 @@ import { ImageWrapper } from "../ImageWrapper";
 import { PhotoIcon, PlusIcon } from "@heroicons/react/24/outline";
 import { Subheading } from "../Text";
 import { Button } from "@headlessui/react";
+import { HeartIconToRating } from "./HeartIconToRating";
+import { BackButton } from "../layout/BackButton";
 
 function FeatureItem({ description, disabled = false }) {
 	return (
@@ -22,7 +24,7 @@ function FeatureItem({ description, disabled = false }) {
 function PricingCard({ tier }) {
 	return (
 		<div className="-m-2 grid grid-cols-1 rounded-4xl shadow-[inset_0_0_2px_1px_#ffffff4d] ring-1 ring-black/5 max-lg:mx-auto max-lg:w-full max-lg:max-w-md">
-			<div className="grid grid-cols-1 rounded-4xl p-2 shadow-md shadow-black/5">
+			<div className="grid grid-cols-1 rounded-4xl p-2 shadow shadow-black/5">
 				<div className="rounded-3xl bg-white p-10 pb-9 shadow-2xl ring-1 ring-black/5">
 					<Subheading>{tier.name}</Subheading>
 					<p className="mt-2 text-sm/6 text-gray-950/75">{tier.description}</p>
@@ -49,30 +51,34 @@ function PricingCard({ tier }) {
 		</div>
 	);
 }
-export const Cover = ({ cover }) => {
+export const Cover = ({ cover, data, rating }) => {
 	return (
-		<div className="relative rounded-3xl bg-white  shadow-2xl ring-1 ring-black/5">
-			<div className="absolute top-6 left-6 z-40">
+		<div className="relative md:rounded-3xl bg-white  lg:shadow-2xl ring-1 ring-black/5">
+			<div className="hidden lg:block absolute top-6 left-6 z-40">
 				<Subheading>cover image</Subheading>
 			</div>
-			<div className="w-full h-[500px] ">
+			{!!rating && (
+				<div className="absolute top-6 left-6 z-40 lg:hidden">
+					<HeartIconToRating id={data.id} data={data.rating} />
+				</div>
+			)}
+			<div className="absolute top-6 right-6 z-40 lg:hidden">
+				<BackButton />
+			</div>
+			<div className="w-full lg:h-[500px] ">
 				{!!cover ? (
-					<div>
-						<div className="w-[500px] h-[500px]  ">
-							<ImageWrapper
-								src={cover}
-								alt={"cover image"}
-								h={500}
-								w={500}
-								className=" rounded-xl  filter saturate-50  hover:saturate-0 transition delay-100 ease-out border border-neutral-300 "
-							/>
-						</div>
+					<div className="lg:w-[500px] lg:h-[500px]  ">
+						<ImageWrapper
+							src={cover}
+							alt={"cover image"}
+							h={500}
+							w={500}
+							className=" md:rounded-xl  filter saturate-50  hover:saturate-0 transition delay-100 ease-out border border-neutral-300 "
+						/>
 					</div>
 				) : (
-					<div>
-						<div className="w-[500px] h-[500px]  rounded-xl bg-neutral-200  flex items-center justify-center ">
-							<PhotoIcon className="size-14 text-neutral-300 " />
-						</div>
+					<div className="w-[500px] h-[500px]  md:rounded-xl bg-neutral-200  flex items-center justify-center ">
+						<PhotoIcon className="size-14 text-neutral-300 " />
 					</div>
 				)}
 			</div>
