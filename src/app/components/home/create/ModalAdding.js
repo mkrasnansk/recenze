@@ -17,9 +17,32 @@ import { ValidateTextInput } from "../../ValidateTextInput";
 import { validationAddReview } from "../assets/validations";
 import { getSellers } from "@/actions/db/getSellers";
 import { getBrands } from "@/actions/db/getBrands";
+import { useDispatch } from "react-redux";
+import { handleOpenModal } from "@/store/features/modal/modalSlice";
+
+const customSelectStyles = {
+	option: (base, { data, isDisabled, isFocused, isSelected }) => {
+		return {
+			...base,
+			backgroundColor: "transparent",
+		};
+	},
+	singleValue: (provided, state) => {
+		const opacity = state.isDisabled ? 0.5 : 1;
+		const transition = "opacity 300ms";
+
+		return { ...provided, opacity, transition };
+	},
+	control: (styles, state) => ({
+		// should be option, not control
+		...styles,
+		backgroundColor: "transparent",
+	}),
+};
 
 export const ModalAdding = () => {
 	const t = useI18n();
+	const dispatch = useDispatch();
 
 	const [brandsList, setBrandsList] = useState([]);
 	const [sellersList, setSellersList] = useState([]);
@@ -155,99 +178,95 @@ export const ModalAdding = () => {
 	}, []);
 
 	return (
-		<form action={onSubmit} control={control}>
-			<div className="text-lg text-amber-600">{t(errorsCall())}</div>
-			<div className="max-w-2xl">
+		<form action={onSubmit} control={control} className="">
+			<div className="text-lg text-amber-600 ">{t(errorsCall())}</div>
+			<div className="flex flex-col">
 				<div className="space-y-12">
-					<div className="border-b border-amber-900/10 pb-12">
-						<h2 className="text-base/7 font-semibold text-amber-950">{t("create.add")}</h2>
-						<p className="mt-1 text-sm/6 text-amber-900">{t("create.addWarn")}</p>
+					<h2 className="text-xl/7 font-semibold ">{t("create.add")}</h2>
+					{/* <p className="mt-1 text-sm/6 text-amber-900">{t("create.addWarn")}</p> */}
 
-						<div className="mt-10 grid grid-cols-1 gap-x-6 gap-y-8 md:grid-cols-6">
-							<div className="col-span-1 md:col-span-4">
-								<Controller
-									control={control}
-									name="productTitle"
-									render={({ field, fieldState }) => {
-										return (
-											<div className="relative flex flex-col gap-1">
-												<label
-													htmlFor="productTitle"
-													className="block text-sm/6 text-nowrap font-medium text-amber-950"
-												>
-													{t("create.productTitle")}
-												</label>
-												<div className="flex rounded-md shadow-sm sm:max-w-md">
-													<input
-														id="productTitle"
-														name="productTitle"
-														type="text"
-														className="block flex-1 border rounded-md outline-none  py-1.5 pl-1 text-amber-950 placeholder:text-amber-800  sm:text-sm/6"
-														value={field.value}
-														ref={productTitle}
-														onChange={field.onChange}
-													/>
-												</div>
-												<ValidateTextInput state={state} name="productTitle" />
-											</div>
-										);
-									}}
-								/>
-							</div>
-
-							<div className="col-span-full">
-								<Controller
-									control={control}
-									name="subtitle"
-									render={({ field, fieldState }) => {
-										return (
-											<div className="relative flex flex-col gap-1">
-												<label htmlFor="subtitle" className="block text-sm/6 text-nowrap font-medium text-amber-950">
-													{t("create.productDesc")}
-												</label>
-												<textarea
-													className="block w-full rounded-md border py-1.5 text-gray-900 shadow-sm  placeholder:text-gray-400  sm:text-sm/6"
+					<div className="mt-10 grid grid-cols-1 gap-x-6 gap-y-8 md:grid-cols-6">
+						<div className="col-span-1 md:col-span-4">
+							<Controller
+								control={control}
+								name="productTitle"
+								render={({ field, fieldState }) => {
+									return (
+										<div className="relative flex flex-col gap-1">
+											<label htmlFor="productTitle" className="block text-sm/6 text-nowrap font-medium ">
+												{t("create.productTitle")}
+											</label>
+											<div className="flex rounded-md shadow-sm sm:max-w-md">
+												<input
+													id="productTitle"
+													name="productTitle"
 													type="text"
-													name="subtitle"
-													id="subtitle"
-													rows="5"
-													onChange={field.onChange}
+													className="block flex-1 border rounded-md outline-none  py-1.5 pl-1  placeholder:text-amber-800  sm:text-sm/6"
 													value={field.value}
-													cols={5}
-													ref={subtitle}
+													ref={productTitle}
+													onChange={field.onChange}
 												/>
-												<p className=" text-sm/6 text-amber-800">{t("create.aboutHelpText")}</p>
-												<ValidateTextInput state={state} name="subtitle" />
 											</div>
-										);
-									}}
-								/>
-							</div>
+											<ValidateTextInput state={state} name="productTitle" />
+										</div>
+									);
+								}}
+							/>
+						</div>
 
-							<div className="flex flex-col justify-center md:justify-start md:flex-row gap-4 col-span-full">
-								<div className="w-full md:w-3/5 flex flex-col md:flex-none items-center md:items-start ">
-									<label htmlFor="cover-photo" className="block text-sm/6 font-medium text-amber-950">
-										Cover photo
-									</label>
-									<CoverPhoroUploadImage id={imageId} set={(e) => setImageId(e)} />
-								</div>
-								<div className="w-full md:w-3/5 flex flex-col md:flex-none items-center md:items-start ">
-									<label htmlFor="photo" className="block text-sm/6 font-medium text-amber-950">
-										Photos
-									</label>
-									<div className="mt-2 flex flex-col items-center gap-2">
-										<PhotoListUploadImages />
-									</div>
+						<div className="col-span-full">
+							<Controller
+								control={control}
+								name="subtitle"
+								render={({ field, fieldState }) => {
+									return (
+										<div className="relative flex flex-col gap-1">
+											<label htmlFor="subtitle" className="block text-sm/6 text-nowrap font-medium ">
+												{t("create.productDesc")}
+											</label>
+											<textarea
+												className="block w-full rounded-md border py-1.5  shadow-sm  placeholder:text-gray-400  sm:text-sm/6"
+												type="text"
+												name="subtitle"
+												id="subtitle"
+												rows="5"
+												onChange={field.onChange}
+												value={field.value}
+												cols={5}
+												ref={subtitle}
+											/>
+											<p className=" text-sm/6 text-amber-800">{t("create.aboutHelpText")}</p>
+											<ValidateTextInput state={state} name="subtitle" />
+										</div>
+									);
+								}}
+							/>
+						</div>
+
+						<div className="flex flex-col justify-center md:justify-start md:flex-row gap-4 col-span-full">
+							<div className="w-full md:w-fit flex flex-col md:flex-none items-center md:items-start ">
+								<label htmlFor="cover-photo" className="block text-sm/6 font-medium ">
+									Cover photo
+								</label>
+								<CoverPhoroUploadImage id={imageId} set={(e) => setImageId(e)} />
+							</div>
+							<div className="w-full md:w-fit flex flex-col  justify-start items-center md:items-start ">
+								<label htmlFor="photo" className="block text-sm/6 font-medium text-center w-full ">
+									Photos
+								</label>
+								<div className="mt-2 flex flex-col items-center gap-2">
+									<PhotoListUploadImages />
 								</div>
 							</div>
 						</div>
 					</div>
+					<div className="border-b border-amber-900/10 "></div>
 
 					<div className="border-b border-amber-950/10 pb-12">
-						<h2 className="text-base/7 font-semibold text-amber-950">
+						<h2 className="text-base/7 font-semibold ">
 							Detail Information <span className="text-xs uppercase font-thin">(optional)</span>
 						</h2>
-						<p className="mt-1 text-sm/6 text-amber-950">Pre spresnenie produktu aby sa predchadzalo dezinformaciam</p>
+						<p className="mt-1 text-sm/6 ">Pre spresnenie produktu aby sa predchadzalo dezinformaciam</p>
 
 						<div className="mt-10 grid grid-cols-1 gap-x-6 gap-y-8 sm:grid-cols-6">
 							<Controller
@@ -256,11 +275,12 @@ export const ModalAdding = () => {
 								render={({ field, fieldState }) => {
 									return (
 										<div className="sm:col-span-3">
-											<label htmlFor="seller" className="block text-sm/6 text-nowrap font-medium text-amber-950">
+											<label htmlFor="seller" className="block text-sm/6 text-nowrap font-medium ">
 												{t("create.seller")}
 											</label>
 											<AsyncCreatableSelect
 												cacheOptions
+												styles={customSelectStyles}
 												loadOptions={loadOptionsSellers}
 												isClearable
 												name="seller"
@@ -277,11 +297,12 @@ export const ModalAdding = () => {
 								render={({ field, fieldState }) => {
 									return (
 										<div className="sm:col-span-3">
-											<label htmlFor="brand" className="block text-sm/6 text-nowrap font-medium text-amber-950">
+											<label htmlFor="brand" className="block text-sm/6 text-nowrap font-medium ">
 												{t("create.brand")}
 											</label>
 											<AsyncCreatableSelect
 												cacheOptions
+												styles={customSelectStyles}
 												loadOptions={loadOptionsBrands}
 												isClearable
 												name="brand"
@@ -298,11 +319,12 @@ export const ModalAdding = () => {
 								render={({ field, fieldState }) => {
 									return (
 										<div className="sm:col-span-3">
-											<label htmlFor="country" className="block text-sm/6 text-nowrap font-medium text-amber-950">
+											<label htmlFor="country" className="block text-sm/6 text-nowrap font-medium ">
 												{t("create.country")}
 											</label>
 											<AsyncCreatableSelect
 												cacheOptions
+												styles={customSelectStyles}
 												loadOptions={loadOptionsCountry}
 												isClearable
 												name="country"
@@ -318,11 +340,13 @@ export const ModalAdding = () => {
 								render={({ field, fieldState }) => {
 									return (
 										<div className="sm:col-span-3">
-											<label htmlFor="city" className="block text-sm/6 text-nowrap font-medium text-amber-950">
+											<label htmlFor="city" className="block text-sm/6 text-nowrap font-medium ">
 												{t("create.city")}
 											</label>
 
 											<AsyncCreatableSelect
+												className="bg-transparent"
+												styles={customSelectStyles}
 												cacheOptions
 												loadOptions={loadOptionsCity}
 												isClearable
@@ -339,7 +363,7 @@ export const ModalAdding = () => {
 								render={({ field, fieldState }) => {
 									return (
 										<div className="sm:col-span-3">
-											<label htmlFor="city" className="block text-sm/6 text-nowrap font-medium text-amber-950">
+											<label htmlFor="city" className="block text-sm/6 text-nowrap font-medium ">
 												{t("create.city")}
 											</label>
 											<input
@@ -349,7 +373,7 @@ export const ModalAdding = () => {
 												id="city"
 												name="city"
 												type="text"
-												className="block  w-full flex-1 border rounded-md outline-none  py-1.5 pl-1 text-amber-950 placeholder:text-amber-800  sm:text-sm/6"
+												className="block  w-full flex-1 border rounded-md outline-none  py-1.5 pl-1  placeholder:text-amber-800  sm:text-sm/6"
 											/>
 											<ValidateTextInput state={state} name="city" />
 										</div>
@@ -363,7 +387,7 @@ export const ModalAdding = () => {
 								render={({ field, fieldState }) => {
 									return (
 										<div className="col-span-full">
-											<label htmlFor="address" className="block text-sm/6 text-nowrap font-medium text-amber-950">
+											<label htmlFor="address" className="block text-sm/6 text-nowrap font-medium ">
 												{t("create.address")}
 											</label>
 											<input
@@ -373,7 +397,7 @@ export const ModalAdding = () => {
 												id="address"
 												name="address"
 												type="text"
-												className="block w-full flex-1 border rounded-md outline-none  py-1.5 pl-1 text-amber-950 placeholder:text-amber-800  sm:text-sm/6"
+												className="block w-full flex-1 border rounded-md outline-none  py-1.5 pl-1  placeholder:text-amber-800  sm:text-sm/6"
 											/>
 											<ValidateTextInput state={state} name="address" />
 										</div>
@@ -384,14 +408,14 @@ export const ModalAdding = () => {
 					</div>
 
 					<div className="border-b border-amber-950/10 pb-12">
-						<h2 className="text-base/7 font-semibold text-amber-950">Zlepsovanie recenzie</h2>
-						<p className="mt-1 text-sm/6 text-amber-950">
+						<h2 className="text-base/7 font-semibold ">Zlepsovanie recenzie</h2>
+						<p className="mt-1 text-sm/6 ">
 							Aby sa recenzia ujala treba aby bola kvalitna a zodpovedala otazky co najviac ludom.
 						</p>
 
 						<div className="mt-10 space-y-10">
 							<fieldset>
-								<h2 className="text-base/7 font-semibold text-amber-950">
+								<h2 className="text-base/7 font-semibold ">
 									Povolenia <span className="text-xs uppercase font-thin">(optional)</span>
 								</h2>
 								<div className="flex flex-col gap-3 mt-6 space-y-6">
@@ -411,7 +435,7 @@ export const ModalAdding = () => {
 												<path d="M3 8L6 11L11 3.5" strokeWidth={2} strokeLinecap="round" strokeLinejoin="round" />
 											</svg>
 										</Checkbox>
-										<Label htmlFor="comments" className="text-sm font-medium text-amber-950">
+										<Label htmlFor="comments" className="text-sm font-medium ">
 											Comments
 										</Label>
 										<p className="absolute -bottom-8 xs:-bottom-5 text-xs text-amber-600 font-light">
@@ -433,7 +457,7 @@ export const ModalAdding = () => {
 												<path d="M3 8L6 11L11 3.5" strokeWidth={2} strokeLinecap="round" strokeLinejoin="round" />
 											</svg>
 										</Checkbox>
-										<Label htmlFor="anonim" className="text-sm font-medium text-amber-950">
+										<Label htmlFor="anonim" className="text-sm font-medium ">
 											Anonimne
 										</Label>
 										<p className="absolute -bottom-5 text-xs text-amber-600 font-light">
@@ -454,7 +478,7 @@ export const ModalAdding = () => {
 												<path d="M3 8L6 11L11 3.5" strokeWidth={2} strokeLinecap="round" strokeLinejoin="round" />
 											</svg>
 										</Checkbox>
-										<Label htmlFor="edited" className="text-sm font-medium text-amber-950">
+										<Label htmlFor="edited" className="text-sm font-medium ">
 											Editovatelne
 										</Label>
 										<p className="absolute -bottom-8 xs:-bottom-5 text-xs text-amber-600 font-light">
@@ -464,7 +488,7 @@ export const ModalAdding = () => {
 								</div>
 							</fieldset>
 							<fieldset>
-								<h2 className="text-base/7 font-semibold text-amber-950">
+								<h2 className="text-base/7 font-semibold ">
 									Podmienky <span className="text-xs uppercase font-thin">(required)</span>
 								</h2>
 								<p className="mt-1 text-sm/6 text-gray-600">Suhlasi s podmienkami na zdielanie</p>
@@ -496,7 +520,7 @@ export const ModalAdding = () => {
 																/>
 															</svg>
 														</Checkbox>
-														<Label htmlFor="policy" className="text-sm font-medium text-amber-950">
+														<Label htmlFor="policy" className="text-sm font-medium ">
 															{t("create.policy")}
 														</Label>
 													</div>
@@ -514,24 +538,25 @@ export const ModalAdding = () => {
 				<div className="mt-6 flex flex-col sm:flex-row items-center justify-end gap-x-6">
 					<button
 						type="button"
-						className=" rounded-md  px-3.5 py-2.5 text-sm font-semibold text-amber-950  hover:text-amber-900 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"
+						className=" rounded-md  px-3.5 py-2.5 text-sm font-semibold   hover:text-amber-900 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"
+						onClick={() => dispatch(handleOpenModal(false))}
 					>
 						Cancel
 					</button>
 					<button
 						aria-label="btn"
-						className="flex gap-2 pe-6 rounded-md bg-amber-950 px-3.5 py-2.5 text-sm font-semibold text-amber-100 shadow-sm hover:text-amber-200 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"
+						className="flex gap-2 ps-6 rounded-md bg-amber-950 px-3.5 py-2.5 text-sm font-semibold text-amber-100 shadow-sm hover:text-amber-200 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"
 						name="submit"
 						type="submit"
 						value="button"
 						onClick={() => setSubmitLoadingSubmit(true)}
 					>
+						{t("submit")}
 						{submitLoadingSubmit ? (
 							<StaticSizeSpinner size="w-4 h-4 border-2 " className="text-amber-50" />
 						) : (
 							<PaperAirplaneIcon className="size-4 text-amber-50" />
 						)}
-						{t("submit")}
 					</button>
 				</div>
 			</div>

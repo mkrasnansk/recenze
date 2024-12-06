@@ -3,56 +3,63 @@
 @tailwind utilities;
 
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+	--background: #ffffff;
+	--foreground: #171717;
 }
 
 body {
-  color: var(--foreground);
-  background: var(--background);
-  font-family: Arial, Helvetica, sans-serif;
+	color: var(--foreground);
+	background: var(--background);
+	font-family: Arial, Helvetica, sans-serif;
 }
 
 @layer utilities {
-  .text-balance {
-    text-wrap: balance;
-  }
+	.text-balance {
+		text-wrap: balance;
+	}
 }
 
 input {
-  --tw-ring-shadow: 0 0 #000 !important;
-  outline: none;
-  padding: 5px;
+	--tw-ring-shadow: 0 0 #000 !important;
+	outline: none;
+	padding: 5px;
 }
 textarea {
-  --tw-ring-shadow: 0 0 #000 !important;
-  outline: none;
-  padding: 5px;
+	--tw-ring-shadow: 0 0 #000 !important;
+	outline: none;
+	padding: 5px;
 }
 
 select {
-  --tw-ring-shadow: 0 0 #000 !important;
-  outline: none;
+	--tw-ring-shadow: 0 0 #000 !important;
+	outline: none;
 }
 
 /* ===== Scrollbar CSS ===== */
 /* Firefox */
 * {
-  scrollbar-width: thin;
-  scrollbar-color: #d1d1d1 #ffffff;
+	scrollbar-width: thin;
+	scrollbar-color: #d1d1d1 #ffffff;
 }
 
 /* Chrome, Edge, and Safari */
 *::-webkit-scrollbar {
-  width: 16px;
+	width: 16px;
 }
 
 *::-webkit-scrollbar-track {
-  background: #ffffff;
+	background: #ffffff;
 }
 
 *::-webkit-scrollbar-thumb {
-  background-color: #d1d1d1;
-  border-radius: 10px;
-  border: 3px solid #ffffff;
+	background-color: #d1d1d1;
+	border-radius: 10px;
+	border: 3px solid #ffffff;
+}
+
+input {
+	background-color: transparent !important;
+}
+textarea {
+	background-color: transparent;
 }

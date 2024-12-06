@@ -83,160 +83,6 @@ export const ReactSelect = React.forwardRef((props, ref) => {
 		setOptions((prev) => [...prev, newOption]);
 		handleChange(newOption);
 	};
-	const selectStyles = {
-		placeholder: (styles, state) => ({
-			...styles,
-			fontSize: "14px",
-			lineHeight: "20px",
-			backgroundColor: isLoginPage
-				? "#ffffff"
-				: isSegments
-				? "var(--surfaces-basic-subdued)"
-				: "var(--backgrounds-primary)",
-			color: isSegments ? "var(--texts-on-basic-subdued-base)" : "var(--texts-on-basic-white-subdued)",
-		}),
-		option: (styles, state) => ({
-			...styles,
-			color: isLoginPage
-				? "#98a1ae"
-				: state.isSelected
-				? "var(--texts-on-basic-subdued-base)"
-				: "var(--texts-on-basic-subdued-base)",
-			backgroundColor: isLoginPage
-				? "#ffffff"
-				: state.isSelected
-				? "var(--texts-on-basic-subdued-base)"
-				: "var(--surfaces-basic-subdued)",
-			borderBottom: "1px solid var(--borders-basic-subdued)",
-			fontSize: "14px",
-			lineHeight: "20px",
-
-			"*": {
-				boxShadow: "none !important",
-			},
-		}),
-		control: (styles, state) => ({
-			...styles,
-			boxShadow: 0,
-			border: "0 !important",
-			backgroundColor: isLoginPage
-				? "#ffffff"
-				: isSegments
-				? "var(--surfaces-basic-subdued)"
-				: "var(--backgrounds-primary)",
-			color: isLoginPage
-				? "#98a1ae"
-				: isSegments
-				? "var(--texts-on-basic-subdued-base)"
-				: "var(--texts-on-basic-white-intense)",
-			cursor: isDisabled ? "not-allowed" : "pointer",
-			minWidth: customWidth ? customWidth : "200px",
-			"*": {
-				boxShadow: "none !important",
-			},
-		}),
-		container: (styles, state) => ({
-			...styles,
-			backgroundColor: isLoginPage
-				? "#ffffff"
-				: isSegments
-				? "var(--surfaces-basic-subdued)"
-				: "var(--backgrounds-primary)",
-			border: isLoginPage
-				? "1px solid #e8eaed"
-				: isSegments
-				? "1px solid var(--borders-basic-muted)"
-				: "1px solid var(--borders-basic-subdued)",
-			borderRadius: "calc(var(--radius) - 4px)",
-			cursor: isDisabled ? "not-allowed" : "pointer",
-		}),
-		input: (styles, state) => ({
-			...styles,
-			backgroundColor: isLoginPage ? "#ffffff" : "var(--bg-backgrounds-primary)",
-			color: isLoginPage
-				? "#98a1ae"
-				: isSegments
-				? "var(--texts-on-basic-subdued-base)"
-				: "var(--texts-on-basic-white-intense)",
-			borderRadius: "calc(var(--radius) - 4px)",
-			cursor: isDisabled ? "not-allowed" : "pointer",
-		}),
-		singleValue: (styles, state) => ({
-			...styles,
-			color: isLoginPage
-				? "#98a1ae"
-				: isSegments
-				? "var(--texts-on-basic-subdued-base)"
-				: "var(--texts-on-basic-white-intense)",
-			fontSize: "14px",
-			lineHeight: "20px",
-			cursor: isDisabled ? "not-allowed" : "pointer",
-		}),
-		dropdownIndicator: (styles, state) => ({
-			...styles,
-			color: isSegments ? "var(--icons-on-basic-subdued-base)" : "var(--icons-basic-base)",
-			"&:hover": {
-				color: isSegments ? "var(--icons-on-basic-subdued-base)" : "var(--icons-basic-base)",
-			},
-		}),
-		indicatorSeparator: (styles, state) => ({
-			...styles,
-			display: "none",
-		}),
-		indicatorsContainer: (styles, state) => ({
-			...styles,
-			padding: "1px",
-		}),
-		noOptionsMessage: (styles, state) => ({
-			...styles,
-			backgroundColor: isSegments ? "var(--surfaces-basic-subdued)" : "var(--backgrounds-primary)",
-			color: isSegments ? "var(--texts-on-basic-subdued-base)" : "var(--texts-on-basic-white-intense)",
-			fontSize: "14px",
-			lineHeight: "20px",
-		}),
-		valueContainer: (styles, state) => ({
-			...styles,
-			backgroundColor: isLoginPage
-				? "#ffffff"
-				: isSegments
-				? "var(--surfaces-basic-subdued)"
-				: "var(--backgrounds-primary)",
-			color: isLoginPage
-				? "#98a1ae"
-				: isSegments
-				? "var(--texts-on-basic-subdued-base)"
-				: "var(--texts-on-basic-white-intense)",
-			fontSize: "14px",
-			lineHeight: "20px",
-			cursor: isDisabled ? "not-allowed" : "pointer",
-		}),
-		menu: (styles, state) => ({
-			...styles,
-			border: isLoginPage ? "none" : "1px solid var(--surfaces-basic-muted)",
-			width: "max-content",
-			minWidth: "100%",
-			cursor: isDisabled ? "not-allowed" : "pointer",
-		}),
-		multiValue: (styles, state) => ({
-			...styles,
-			backgroundColor: "transparent",
-			padding: "4px",
-			borderRadius: "calc(var(--radius) - 4px)",
-			cursor: isDisabled ? "not-allowed" : "pointer",
-		}),
-		multiValueLabel: (styles, state) => ({
-			...styles,
-			padding: "0px",
-			fontSize: "14px",
-			lineHeight: "20px",
-			color: isSegments ? "var(--texts-on-basic-subdued-base)" : "var(--texts-on-basic-white-intense)",
-			cursor: isDisabled ? "not-allowed" : "pointer",
-		}),
-		multiValueRemove: (styles, state) => ({
-			...styles,
-			marginLeft: "4px",
-		}),
-	};
 
 	const selectComponets = {
 		Menu: (props) => (
@@ -257,7 +103,6 @@ export const ReactSelect = React.forwardRef((props, ref) => {
 			<CreatableSelect
 				{...props}
 				name={name}
-				styles={selectStyles}
 				isClearable={isClearable}
 				onChange={(newValue, actionMeta) => {
 					if (actionMeta.action === "clear" && isMulti === false) {
@@ -304,7 +149,6 @@ export const ReactSelect = React.forwardRef((props, ref) => {
 			{...props}
 			name={name}
 			className={cn("border  rounded", !!roundedCls ? `${roundedCls} ` : "", !!zIndex ? ` ${zIndex} ` : "")}
-			styles={selectStyles}
 			value={selectedOption}
 			defaultValue={selectedOption?.value ? selectedOption.value : isMulti ? [] : undefined}
 			onChange={(newValue, actionMeta) => {
@@ -340,9 +184,7 @@ export const ReactSelect = React.forwardRef((props, ref) => {
 				if (isLoginPage) {
 					return (
 						<div className="flex items-center gap-2">
-							<div className="size-5">
-								{/* <ClubIcon variant="icon" clubName={option.value} /> */}
-							</div>
+							<div className="size-5">{/* <ClubIcon variant="icon" clubName={option.value} /> */}</div>
 							<p>{t(`subject.${option.label}`)}</p>
 						</div>
 					);

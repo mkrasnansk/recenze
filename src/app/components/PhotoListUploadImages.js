@@ -108,7 +108,7 @@ export const PhotoListUploadImages = ({ set }) => {
 				<ButtonIcon
 					type="button"
 					icon="ArrowUpTrayIcon"
-					className="rounded-md border bg-gray-50 px-1 py-1.5 text-xs mt-12 text-amber-950 shadow-sm hover:bg-amber-50"
+					className="rounded-md border border-neutral-400 px-2.5 py-2 text-xs mt-12 text-neutral-600  "
 					press={() => fileRef.current.click()}
 				>
 					<div className="text-nowrap">{t("create.addPhotos")}</div>

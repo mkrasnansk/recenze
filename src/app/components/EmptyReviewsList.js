@@ -13,7 +13,7 @@ export const EmptyReviewsList = () => {
 	const openAddProduct = () => {
 		dispatch(
 			handleTemplateModal(() => (
-				<div className="w-full md:w-5/6 ">
+				<div className="w-full md:w-[888px] p-4 ">
 					<ModalAdding />
 				</div>
 			))
