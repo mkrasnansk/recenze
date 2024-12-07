@@ -24,14 +24,18 @@ const customSelectStyles = {
 	option: (base, { data, isDisabled, isFocused, isSelected }) => {
 		return {
 			...base,
-			backgroundColor: "transparent",
+			backgroundColor: isFocused ? "#fbf6e3" : "#fffbeb",
+			color: isDisabled ? "rgb(255 251 235)" : isSelected ? "#493b09" : data.color,
+			cursor: isDisabled ? "not-allowed" : "pointer",
+
+			":active": {
+				...base[":active"],
+				backgroundColor: !isDisabled ? (isSelected ? "#fffbeb" : "white") : undefined,
+			},
 		};
 	},
 	singleValue: (provided, state) => {
-		const opacity = state.isDisabled ? 0.5 : 1;
-		const transition = "opacity 300ms";
-
-		return { ...provided, opacity, transition };
+		return { ...provided };
 	},
 	control: (styles, state) => ({
 		// should be option, not control
@@ -56,14 +60,6 @@ export const ModalAdding = () => {
 	const address = useRef();
 
 	const citiesList = useRef([]);
-
-	function letsDebounce(fn, d) {
-		let timer;
-		return function () {
-			clearTimeout(timer);
-			timer = setTimeout(fn, d);
-		};
-	}
 
 	const loadOptionsCity = (inputValue, callback) => {
 		let searchtimer;
@@ -182,8 +178,10 @@ export const ModalAdding = () => {
 			<div className="text-lg text-amber-600 ">{t(errorsCall())}</div>
 			<div className="flex flex-col">
 				<div className="space-y-12">
-					<h2 className="text-xl/7 font-semibold ">{t("create.add")}</h2>
-					{/* <p className="mt-1 text-sm/6 text-amber-900">{t("create.addWarn")}</p> */}
+					<div>
+						<h2 className="text-xl/7 font-semibold ">{t("create.add")}</h2>
+						<p className="mt-1 text-sm/6 text-amber-900">{t("create.addWarn")}</p>
+					</div>
 
 					<div className="mt-10 grid grid-cols-1 gap-x-6 gap-y-8 md:grid-cols-6">
 						<div className="col-span-1 md:col-span-4">
@@ -246,13 +244,13 @@ export const ModalAdding = () => {
 						<div className="flex flex-col justify-center md:justify-start md:flex-row gap-4 col-span-full">
 							<div className="w-full md:w-fit flex flex-col md:flex-none items-center md:items-start ">
 								<label htmlFor="cover-photo" className="block text-sm/6 font-medium ">
-									Cover photo
+									{t("create.coverPhoto")}
 								</label>
 								<CoverPhoroUploadImage id={imageId} set={(e) => setImageId(e)} />
 							</div>
 							<div className="w-full md:w-fit flex flex-col  justify-start items-center md:items-start ">
 								<label htmlFor="photo" className="block text-sm/6 font-medium text-center w-full ">
-									Photos
+									{t("create.photos")}
 								</label>
 								<div className="mt-2 flex flex-col items-center gap-2">
 									<PhotoListUploadImages />
@@ -264,9 +262,10 @@ export const ModalAdding = () => {
 
 					<div className="border-b border-amber-950/10 pb-12">
 						<h2 className="text-base/7 font-semibold ">
-							Detail Information <span className="text-xs uppercase font-thin">(optional)</span>
+							{t("create.detailInfoSection")}{" "}
+							<span className="text-xs uppercase font-thin">({t("create.optional")})</span>
 						</h2>
-						<p className="mt-1 text-sm/6 ">Pre spresnenie produktu aby sa predchadzalo dezinformaciam</p>
+						<p className="mt-1 text-sm/6 ">{t("create.detailInfoSectionMsg")}</p>
 
 						<div className="mt-10 grid grid-cols-1 gap-x-6 gap-y-8 sm:grid-cols-6">
 							<Controller
@@ -408,16 +407,12 @@ export const ModalAdding = () => {
 					</div>
 
 					<div className="border-b border-amber-950/10 pb-12">
-						<h2 className="text-base/7 font-semibold ">Zlepsovanie recenzie</h2>
-						<p className="mt-1 text-sm/6 ">
-							Aby sa recenzia ujala treba aby bola kvalitna a zodpovedala otazky co najviac ludom.
-						</p>
+						<h2 className="text-base/7 font-semibold ">{t("create.improvingSection")}</h2>
+						<p className="mt-1 text-sm/6 ">{t("create.improvingSectionMsg")}</p>
 
 						<div className="mt-10 space-y-10">
 							<fieldset>
-								<h2 className="text-base/7 font-semibold ">
-									Povolenia <span className="text-xs uppercase font-thin">(optional)</span>
-								</h2>
+								<h2 className="text-base/7 font-semibold ">{t("create.permissions")}</h2>
 								<div className="flex flex-col gap-3 mt-6 space-y-6">
 									<Field className="relative flex gap-x-3">
 										<Checkbox
@@ -436,13 +431,13 @@ export const ModalAdding = () => {
 											</svg>
 										</Checkbox>
 										<Label htmlFor="comments" className="text-sm font-medium ">
-											Comments
+											{t("create.comments")}
 										</Label>
 										<p className="absolute -bottom-8 xs:-bottom-5 text-xs text-amber-600 font-light">
-											Komentare pod recenziou su defaultne zapnute.
+											{t("create.commentsInfo")}
 										</p>
 									</Field>
-
+									{/* 
 									<Field className="relative flex gap-x-3">
 										<Checkbox
 											id="anonim"
@@ -484,14 +479,13 @@ export const ModalAdding = () => {
 										<p className="absolute -bottom-8 xs:-bottom-5 text-xs text-amber-600 font-light">
 											Kazdy uzivatel kory bude mat minimalne skore moze editovat recenziu.
 										</p>
-									</Field>
+									</Field> */}
 								</div>
 							</fieldset>
 							<fieldset>
 								<h2 className="text-base/7 font-semibold ">
-									Podmienky <span className="text-xs uppercase font-thin">(required)</span>
+									{t("create.policies")} <span className="text-xs uppercase font-thin">({t("create.required")})</span>
 								</h2>
-								<p className="mt-1 text-sm/6 text-gray-600">Suhlasi s podmienkami na zdielanie</p>
 								<div className="mt-6 space-y-6">
 									<Controller
 										control={control}
@@ -541,7 +535,7 @@ export const ModalAdding = () => {
 						className=" rounded-md  px-3.5 py-2.5 text-sm font-semibold   hover:text-amber-900 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"
 						onClick={() => dispatch(handleOpenModal(false))}
 					>
-						Cancel
+						{t("cancel")}
 					</button>
 					<button
 						aria-label="btn"
