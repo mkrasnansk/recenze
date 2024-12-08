@@ -5,7 +5,7 @@ export function PlusGrid({ className = "", children }) {
 	return <div className={className}>{children}</div>;
 }
 
-export function PlusGridRow({ className = "", children, border = "" }) {
+export function PlusGridRow({ className = "", children, border = "", insets = "" }) {
 	return (
 		<div
 			className={clsx(
@@ -13,7 +13,7 @@ export function PlusGridRow({ className = "", children, border = "" }) {
 				"group/row relative isolate pt-[calc(theme(spacing.2)+1px)] last:pb-[calc(theme(spacing.2)+1px)]"
 			)}
 		>
-			<div aria-hidden="true" className="absolute inset-y-0 left-1/2 -z-10 w-screen -translate-x-1/2">
+			<div aria-hidden="true" className={cn("absolute inset-y-0 left-1/2 -z-10 w-screen -translate-x-1/2", insets)}>
 				<div className={cn("absolute inset-x-0 top-0 border-t border-black/5", border)}></div>
 				<div className={cn("absolute inset-x-0 top-2 border-t border-black/5", border)}></div>
 				<div

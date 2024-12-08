@@ -105,7 +105,7 @@ export const Hero = () => {
 							<div className=" mt-12 flex flex-col gap-x-6 gap-y-4 sm:flex-row">
 								<form
 									onSubmit={handleSubmit}
-									className="w-full md:w-fit flex flex-col gap-1 md:flex-row md:max-w-md gap-x-4"
+									className="w-full md:w-fit flex flex-col md:items-center gap-1 md:flex-row md:max-w-md gap-x-4"
 								>
 									<div class="relative">
 										<Input
@@ -146,7 +146,7 @@ export const Hero = () => {
 							{status === "authenticated" && (
 								<Button
 									type="button"
-									className=" md:max-w-xs flex-none rounded-md bg-amber-950 px-3.5 py-2.5 text-sm font-semibold text-amber-100 shadow-sm hover:text-amber-200 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"
+									className=" md:w-full  rounded-md bg-green-600 px-3.5 py-2.5 text-sm font-semibold text-amber-100 shadow-sm hover:text-amber-200 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"
 									onClick={handleOpenAddingModal}
 								>
 									{t("create.add")}

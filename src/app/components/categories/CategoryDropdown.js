@@ -21,12 +21,14 @@ export const CategoryDropdown = () => {
 	}, []);
 
 	return (
-		<Menu as="div" className="flex">
-			<PlusGrid className="">
-				<PlusGridRow border="border-none">
+		<Menu as="div" className="flex relative">
+			<PlusGrid className=" ">
+				<PlusGridRow border="border-none " insets="inset-auto">
 					<PlusGridItem className="">
-						<MenuButton className="text-nowrap flex items-center justify-between text-lg p-2 rounded-md gap-2 hover:bg-amber-200/5 font-semibold text-amber-950 uppercase ">
-							{categories.find(({ id }) => id === selected)?.title || t("categories.list.all")}
+						<MenuButton className="text-nowrap  flex items-center justify-between text-lg p-2 rounded-md gap-2 hover:bg-amber-200/5 font-semibold text-amber-950 uppercase ">
+							{categories.find(({ id }) => id === selected)?.title
+								? t(`categories.list.${categories.find(({ id }) => id === selected)?.title}`)
+								: t("categories.list.all")}
 							<ChevronUpDownIcon className="size-5 md:size-6 md:text-amber-950 " />
 						</MenuButton>
 					</PlusGridItem>
