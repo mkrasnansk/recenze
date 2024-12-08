@@ -1,16 +1,19 @@
 "use client";
 
+import { handleOpenNotification, handleTemplateNotification } from "@/store/features/notification/notificationSlice";
+import { handleSetCallbackOverlay, toggleVisible } from "@/store/features/overlay/overlaySlice";
 import { Button, Disclosure, DisclosureButton, DisclosurePanel } from "@headlessui/react";
 import { Bars2Icon } from "@heroicons/react/24/solid";
 import { motion } from "framer-motion";
-import { PlusGrid, PlusGridItem, PlusGridRow } from "./PlusGrid";
 import Link from "next/link";
-import { Logo } from "../assets/Logo";
-import { ThreeSquares } from "../ThreeSquares";
-import { NotificationSoon } from "../NotificationSoon";
 import { useDispatch } from "react-redux";
-import { handleOpenNotification, handleTemplateNotification } from "@/store/features/notification/notificationSlice";
-import { handleSetCallbackOverlay, toggleVisible } from "@/store/features/overlay/overlaySlice";
+import { NotificationSoon } from "../NotificationSoon";
+import { ThreeSquares } from "../ThreeSquares";
+import { PlusGrid, PlusGridItem, PlusGridRow } from "./PlusGrid";
+import { useCallback, useEffect } from "react";
+import { signIn, signOut, useSession } from "next-auth/react";
+import { useI18n } from "@/locales/client";
+import { ArrowLeftEndOnRectangleIcon, ArrowLeftStartOnRectangleIcon } from "@heroicons/react/24/outline";
 
 const links = [
 	// { href: "/pricing", label: "Pricing" },
@@ -20,38 +23,71 @@ const links = [
 	{ href: "/profile", label: "Profile" },
 ];
 
+const DesktopNavLink = ({ href, label, cb = () => {} }) => {
+	return (
+		<PlusGridItem key={href} className="relative flex">
+			<Button
+				type="button"
+				className="flex items-center px-4 py-3 text-base font-medium text-amber-950  "
+				onClick={() => cb()}
+			>
+				{label}
+			</Button>
+		</PlusGridItem>
+	);
+};
+
+{
+	/* <button onClick={() => signOut()}>Sign out</button>
+<button onClick={() => signIn()}>Sign in</button> */
+}
+
 const DesktopNav = () => {
 	const dispatch = useDispatch();
+	const t = useI18n();
+	const { data: session, status } = useSession();
 
 	const handleSoonNotification = () => {
 		dispatch(handleTemplateNotification(() => <NotificationSoon />));
 		dispatch(handleOpenNotification(true));
 	};
 
+	const handleLogIn = () => signIn();
+	const handleLogOut = () => signOut();
+
 	return (
 		<nav className="relative hidden lg:flex">
-			{links.map(({ href, label }) => (
-				<PlusGridItem key={href} className="relative flex">
-					<Button
-						type="button"
-						className="flex items-center px-4 py-3 text-base font-medium text-amber-950  "
-						onClick={handleSoonNotification}
-					>
-						{label}
-					</Button>
-					{/* <Link
-            href={href}
-            className="flex items-center px-4 py-3 text-base font-medium text-gray-950 bg-blend-multiply hover:bg-black/5"
-          >
-            {label}
-          </Link> */}
-				</PlusGridItem>
-			))}
+			{status === "authenticated" && <DesktopNavLink href="/profile" label={t("logOut")} cb={handleLogOut} />}
+			{status === "unauthenticated" && <DesktopNavLink href="/login" label={t("login")} cb={handleLogIn} />}
 		</nav>
 	);
 };
 
-function MobileNavButton() {
+function MobileNavButton({ panel }) {
+	// const dispatch = useDispatch();
+	// const { open, close } = panel;
+	const t = useI18n();
+	const { data: session, status } = useSession();
+	const handleLogIn = () => signIn();
+	const handleLogOut = () => signOut();
+	// useEffect(() => {
+	// 	if (open) {
+	// 		console.log(open);
+	// 		dispatch(handleSetCallbackOverlay(() => close()));
+	// 		dispatch(toggleVisible(open));
+	// 	}
+	// 	if (close) {
+	// 		dispatch(toggleVisible(open));
+	// 	}
+	// }, [open]);
+
+	return (
+		<div className="flex  size-12 items-center justify-center self-center rounded-lg text-neutral-500 lg:hidden">
+			{status === "authenticated" && <ArrowLeftStartOnRectangleIcon className="size-6" onClick={handleLogOut} />}
+			{status === "unauthenticated" && <ArrowLeftEndOnRectangleIcon className="size-6" onClick={handleLogIn} />}
+		</div>
+	);
+
 	return (
 		<DisclosureButton
 			className="flex  size-12 items-center justify-center self-center rounded-lg data-[hover]:bg-amber-200/20 lg:hidden"
@@ -101,20 +137,17 @@ function MobileNav() {
 }
 
 export function Navbar({ banner }) {
-	const dispatch = useDispatch();
+	const { data: session, status } = useSession();
+
+	console.log(session, "sessionsessionsession");
+
+	useCallback(() => {
+		console.log(status);
+	}, [status]);
+
 	return (
 		<Disclosure>
 			{(panel) => {
-				const { open, close } = panel;
-				if (open) {
-					console.log(open);
-					dispatch(handleSetCallbackOverlay(() => close()));
-					dispatch(toggleVisible(open));
-				}
-				if (close) {
-					dispatch(toggleVisible(open));
-				}
-
 				return (
 					<>
 						<PlusGrid className="pt-12 sm:pt-16">
@@ -131,7 +164,7 @@ export function Navbar({ banner }) {
 									{banner && <div className="relative hidden items-center py-3 lg:flex">{banner}</div>}
 								</div>
 								<DesktopNav />
-								<MobileNavButton />
+								<MobileNavButton panel={panel} />
 							</PlusGridRow>
 						</PlusGrid>
 

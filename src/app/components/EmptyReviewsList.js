@@ -7,10 +7,17 @@ import { Button } from "@headlessui/react";
 import { ModalAdding } from "./home/create/ModalAdding";
 import { useDispatch } from "react-redux";
 import { handleOpenModal, handleTemplateModal } from "@/store/features/modal/modalSlice";
+import { signIn, useSession } from "next-auth/react";
 export const EmptyReviewsList = () => {
 	const dispatch = useDispatch();
+	const { data: session, status } = useSession();
 
 	const openAddProduct = () => {
+		if (status === "unauthenticated") {
+			signIn();
+			return;
+		}
+
 		dispatch(
 			handleTemplateModal(() => (
 				<div className="w-full md:w-[888px] p-4 ">

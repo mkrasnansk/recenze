@@ -5,8 +5,11 @@ import { CheckIcon, ChevronUpDownIcon } from "@heroicons/react/24/outline";
 import { useEffect } from "react";
 import { useDispatch, useSelector } from "react-redux";
 import { GradientBackground, GradientBackgroundCategory } from "../Gradient";
+import { useI18n } from "@/locales/client";
+import { PlusGrid, PlusGridItem, PlusGridRow } from "../layout/PlusGrid";
 
 export const CategoryDropdown = () => {
+	const t = useI18n();
 	const dispatch = useDispatch();
 	const categories = useSelector((state) => state.category.categories);
 	const selected = useSelector((state) => state.category.active);
@@ -19,10 +22,16 @@ export const CategoryDropdown = () => {
 
 	return (
 		<Menu as="div" className="flex">
-			<MenuButton className="text-nowrap flex items-center justify-between text-lg md:text-2xl p-2 rounded-md gap-2 hover:bg-amber-200/5 font-semibold text-amber-950 ">
-				{categories.find(({ id }) => id === selected)?.title || "All categories"}
-				<ChevronUpDownIcon className="size-5 md:size-6 md:text-amber-50 " />
-			</MenuButton>
+			<PlusGrid className="">
+				<PlusGridRow border="border-none">
+					<PlusGridItem className="">
+						<MenuButton className="text-nowrap flex items-center justify-between text-lg p-2 rounded-md gap-2 hover:bg-amber-200/5 font-semibold text-amber-950 uppercase ">
+							{categories.find(({ id }) => id === selected)?.title || t("categories.list.all")}
+							<ChevronUpDownIcon className="size-5 md:size-6 md:text-amber-950 " />
+						</MenuButton>
+					</PlusGridItem>
+				</PlusGridRow>
+			</PlusGrid>
 			<MenuItems
 				anchor="bottom start"
 				className="w-[200px] rounded-lg bg-neutral-50 text-amber-950  p-1 shadow-lg  [--anchor-gap:6px] [--anchor-offset:-4px] [--anchor-padding:10px]"
@@ -36,7 +45,7 @@ export const CategoryDropdown = () => {
 					>
 						<div className="group-data-[selected]:bg-amber-300/15 w-full px-2 py-1">
 							<CheckIcon className="absolute hidden size-4 group-data-[selected]:block" />
-							<p className="col-start-2 text-sm/6 text-nowrap">All categories</p>
+							<p className="col-start-2 text-sm/6 text-nowrap">{t("categories.list.all")}</p>
 						</div>
 					</Button>
 				</MenuItem>
@@ -50,7 +59,7 @@ export const CategoryDropdown = () => {
 						>
 							<div className="group-data-[selected]:bg-amber-300/15 w-full px-2 py-1">
 								<CheckIcon className="absolute top-1/4 hidden size-4 group-data-[selected]:block" />
-								<p className="col-start-2 text-sm/6">{category.title}</p>
+								<p className="col-start-2 text-sm/6">{t(`categories.list.${category.title}`)}</p>
 							</div>
 						</Button>
 					</MenuItem>

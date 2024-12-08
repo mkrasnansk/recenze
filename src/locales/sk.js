@@ -2,6 +2,8 @@ const sk = {
 	cz: "Česky",
 	sk: "Slovensky",
 	en: "Anglicky",
+	login: "Prihlásiť sa",
+	logOut: "Odhlásiť sa",
 	uploadImg: "Nahrat obrazok",
 	submit: "Odoslať",
 	cancel: "Zrusit",
@@ -19,6 +21,7 @@ const sk = {
 		ie: "ie",
 	},
 	home: {
+		bannerText: "Sutaze o vylet zrebuje sa zo 100 najviac aktivnych recenzentov.",
 		displaytitle: "Nepodliehajme emóciám!",
 		searchPlaceholder: "Hladaj recenziu",
 		search: "Hladať recenzie!",
@@ -54,6 +57,7 @@ const sk = {
 		title: "Kategorie recenzii",
 		actualCategory: "Kategoria:",
 		list: {
+			all: "Všetky kategorie",
 			new: "Nove nezaradene recenzie",
 			elektronika: "Elektronika",
 			moda: "Moda - lifestyle",
@@ -77,6 +81,9 @@ const sk = {
 	},
 	create: {
 		add: "Pridať produkt / sluzbu!",
+		searchBtn: "Vyhladať!",
+		searchPlaceholder: "Hladať..",
+
 		addWarn:
 			"Ak ste nenasli produkt alebo sluzbu tu je miesto kde tento produkt viete zapisat do nasej databazi. Po ulozeni do databazi sa vam spristupni detail produktu kde mozete pridat vlastne hodnotenie.",
 		addPlaceholder: "Pridať / hladať recenziu",

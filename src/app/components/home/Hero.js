@@ -10,16 +10,19 @@ import { useI18n } from "@/locales/client";
 import { handleSetDataReviews } from "@/store/features/createRecenze/createRecenzeSlice";
 import { handleOpenModal, handleTemplateModal } from "@/store/features/modal/modalSlice";
 import {
-    handleChangeSearchingValue,
-    handleSetIsSearching,
-    handleSetSearchSectionTitles,
+	handleChangeSearchingValue,
+	handleSetIsSearching,
+	handleSetSearchSectionTitles,
 } from "@/store/features/searching/searchingSlice";
-import { Button } from "@headlessui/react";
+import { Button, Input } from "@headlessui/react";
 import { ChevronRightIcon } from "@heroicons/react/24/outline";
+import { signIn, signOut, useSession } from "next-auth/react";
 import Link from "next/link";
 import { useEffect } from "react";
 import { useDispatch, useSelector } from "react-redux";
+
 export const Hero = () => {
+	const { data: session, status } = useSession();
 	const t = useI18n();
 	const dispatch = useDispatch();
 	const searchingValue = useSelector((state) => state.searching.searchingValue);
@@ -85,7 +88,7 @@ export const Hero = () => {
 							href="/blog/radiant-raises-100m-series-a-from-tailwind-ventures"
 							className="flex items-center gap-1 rounded-full bg-fuchsia-950/35 px-3 py-0.5 text-sm/6 font-medium text-white data-[hover]:bg-fuchsia-950/30"
 						>
-							Sutaze o vylet zrebuje sa zo 100 najviac aktivnych recenzentov.
+							{t("home.bannerText")}
 							<ChevronRightIcon className="size-4" />
 						</Link>
 					}
@@ -104,31 +107,51 @@ export const Hero = () => {
 									onSubmit={handleSubmit}
 									className="w-full md:w-fit flex flex-col gap-1 md:flex-row md:max-w-md gap-x-4"
 								>
-									<input
-										id="search"
-										name="search"
-										type="text"
-										value={searchingValue}
-										onChange={(e) => handleSearch(e)}
-										required
-										placeholder="what are you looking for?"
-										className="placeholder:text-white min-w-0 flex-auto rounded-md border-0 bg-amber-950/25 px-3.5 py-2 text-white shadow-sm ring-1 ring-inset ring-white/10 focus:ring-2 focus:ring-inset focus:ring-white sm:text-sm/6"
-									/>
+									<div class="relative">
+										<Input
+											type="text"
+											// className="caret-amber-600 placeholder:text-neutral-400 border border-amber-950 rounded-md"
+											className="caret-amber-600 placeholder:text-amber-600 border border-amber-950 w-full bg-transparent  text-slate-700 text-sm  rounded-md pr-3 pl-10 py-2 transition duration-300 ease focus:outline-none focus:border-amber-800 hover:border-amber-900 shadow-sm focus:shadow"
+											id="search"
+											name="search"
+											value={searchingValue}
+											onChange={(e) => handleSearch(e)}
+											required
+											autoFocus
+											placeholder={t("create.searchPlaceholder")}
+										/>
+										<Button
+											type="submit"
+											className="absolute left-1 top-1 rounded bg-amber-950 p-1.5 border border-transparent text-center text-sm text-amber-100 transition-all shadow-sm hover:shadow focus:bg-slate-700 focus:shadow-none active:bg-slate-700 hover:bg-slate-700 active:shadow-none disabled:pointer-events-none disabled:opacity-50 disabled:shadow-none"
+										>
+											<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 16 16" fill="currentColor" class="w-4 h-4">
+												<path
+													fill-rule="evenodd"
+													d="M9.965 11.026a5 5 0 1 1 1.06-1.06l2.755 2.754a.75.75 0 1 1-1.06 1.06l-2.755-2.754ZM10.5 7a3.5 3.5 0 1 1-7 0 3.5 3.5 0 0 1 7 0Z"
+													clip-rule="evenodd"
+												/>
+											</svg>
+										</Button>
+									</div>
+
 									<Button
 										type="submit"
 										className="flex-none rounded-md bg-amber-950 px-3.5 py-2.5 text-sm font-semibold text-amber-100 shadow-sm hover:text-amber-200 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white min-w-[105px]"
 									>
-										Search
+										{t("create.searchBtn")}
 									</Button>
 								</form>
 							</div>
-							<Button
-								type="button"
-								className=" md:max-w-xs flex-none rounded-md bg-amber-950 px-3.5 py-2.5 text-sm font-semibold text-amber-100 shadow-sm hover:text-amber-200 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"
-								onClick={handleOpenAddingModal}
-							>
-								{t("create.add")}
-							</Button>
+
+							{status === "authenticated" && (
+								<Button
+									type="button"
+									className=" md:max-w-xs flex-none rounded-md bg-amber-950 px-3.5 py-2.5 text-sm font-semibold text-amber-100 shadow-sm hover:text-amber-200 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"
+									onClick={handleOpenAddingModal}
+								>
+									{t("create.add")}
+								</Button>
+							)}
 						</div>
 						<div className="">
 							<CategoryDropdown />
