@@ -27,8 +27,8 @@ export const HeartIconToRating = ({ data, id }) => {
 					productsRating.includes(id) ? "fill-amber-600" : ""
 				)}
 			/>
-			<Subheading className={cn(!!data.rating ? "" : "text-neutral-300")}>
-				{!!data.rating ? data.rating : "first rate"}
+			<Subheading className={cn(!!data?.rating ? "" : "text-neutral-300")}>
+				{!!data?.rating ? data.rating : "first rate"}
 			</Subheading>
 		</div>
 	);

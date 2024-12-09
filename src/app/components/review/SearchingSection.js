@@ -50,7 +50,7 @@ export const SearchingSection = () => {
 	}
 
 	return (
-		<div className="overflow-hidden py-8 md:py-32">
+		<div className="overflow-hidden py-8 md:py-32 mx-3">
 			<Container>
 				<div ref={setReferenceWindowRef}>
 					<Subheading>{titles.tag}</Subheading>

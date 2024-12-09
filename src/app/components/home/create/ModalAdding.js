@@ -230,9 +230,16 @@ export const ModalAdding = () => {
 												rows="5"
 												onChange={field.onChange}
 												value={field.value}
+												maxLength={1200}
 												cols={5}
 												ref={subtitle}
 											/>
+											<div className="flex justify-between">
+												<div className="text-sm text-texts-basic-base w-full text-end">
+													<span>{field.value.length}</span>
+													<span> / {1200}</span>
+												</div>
+											</div>
 											<p className=" text-sm/6 text-amber-800">{t("create.aboutHelpText")}</p>
 											<ValidateTextInput state={state} name="subtitle" />
 										</div>

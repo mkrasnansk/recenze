@@ -6,7 +6,8 @@ export const isBase64GreaterThan64KB = (base64String) => {
 	const base64Length = base64Data.length;
 
 	// Base64 zväčšuje veľkosť približne o 33%. Pre 64KB (65536 bajtov), base64 by mal byť:
-	const maxBase64Length = (65536 * 4) / 4.1; // Prevedieme 64 KB na dĺžku base64
+	const maxBase64Length = (65536 * 4) / 5; // Prevedieme 64 KB na dĺžku base64
+	console.log(maxBase64Length);
 
 	// Porovnáme dĺžku base64 reťazca s maximálnou povolenou dĺžkou
 	return base64Length > maxBase64Length;

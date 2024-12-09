@@ -48,6 +48,7 @@ export const CoverPhoroUploadImage = ({ base64, set }) => {
 					handleClearImage();
 				} else {
 					setStateBase64(uri);
+					setCompresion(100);
 				}
 			},
 			"base64" // výstupný formát
