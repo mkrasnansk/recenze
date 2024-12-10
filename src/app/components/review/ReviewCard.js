@@ -2,6 +2,8 @@ import { motion, useSpring, useMotionValueEvent } from "framer-motion";
 import Image from "next/image";
 import { useRouter } from "next/navigation";
 import { useRef, useState, useCallback, useLayoutEffect } from "react";
+import { TextTruncate } from "../TextTruncate";
+import { CheckIcon } from "@heroicons/react/24/outline";
 
 export const ReviewCard = ({ id, name, title, img, children, bounds, scrollX, date, desc, ...props }) => {
 	const router = useRouter();
@@ -67,13 +69,12 @@ export const ReviewCard = ({ id, name, title, img, children, bounds, scrollX, da
 			<figure className="relative p-10">
 				<blockquote>
 					<p className="relative text-xl/7 text-white">
-						<span aria-hidden="true" className="absolute -translate-x-full">
-							“
+						<span aria-hidden="true" className="absolute -top-4 text-green-600 border border-green-600">
+							<CheckIcon className="size-2 fill-green-600 " />
 						</span>
-						{desc}
-						<span aria-hidden="true" className="absolute">
-							”
-						</span>
+						<TextTruncate size="lg" className="text-wrap line-clamp-4">
+							{desc}
+						</TextTruncate>
 					</p>
 				</blockquote>
 				<figcaption className="mt-6 border-t border-white/20 pt-6">

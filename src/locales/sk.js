@@ -77,7 +77,10 @@ const sk = {
 		},
 	},
 	last: {
-		title: "Naposledy pridane recenzie",
+		tag: "Nové",
+		title: "Naposledy pridané recenzie",
+		searchTag: "Vyhladávanie",
+		searchTitle: "Výsledok vášho hľadania",
 	},
 	create: {
 		add: "Pridať produkt / sluzbu!",

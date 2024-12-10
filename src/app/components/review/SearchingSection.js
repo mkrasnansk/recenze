@@ -12,8 +12,10 @@ import { Container } from "../layout/Container";
 import { ReviewCard } from "./ReviewCard";
 import { ReviewSectionCTA } from "./ReviewSectionCTA";
 import { EmptyReviewsList } from "../EmptyReviewsList";
+import { useI18n } from "@/locales/client";
 
 export const SearchingSection = () => {
+	const t = useI18n();
 	let scrollRef = useRef(null);
 	let { scrollX } = useScroll({ container: scrollRef });
 	let [setReferenceWindowRef, bounds] = useMeasure();
@@ -37,9 +39,9 @@ export const SearchingSection = () => {
 			<div className="overflow-hidden py-8 md:py-32">
 				<Container>
 					<div ref={setReferenceWindowRef}>
-						<Subheading>{titles.tag}</Subheading>
+						<Subheading>{t(titles.tag)}</Subheading>
 						<Heading as="h3" className="mt-2">
-							{titles.title}
+							{t(titles.title)}
 						</Heading>
 					</div>
 				</Container>
@@ -53,9 +55,9 @@ export const SearchingSection = () => {
 		<div className="overflow-hidden py-8 md:py-32 mx-3">
 			<Container>
 				<div ref={setReferenceWindowRef}>
-					<Subheading>{titles.tag}</Subheading>
+					<Subheading>{t(titles.tag)}</Subheading>
 					<Heading as="h3" className="mt-2">
-						{titles.title}
+						{t(titles.title)}
 					</Heading>
 				</div>
 			</Container>

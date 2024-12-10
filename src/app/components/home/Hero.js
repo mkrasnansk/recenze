@@ -111,20 +111,27 @@ export const Hero = () => {
 										<Input
 											type="text"
 											// className="caret-amber-600 placeholder:text-neutral-400 border border-amber-950 rounded-md"
-											className="caret-amber-600 placeholder:text-amber-600 border border-amber-950 w-full bg-transparent  text-slate-700 text-sm  rounded-md pr-3 pl-10 py-2 transition duration-300 ease focus:outline-none focus:border-amber-800 hover:border-amber-900 shadow-sm focus:shadow"
+											className="text-sm md:text-2xl caret-black  border border-amber-950 w-full bg-transparent  text-slate-700   rounded-md pr-3 pl-12 py-2 transition duration-300 ease focus:outline-none focus:border-amber-800 hover:border-amber-900 shadow-sm focus:shadow"
 											id="search"
 											name="search"
 											value={searchingValue}
 											onChange={(e) => handleSearch(e)}
 											required
 											autoFocus
+											caretShape="block"
+											style={{ caretShape: "block" }}
 											placeholder={t("create.searchPlaceholder")}
 										/>
 										<Button
 											type="submit"
-											className="absolute left-1 top-1 rounded bg-amber-950 p-1.5 border border-transparent text-center text-sm text-amber-100 transition-all shadow-sm hover:shadow focus:bg-slate-700 focus:shadow-none active:bg-slate-700 hover:bg-slate-700 active:shadow-none disabled:pointer-events-none disabled:opacity-50 disabled:shadow-none"
+											className="absolute left-1 top-1 rounded bg-amber-950 p-1.5 border border-transparent text-center text-amber-100 transition-all shadow-sm hover:shadow focus:bg-slate-700 focus:shadow-none active:bg-slate-700 hover:bg-slate-700 active:shadow-none disabled:pointer-events-none disabled:opacity-50 disabled:shadow-none"
 										>
-											<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 16 16" fill="currentColor" class="w-4 h-4">
+											<svg
+												xmlns="http://www.w3.org/2000/svg"
+												viewBox="0 0 16 16"
+												fill="currentColor"
+												class=" size-4 md:size-7"
+											>
 												<path
 													fill-rule="evenodd"
 													d="M9.965 11.026a5 5 0 1 1 1.06-1.06l2.755 2.754a.75.75 0 1 1-1.06 1.06l-2.755-2.754ZM10.5 7a3.5 3.5 0 1 1-7 0 3.5 3.5 0 0 1 7 0Z"
@@ -136,7 +143,7 @@ export const Hero = () => {
 
 									<Button
 										type="submit"
-										className="flex-none rounded-md bg-amber-950 px-3.5 py-2.5 text-sm font-semibold text-amber-100 shadow-sm hover:text-amber-200 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white min-w-[105px]"
+										className="flex-none rounded-md bg-amber-950 px-3.5 py-2.5 text-sm md:text-xl font-medium uppercase text-amber-100 shadow-sm hover:text-amber-200 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white min-w-[105px]"
 									>
 										{t("create.searchBtn")}
 									</Button>
@@ -146,7 +153,7 @@ export const Hero = () => {
 							{status === "authenticated" && (
 								<Button
 									type="button"
-									className=" md:w-full  rounded-md bg-green-600 px-3.5 py-2.5 text-sm font-semibold text-amber-100 shadow-sm hover:text-amber-200 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"
+									className=" md:w-full  rounded-md bg-green-600 px-3.5 py-2.5  text-sm  md:text-xl font-medium uppercase text-amber-100 shadow-sm hover:text-amber-200 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"
 									onClick={handleOpenAddingModal}
 								>
 									{t("create.add")}
