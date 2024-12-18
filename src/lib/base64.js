@@ -1,15 +1,21 @@
 export const isBase64GreaterThan64KB = (base64String) => {
-	// Odstrániť prefix data URL, ak je prítomný (napr. "data:image/jpeg;base64,")
+	const yourBase64String = base64String.substring(base64String.indexOf(",") + 1);
+	const kb = Math.ceil((yourBase64String.length * 6) / 8 / 1000) * 1.5;
+	console.log(kb);
+
+	return kb > 63;
+	console.log(kba);
+	console.log(kb);
+
 	const base64Data = base64String.split(",")[1] || base64String;
 
-	// Získať dĺžku base64 reťazca
+	// Get the length of the base64 string
 	const base64Length = base64Data.length;
 
-	// Base64 zväčšuje veľkosť približne o 33%. Pre 64KB (65536 bajtov), base64 by mal byť:
-	const maxBase64Length = (65536 * 4) / 5; // Prevedieme 64 KB na dĺžku base64
-	console.log(maxBase64Length);
+	// Calculate the maximum base64 length for 64 KB (65536 bytes)
+	const maxBase64Length = 4 * Math.ceil(65536 / 3.5);
 
-	// Porovnáme dĺžku base64 reťazca s maximálnou povolenou dĺžkou
+	// Compare the base64 string length with the maximum allowed length
 	return base64Length > maxBase64Length;
 };
 

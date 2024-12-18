@@ -68,22 +68,22 @@ export const ReviewCard = ({ id, name, title, img, children, bounds, scrollX, da
 			/>
 			<figure className="relative p-10">
 				<blockquote>
-					<p className="relative text-xl/7 text-white">
+					<div className="relative text-xl/7 text-white">
 						<span aria-hidden="true" className="absolute -top-4 text-green-600 border border-green-600">
 							<CheckIcon className="size-2 fill-green-600 " />
 						</span>
 						<TextTruncate size="lg" className="text-wrap line-clamp-4">
 							{desc}
 						</TextTruncate>
-					</p>
+					</div>
 				</blockquote>
 				<figcaption className="mt-6 border-t border-white/20 pt-6">
 					<p className="text-sm/6 font-medium text-white">{name}</p>
-					<p className="text-sm/6 font-medium">
+					<div className="text-sm/6 font-medium">
 						<span className="bg-gradient-to-r from-[#fff1be] from-[28%] via-[#fdc065] via-[70%] to-[#d64b0b] bg-clip-text text-transparent">
 							{title}
 						</span>
-					</p>
+					</div>
 				</figcaption>
 			</figure>
 		</motion.div>

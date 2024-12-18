@@ -14,6 +14,10 @@ const reCallback = async (f, s) => {
 		...(!!data.base643 && { image3: base64encode(data.base643) }),
 		...(!!data.base644 && { image4: base64encode(data.base644) }),
 	};
+	const aarblob = Array.from(blobs).map((e) => {
+		return { ...e };
+	});
+	console.log(aarblob, "-----------------------------------aarblob-----------------------");
 
 	const mutateData = {
 		productTitle: data.productTitle,

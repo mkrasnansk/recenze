@@ -34,8 +34,8 @@ const customSelectStyles = {
 			},
 		};
 	},
-	singleValue: (provided, state) => {
-		return { ...provided, color: "#b45309" };
+	singleValue: (provided, { data }) => {
+		return { ...provided, color: data.color };
 	},
 	control: (styles, { isFocused, isSelected }) => ({
 		// should be option, not control
@@ -43,6 +43,7 @@ const customSelectStyles = {
 		backgroundColor: "transparent",
 		borderColor: "#b45309",
 		outline: isFocused || isSelected ? "none" : "none",
+		color: styles.color,
 		"&:hover": {
 			borderColor: "#b45309",
 		},
@@ -60,6 +61,7 @@ export const ModalAdding = () => {
 	const [brandsList, setBrandsList] = useState([]);
 	const [sellersList, setSellersList] = useState([]);
 	const [countriesList, setCountriesList] = useState([]);
+	const [compresion, setCompresion] = useState(100);
 
 	const [imageId, setImageId] = useState(null);
 	const [submitLoadingSubmit, setSubmitLoadingSubmit] = useState(false);
@@ -188,8 +190,8 @@ export const ModalAdding = () => {
 			<div className="flex flex-col">
 				<div className="space-y-12">
 					<div>
-						<h2 className="text-xl/7 font-semibold ">{t("create.add")}</h2>
-						<p className="mt-1 text-sm/6 text-amber-900">{t("create.addWarn")}</p>
+						<h2 className="text-2xl/7 font-semibold ">{t("create.add")}</h2>
+						<p className="mt-4 text-sm/6 font-semibold text-amber-900">{t("create.addWarn")}</p>
 					</div>
 
 					<div className="mt-10 grid grid-cols-1 gap-x-6 gap-y-8 md:grid-cols-6">
@@ -263,14 +265,14 @@ export const ModalAdding = () => {
 								<label htmlFor="cover-photo" className="block text-sm/6 font-medium ">
 									{t("create.coverPhoto")}
 								</label>
-								<CoverPhoroUploadImage id={imageId} set={(e) => setImageId(e)} />
+								<CoverPhoroUploadImage id={imageId} set={(e) => setImageId(e)} compresion={compresion} setCompresion={setCompresion}  />
 							</div>
-							<div className="w-full md:w-fit flex flex-col  justify-start items-center md:items-start ">
-								<label htmlFor="photo" className="block text-sm/6 font-medium text-center w-full ">
+							<div className="w-full flex flex-col  justify-start items-center md:items-start ">
+								<label htmlFor="photo" className="text-start block text-sm/6 font-medium  w-full ">
 									{t("create.photos")}
 								</label>
-								<div className="mt-2 flex flex-col items-center gap-2">
-									<PhotoListUploadImages />
+								<div className="mt-2 flex flex-col  w-full h-full  justify-end gap-2">
+									<PhotoListUploadImages compresion={compresion} setCompresion={setCompresion} />
 								</div>
 							</div>
 						</div>

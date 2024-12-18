@@ -88,7 +88,7 @@ const sk = {
 		searchPlaceholder: "Hladať..",
 
 		addWarn:
-			"Ak ste nenasli produkt alebo sluzbu tu je miesto kde tento produkt viete zapisat do nasej databazi. Po ulozeni do databazi sa vam spristupni detail produktu kde mozete pridat vlastne hodnotenie.",
+			"Ak ste nenasli produkt alebo sluzbu tu je miesto kde tento produkt viete zapisat do nasej databazi. Po ulozeni sa vam spristupni detail produktu kde mozete pridat vlastne hodnotenie.",
 		addPlaceholder: "Pridať / hladať recenziu",
 		productTitle: "Nazov produktu / sluzby",
 		productDesc: "Opis produktu / sluzby",
