@@ -1,7 +1,7 @@
 "use server";
 import { validationAddReview } from "@/app/components/home/assets/validations";
 import { addProduct } from "../db/inserts/addProduct";
-import { base64decode, base64encode, base64ToBytes } from "@/lib/base64";
+import { base64decode, base64encode, base64ToBytes, isBase64GreaterThan64KB } from "@/lib/base64";
 
 const reCallback = async (f, s) => {
 	const data = Object.fromEntries(f);
@@ -14,11 +14,7 @@ const reCallback = async (f, s) => {
 		...(!!data.base643 && { image3: base64encode(data.base643) }),
 		...(!!data.base644 && { image4: base64encode(data.base644) }),
 	};
-	const aarblob = Array.from(blobs).map((e) => {
-		return { ...e };
-	});
-	console.log(aarblob, "-----------------------------------aarblob-----------------------");
-
+	
 	const mutateData = {
 		productTitle: data.productTitle,
 		subtitle: data.subtitle,

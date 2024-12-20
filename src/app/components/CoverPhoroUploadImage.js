@@ -43,8 +43,6 @@ export const CoverPhoroUploadImage = ({ base64, set, compresion, setCompresion }
 		setUnloadImage(false);
 		setImageProps(e.target.files[0]);
 		setImage(URL.createObjectURL(e.target.files[0]));
-		const base = await getBase64String(e.target.files[0]);
-		// setStateBase64(base);
 
 		let type = e.target.files[0].type;
 		type = type.split("/");
@@ -54,13 +52,10 @@ export const CoverPhoroUploadImage = ({ base64, set, compresion, setCompresion }
 			400, // max šírka
 			500, // max výška
 			type[1].toUpperCase(), // formát
-			compresion - 35, // kvalita (0-100)
+			compresion - 1, // kvalita (0-100)
 			0, // otočenie (0 je bez zmeny)
 			(uri) => {
-				// uri je výsledný base64 obrázok
-				//   setImage(uri);
 				const isGreater = isBase64GreaterThan64KB(uri);
-
 				if (isGreater) {
 					setShowCompresion(true);
 					handleClearImage();

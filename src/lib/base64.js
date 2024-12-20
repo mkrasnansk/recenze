@@ -1,22 +1,8 @@
 export const isBase64GreaterThan64KB = (base64String) => {
 	const yourBase64String = base64String.substring(base64String.indexOf(",") + 1);
 	const kb = Math.ceil((yourBase64String.length * 6) / 8 / 1000) * 1.5;
-	console.log(kb);
 
-	return kb > 63;
-	console.log(kba);
-	console.log(kb);
-
-	const base64Data = base64String.split(",")[1] || base64String;
-
-	// Get the length of the base64 string
-	const base64Length = base64Data.length;
-
-	// Calculate the maximum base64 length for 64 KB (65536 bytes)
-	const maxBase64Length = 4 * Math.ceil(65536 / 3.5);
-
-	// Compare the base64 string length with the maximum allowed length
-	return base64Length > maxBase64Length;
+	return kb > 48;
 };
 
 const base64abc = [

@@ -1,24 +1,26 @@
 "use client";
 import { addingActions } from "@/actions/adding/addingActions";
+import { getBrands } from "@/actions/db/getBrands";
 import { getCities } from "@/actions/db/getCities";
 import { getCountries } from "@/actions/db/getCountries";
+import { getSellers } from "@/actions/db/getSellers";
 import { useI18n } from "@/locales/client";
+import { handleOpenModal } from "@/store/features/modal/modalSlice";
+import { handleOpenNotification, handleTemplateNotification } from "@/store/features/notification/notificationSlice";
 import { Checkbox, Field, Label } from "@headlessui/react";
 import { PaperAirplaneIcon } from "@heroicons/react/24/outline";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { useCallback, useEffect, useRef, useState } from "react";
 import { useFormState } from "react-dom";
 import { Controller, useForm } from "react-hook-form";
+import { useDispatch } from "react-redux";
 import AsyncCreatableSelect from "react-select/async-creatable";
 import { CoverPhoroUploadImage } from "../../CoverPhoroUploadImage";
 import { PhotoListUploadImages } from "../../PhotoListUploadImages";
 import { StaticSizeSpinner } from "../../SpinnerDefault";
 import { ValidateTextInput } from "../../ValidateTextInput";
+import { SuccessAddProduct } from "../../notifications/SuccessAddProduct";
 import { validationAddReview } from "../assets/validations";
-import { getSellers } from "@/actions/db/getSellers";
-import { getBrands } from "@/actions/db/getBrands";
-import { useDispatch } from "react-redux";
-import { handleOpenModal } from "@/store/features/modal/modalSlice";
 
 const customSelectStyles = {
 	option: (base, { data, isDisabled, isFocused, isSelected }) => {
@@ -151,8 +153,14 @@ export const ModalAdding = () => {
 		});
 	};
 	const errorsCall = useCallback(() => {
+		if (state.message === "save") {
+			dispatch(handleOpenModal(false));
+			dispatch(handleTemplateNotification(() => <SuccessAddProduct />));
+			dispatch(handleOpenNotification(true));
+		}
+
 		return state.message;
-	}, [state]);
+	}, [state?.message]);
 
 	useEffect(() => {
 		getSellers().then((e) =>
@@ -265,7 +273,12 @@ export const ModalAdding = () => {
 								<label htmlFor="cover-photo" className="block text-sm/6 font-medium ">
 									{t("create.coverPhoto")}
 								</label>
-								<CoverPhoroUploadImage id={imageId} set={(e) => setImageId(e)} compresion={compresion} setCompresion={setCompresion}  />
+								<CoverPhoroUploadImage
+									id={imageId}
+									set={(e) => setImageId(e)}
+									compresion={compresion}
+									setCompresion={setCompresion}
+								/>
 							</div>
 							<div className="w-full flex flex-col  justify-start items-center md:items-start ">
 								<label htmlFor="photo" className="text-start block text-sm/6 font-medium  w-full ">

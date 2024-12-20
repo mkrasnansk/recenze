@@ -83,25 +83,10 @@ export const PhotoListUploadImages = ({ set, compresion, setCompresion }) => {
 	const [unloadImage, setUnloadImage] = useState(false);
 	const [imageList, setImageList] = useState([]);
 	const [showCompresion, setShowCompresion] = useState(false);
-	const [imageSize, setImageSize] = useState(null);
 
 	const handleAddFromFile = async (e) => {
 		setUnloadImage(false);
 		const fileType = e.target.files[0].type;
-
-		let _size = e.target.files[0].size;
-		const fSExt = new Array("Bytes", "KB", "MB", "GB");
-		let i = 0;
-		while (_size > 900) {
-			_size /= 1024;
-			i++;
-		}
-		var exactSize = Math.round(_size * 100) / 100 + " " + fSExt[i];
-		var exactSizeBase = (Math.round(_size * 100) / 100) * 1.4 + " " + fSExt[i];
-		console.log("FILE SIZE = ", exactSize);
-		console.log("FILE SIZE BASE = ", exactSizeBase);
-
-		setImageSize(exactSize);
 
 		let type = e.target.files[0].type;
 		type = type.split("/");
@@ -114,10 +99,7 @@ export const PhotoListUploadImages = ({ set, compresion, setCompresion }) => {
 			compresion - 1,
 			0,
 			(uri) => {
-				console.log(uri);
 				const isGreater = isBase64GreaterThan64KB(uri);
-				console.log(compresion - 1, isGreater, "isGreater");
-
 				setShowCompresion(isGreater);
 
 				if (isGreater) {

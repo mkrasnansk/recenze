@@ -139,10 +139,7 @@ function MobileNav() {
 export function Navbar({ banner }) {
 	const { data: session, status } = useSession();
 
-	console.log(session, "sessionsessionsession");
-
 	useCallback(() => {
-		console.log(status);
 	}, [status]);
 
 	return (

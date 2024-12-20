@@ -122,5 +122,11 @@ const sk = {
 		max50: "Toto pole môže mať maximálne 50 znakov.",
 		url: "Toto pole musi obsahovat validnu url adresu (https://www.google/abc...).",
 	},
+	notifications: {
+		addProduct: {
+			successTitle: "Úspech!",
+			successSubtitle: "Váš produkt sa podarilo uložiť.",
+		},
+	},
 };
 export default sk;

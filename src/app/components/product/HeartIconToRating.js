@@ -16,8 +16,6 @@ export const HeartIconToRating = ({ data, id }) => {
 		updateProductRating({ id: id, increase: !favorites });
 	};
 
-	console.log(productsRating);
-
 	return (
 		<div className="flex flex-row items-center gap-1">
 			<HeartIcon

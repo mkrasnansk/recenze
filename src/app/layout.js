@@ -22,8 +22,6 @@ export const metadata = {
 export default async function RootLayout({ children }) {
 	const session = await getSession();
 
-	console.log(session, "session");
-
 	return (
 		<html lang="en" suppressHydrationWarning>
 			<body className={`${geistSans.variable} ${geistMono.variable} antialiased h-screen`}>
