@@ -8,6 +8,7 @@ const en = {
 	uploadImg: "Upload image",
 	submit: "Submit",
 	cancel: "Cancel",
+	or: "or",
 	err: {
 		invalid: "Failed to submit the form.",
 	},
@@ -34,6 +35,12 @@ const en = {
 		title: "Search",
 		notFound: "Nothing found",
 		notFoundOther: "Try searching for something else",
+		notFoundResults: {
+			one: "No results found",
+			two: "We can’t find anything with that term",
+			three: "at the moment, try searching",
+			four: "something else.",
+		},
 	},
 	categories: {
 		title: "Review categories",
@@ -109,16 +116,27 @@ const en = {
 			successTitle: "Success!",
 			successSubtitle: "Your product has been saved.",
 		},
+		comming: {
+			title: "We're working on it!",
+			subtitle: "This feature is still under development.",
+		},
 	},
 	cta: {
 		joinUsTitle: "If you want to add a product, you must log in.",
 		joinUsButton: "Join us",
 	},
 	footer: {
-		about: "About us",
-		contact: "Contact",
-		terms: "Terms of use",
-		policy: "Privacy policy",
+		cta: {
+			titleHeading: "Join us",
+			title: "Tailored reviews",
+			subtitle: "Customize your interests and stay informed",
+			button: "Click and explore",
+		},
+		support: "Support",
+		helpCenter: "Help Center",
+		rules: "Rules",
+		terms: "Terms of Use",
+		policy: "Privacy Policy",
 	},
 };
 

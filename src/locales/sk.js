@@ -8,6 +8,7 @@ const sk = {
 	uploadImg: "Nahrať obrázok",
 	submit: "Odoslať",
 	cancel: "Zrušiť",
+	or: "alebo",
 	err: {
 		invalid: "Formulár sa nepodarilo odoslať.",
 	},
@@ -34,6 +35,12 @@ const sk = {
 		title: "Vyhladavanie",
 		notFound: "Nic nenajdene",
 		notFoundOther: "Skúste vyhladať niečo iné",
+		notFoundResults: {
+			one: "Nenašli sa žiadne výsledky",
+			two: "Nemôžeme nájsť nič s týmto termínom",
+			three: "v tejto chvíli, skúste hľadať",
+			four: "niečo iné.",
+		},
 	},
 	categories: {
 		title: "Kategorie recenzií",
@@ -109,14 +116,25 @@ const sk = {
 			successTitle: "Úspech!",
 			successSubtitle: "Váš produkt sa podarilo uložiť.",
 		},
+		comming: {
+			title: "Pracujeme na tom!",
+			subtitle: "Funkcia je ešte vo vývoji.",
+		},
 	},
 	cta: {
 		joinUsTitle: "Ak chcete pridať produkt, musíte sa k nám prihlásiť.",
 		joinUsButton: "Pridajte sa k nám",
 	},
 	footer: {
-		about: "O nás",
-		contact: "Kontakt",
+		cta: {
+			titleHeading: "Poď s námi",
+			title: "Recenzie šité na mieru",
+			subtitle: "Prispôsob si svoje záujmy a buď informovaný",
+			button: "Klikni a objavuj",
+		},
+		support: "Podpora",
+		helpCenter: "Pomoc",
+		rules: "Pravidlá",
 		terms: "Podmienky používania",
 		policy: "Zásady ochrany osobných údajov",
 	},

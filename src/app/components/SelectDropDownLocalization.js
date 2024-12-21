@@ -20,8 +20,6 @@ export const SelectDropDownLocalization = () => {
 	const t = useI18n();
 	const [selected, setSelected] = useState(localizations.find((e) => e.code === locale));
 
-	console.log(locale);
-
 	return (
 		<Listbox value={selected} onChange={setSelected}>
 			<div className="relative ">

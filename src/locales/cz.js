@@ -8,6 +8,7 @@ const cz = {
 	uploadImg: "Nahrát obrázek",
 	submit: "Odeslat",
 	cancel: "Zrušit",
+	or: "nebo",
 	err: {
 		invalid: "Formulář se nepodařilo odeslat.",
 	},
@@ -34,6 +35,12 @@ const cz = {
 		title: "Vyhledávání",
 		notFound: "Nic nenalezeno",
 		notFoundOther: "Zkuste vyhledat něco jiného",
+		notFoundResults: {
+			one: "Nebyly nalezeny žádné výsledky",
+			two: "Nemůžeme najít nic s tímto termínem",
+			three: "v tuto chvíli, zkuste hledat",
+			four: "něco jiného.",
+		},
 	},
 	categories: {
 		title: "Kategorie recenzí",
@@ -108,14 +115,25 @@ const cz = {
 			successTitle: "Úspěch!",
 			successSubtitle: "Váš produkt byl uložen.",
 		},
+		comming: {
+			title: "Pracujeme na tom!",
+			subtitle: "Tato funkce je stále ve vývoji.",
+		},
 	},
 	cta: {
 		joinUsTitle: "Pokud chcete přidat produkt, musíte se k nám přihlásit.",
 		joinUsButton: "Přidejte se k nám",
 	},
 	footer: {
-		about: "O nás",
-		contact: "Kontakt",
+		cta: {
+			titleHeading: "Pojď s námi",
+			title: "Recenze šité na míru",
+			subtitle: "Přizpůsob si své zájmy a buď informovaný",
+			button: "Klikni a objevuj",
+		},
+		support: "Podpora",
+		helpCenter: "Pomoc",
+		rules: "Pravidla",
 		terms: "Podmínky používání",
 		policy: "Zásady ochrany osobních údajů",
 	},

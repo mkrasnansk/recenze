@@ -8,7 +8,9 @@ import { ModalAdding } from "./home/create/ModalAdding";
 import { useDispatch } from "react-redux";
 import { handleOpenModal, handleTemplateModal } from "@/store/features/modal/modalSlice";
 import { signIn, useSession } from "next-auth/react";
+import { useI18n } from "@/locales/client";
 export const EmptyReviewsList = () => {
+	const t = useI18n();
 	const dispatch = useDispatch();
 	const { data: session, status } = useSession();
 
@@ -32,7 +34,7 @@ export const EmptyReviewsList = () => {
 			<div className="flex justify-center">
 				<ExclamationTriangleIcon className="size-8 text-amber-900" />
 			</div>
-			<h2 className="font-semibold text-amber-950">No results found</h2>
+			<h2 className="font-semibold text-amber-950">{t("search.notFoundResults.one")}</h2>
 			<div className="flex flex-col justify-center items-center text-sm/3 text-amber-900 ">
 				<motion.div
 					initial={{ opacity: 0 }}
@@ -42,7 +44,7 @@ export const EmptyReviewsList = () => {
 					key={"first"}
 					className=" border-b border-amber-300 p-2 "
 				>
-					We can’t find anything with that term
+					{t("search.notFoundResults.two")}
 				</motion.div>{" "}
 				<motion.div
 					initial={{ opacity: 0 }}
@@ -52,7 +54,7 @@ export const EmptyReviewsList = () => {
 					key={"second"}
 					className="  border-b border-amber-300 p-2 "
 				>
-					at the moment, try searching
+					{t("search.notFoundResults.three")}
 				</motion.div>
 				<motion.div
 					initial={{ opacity: 0 }}
@@ -62,7 +64,7 @@ export const EmptyReviewsList = () => {
 					key={"third"}
 					className="  p-2 "
 				>
-					something else.
+					{t("search.notFoundResults.four")}
 				</motion.div>
 				<motion.div
 					initial={{ opacity: 0 }}
@@ -72,7 +74,7 @@ export const EmptyReviewsList = () => {
 					key={"fourth"}
 					className="text-md font-semibold text-amber-950 p-4  uppercase"
 				>
-					or
+					{t("or")}
 				</motion.div>
 				<motion.div
 					initial={{ opacity: 0 }}
@@ -87,7 +89,7 @@ export const EmptyReviewsList = () => {
 						className="flex-none rounded-md bg-amber-950 px-3.5 py-2.5 text-sm font-semibold text-amber-100 shadow-sm hover:text-amber-200 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"
 						onClick={openAddProduct}
 					>
-						Add new product
+						{t("create.add")}
 					</Button>
 				</motion.div>
 			</div>

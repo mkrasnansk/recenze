@@ -10,8 +10,10 @@ import { ThreeSquares } from "../ThreeSquares";
 import { Container } from "./Container";
 import { PlusGrid, PlusGridItem, PlusGridRow } from "./PlusGrid";
 import { Fragment } from "react";
+import { useI18n } from "@/locales/client";
 
 function CallToAction() {
+	const t = useI18n();
 	const dispatch = useDispatch();
 
 	const handleNotification = () => {
@@ -22,20 +24,18 @@ function CallToAction() {
 	return (
 		<div className="relative pb-16 pt-20 text-center sm:py-24">
 			<hgroup>
-				<Subheading>Poď s nami</Subheading>
+				<Subheading>{t("footer.cta.titleHeading")}</Subheading>
 				<div className="mt-6 text-3xl font-medium tracking-tight text-amber-950 sm:text-5xl">
-					Recenzie šité na mieru
-					<br />
-					priamo pre teba.
+					{t("footer.cta.title")}
 				</div>
 			</hgroup>
-			<p className="mx-auto mt-6 max-w-xs text-sm/6 text-amber-800">Prispôsob si svoje záujmy a buď informovaný</p>
+			<p className="mx-auto mt-6 max-w-xs text-sm/6 text-amber-800">{t("footer.cta.subtitle")}</p>
 			<div className="mt-6">
 				<Button
 					onClick={handleNotification}
 					className="flex-none rounded-md bg-amber-950 px-3.5 py-2.5 text-sm font-semibold text-amber-100 shadow-sm hover:text-amber-200 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"
 				>
-					Klikni a objavuj
+					{t("footer.cta.button")}
 				</Button>
 			</div>
 		</div>
@@ -59,20 +59,21 @@ function SitemapLink(props) {
 }
 
 function Sitemap() {
+	const t = useI18n();
 	return (
 		<div className="flex  w-full justify-end gap-10 p-2">
 			<div>
-				<SitemapHeading>Support</SitemapHeading>
+				<SitemapHeading>{t("footer.support")}</SitemapHeading>
 				<SitemapLinks>
-					<SitemapLink href="#">Help center</SitemapLink>
+					<SitemapLink href="#">{t("footer.helpCenter")}</SitemapLink>
 					{/* <SitemapLink href="#">Community</SitemapLink> */}
 				</SitemapLinks>
 			</div>
 			<div>
-				<SitemapHeading>Company</SitemapHeading>
+				<SitemapHeading>{t("footer.rules")}</SitemapHeading>
 				<SitemapLinks>
-					<SitemapLink href="#">Terms of service</SitemapLink>
-					<SitemapLink href="#">Privacy policy</SitemapLink>
+					<SitemapLink href="#">{t("footer.terms")}</SitemapLink>
+					<SitemapLink href="#">{t("footer.policy")}</SitemapLink>
 				</SitemapLinks>
 			</div>
 		</div>
@@ -173,7 +174,7 @@ export function Footer() {
 							</div>
 							<div className="flex">
 								<PlusGridItem className="flex items-center gap-8 py-3">
-									<SocialLinks />
+									{/* <SocialLinks /> */}
 								</PlusGridItem>
 							</div>
 						</PlusGridRow>
