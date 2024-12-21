@@ -7,10 +7,12 @@ import { Gradient } from "../Gradient";
 import { NotificationSoon } from "../NotificationSoon";
 import { Subheading } from "../Text";
 import { ThreeSquares } from "../ThreeSquares";
-import { Container } from "./Container";
-import { PlusGrid, PlusGridItem, PlusGridRow } from "./PlusGrid";
+import { Container } from "../layout/Container";
+import { PlusGrid, PlusGridItem, PlusGridRow } from "../layout/PlusGrid";
 import { Fragment } from "react";
 import { useI18n } from "@/locales/client";
+import { handleOpenModal, handleTemplateModal } from "@/store/features/modal/modalSlice";
+import { HelpCenterModal } from "./modals/HelpCenterModal";
 
 function CallToAction() {
 	const t = useI18n();
@@ -60,13 +62,25 @@ function SitemapLink(props) {
 
 function Sitemap() {
 	const t = useI18n();
+	const dispatch = useDispatch();
+
+	const handleHelpModal = () => {
+		dispatch(handleTemplateModal(() => <HelpCenterModal />));
+		dispatch(handleOpenModal(true));
+	};
+
 	return (
 		<div className="flex  w-full justify-end gap-10 p-2">
 			<div>
 				<SitemapHeading>{t("footer.support")}</SitemapHeading>
 				<SitemapLinks>
-					<SitemapLink href="#">{t("footer.helpCenter")}</SitemapLink>
-					{/* <SitemapLink href="#">Community</SitemapLink> */}
+					<Button
+						onClick={handleHelpModal}
+						className="font-medium text-amber-950 data-[hover]:text-amber-950/90"
+						type="button"
+					>
+						{t("footer.helpCenter")}
+					</Button>
 				</SitemapLinks>
 			</div>
 			<div>
@@ -173,9 +187,7 @@ export function Footer() {
 								</PlusGridItem>
 							</div>
 							<div className="flex">
-								<PlusGridItem className="flex items-center gap-8 py-3">
-									{/* <SocialLinks /> */}
-								</PlusGridItem>
+								<PlusGridItem className="flex items-center gap-8 py-3">{/* <SocialLinks /> */}</PlusGridItem>
 							</div>
 						</PlusGridRow>
 					</PlusGrid>
