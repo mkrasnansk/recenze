@@ -2,6 +2,7 @@ const sk = {
 	cz: "Česky",
 	sk: "Slovensky",
 	en: "Anglicky",
+	us: "Anglicky",
 	login: "Prihlásiť sa",
 	logOut: "Odhlásiť sa",
 	uploadImg: "Nahrať obrázok",

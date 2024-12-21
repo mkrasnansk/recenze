@@ -14,6 +14,7 @@ import { useCallback, useEffect } from "react";
 import { signIn, signOut, useSession } from "next-auth/react";
 import { useI18n } from "@/locales/client";
 import { ArrowLeftEndOnRectangleIcon, ArrowLeftStartOnRectangleIcon } from "@heroicons/react/24/outline";
+import { SelectDropDown } from "../SelectDropDown";
 
 const links = [
 	// { href: "/pricing", label: "Pricing" },
@@ -56,7 +57,8 @@ const DesktopNav = () => {
 	const handleLogOut = () => signOut();
 
 	return (
-		<nav className="relative hidden lg:flex">
+		<nav className="relative hidden lg:flex items-center">
+			<SelectDropDown />
 			{status === "authenticated" && <DesktopNavLink href="/profile" label={t("logOut")} cb={handleLogOut} />}
 			{status === "unauthenticated" && <DesktopNavLink href="/login" label={t("login")} cb={handleLogIn} />}
 		</nav>
@@ -139,8 +141,7 @@ function MobileNav() {
 export function Navbar({ banner }) {
 	const { data: session, status } = useSession();
 
-	useCallback(() => {
-	}, [status]);
+	useCallback(() => {}, [status]);
 
 	return (
 		<Disclosure>

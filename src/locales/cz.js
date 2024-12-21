@@ -2,6 +2,7 @@ const cz = {
   cz: "Česky",
   sk: "Slovensky",
   en: "Anglicky",
+	us: "Anglicky",
   uploadImg: "Nahrat obrazek",
   submit: "Odoslat",
   topbar: {

@@ -2,6 +2,7 @@ const en = {
   cz: "Czech",
   sk: "Slovak",
   en: "English",
+	us: "English",
   uploadImg: "Upload image",
   submit: "Submit",
   topbar: {
