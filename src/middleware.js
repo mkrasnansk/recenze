@@ -1,7 +1,7 @@
 import { createI18nMiddleware } from "next-international/middleware";
 
 const intlMiddleware = createI18nMiddleware({
-  locales: ["en", "sk", "cz"],
+  locales: ["us", "sk", "cz"],
   defaultLocale: "sk",
   urlMappingStrategy: "rewrite",
 });

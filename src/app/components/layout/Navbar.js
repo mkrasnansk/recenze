@@ -1,20 +1,19 @@
 "use client";
 
+import { useI18n } from "@/locales/client";
 import { handleOpenNotification, handleTemplateNotification } from "@/store/features/notification/notificationSlice";
-import { handleSetCallbackOverlay, toggleVisible } from "@/store/features/overlay/overlaySlice";
 import { Button, Disclosure, DisclosureButton, DisclosurePanel } from "@headlessui/react";
+import { ArrowLeftEndOnRectangleIcon, ArrowLeftStartOnRectangleIcon } from "@heroicons/react/24/outline";
 import { Bars2Icon } from "@heroicons/react/24/solid";
 import { motion } from "framer-motion";
+import { signIn, signOut, useSession } from "next-auth/react";
 import Link from "next/link";
+import { useCallback } from "react";
 import { useDispatch } from "react-redux";
 import { NotificationSoon } from "../NotificationSoon";
+import { SelectDropDownLocalization } from "../SelectDropDownLocalization";
 import { ThreeSquares } from "../ThreeSquares";
 import { PlusGrid, PlusGridItem, PlusGridRow } from "./PlusGrid";
-import { useCallback, useEffect } from "react";
-import { signIn, signOut, useSession } from "next-auth/react";
-import { useI18n } from "@/locales/client";
-import { ArrowLeftEndOnRectangleIcon, ArrowLeftStartOnRectangleIcon } from "@heroicons/react/24/outline";
-import { SelectDropDown } from "../SelectDropDown";
 
 const links = [
 	// { href: "/pricing", label: "Pricing" },
@@ -58,7 +57,7 @@ const DesktopNav = () => {
 
 	return (
 		<nav className="relative hidden lg:flex items-center">
-			<SelectDropDown />
+			<SelectDropDownLocalization />
 			{status === "authenticated" && <DesktopNavLink href="/profile" label={t("logOut")} cb={handleLogOut} />}
 			{status === "unauthenticated" && <DesktopNavLink href="/login" label={t("login")} cb={handleLogIn} />}
 		</nav>
