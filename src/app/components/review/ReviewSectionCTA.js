@@ -1,15 +1,15 @@
-import React from "react";
-import { NotificationSoon } from "../NotificationSoon";
-import { ArrowLongRightIcon } from "@heroicons/react/24/outline";
-import { useDispatch } from "react-redux";
-import { handleOpenNotification, handleTemplateNotification } from "@/store/features/notification/notificationSlice";
 import { Button } from "@headlessui/react";
-import { signIn } from "next-auth/react";
+import { ArrowLongRightIcon } from "@heroicons/react/24/outline";
+import { signIn, useSession } from "next-auth/react";
 
 export const ReviewSectionCTA = () => {
-	const dispatch = useDispatch();
+	const { data: session, status } = useSession();
 
 	const handleLogIn = () => signIn();
+
+	if (!!session) {
+		return;
+	}
 
 	return (
 		<div>
