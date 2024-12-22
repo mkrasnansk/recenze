@@ -571,7 +571,7 @@ export const ModalAdding = () => {
 					</button>
 					<button
 						aria-label="btn"
-						className="flex gap-2 ps-6 rounded-md bg-amber-950 px-3.5 py-2.5 text-sm font-semibold text-amber-100 shadow-sm hover:text-amber-200 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"
+						className="flex gap-2 ps-6 rounded-md bg-amber-950 px-3.5 py-2.5 text-sm font-semibold text-amber-100 shadow-sm hover:text-amber-100/90 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"
 						name="submit"
 						type="submit"
 						value="button"

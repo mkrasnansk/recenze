@@ -1,14 +1,28 @@
+import { getToken } from "next-auth/jwt";
+import { getSession } from "next-auth/react";
 import { createI18nMiddleware } from "next-international/middleware";
+import { NextResponse } from "next/server";
 
 const intlMiddleware = createI18nMiddleware({
-  locales: ["us", "sk", "cz"],
-  defaultLocale: "sk",
-  urlMappingStrategy: "rewrite",
+	locales: ["us", "sk", "cz"],
+	defaultLocale: "sk",
+	urlMappingStrategy: "rewrite",
 });
 
-export function middleware(request) {
-  return intlMiddleware(request);
+export async function middleware(request) {
+	const token = await getToken({
+		req: request,
+		secret: process.env.NEXTAUTH_SECRET,
+	});
+
+	if (request.url.includes("admin")) {
+		if (!token || token.email !== "miso.krasnansky@gmail.com") {
+			return NextResponse.next();
+		}
+	}
+
+	return intlMiddleware(request);
 }
 export const config = {
-  matcher: ["/((?!api|static|.*\\..*|_next|favicon.ico|robots.txt).*)"],
+	matcher: ["/((?!api|static|.*\\..*|_next|favicon.ico|robots.txt).*)"],
 };

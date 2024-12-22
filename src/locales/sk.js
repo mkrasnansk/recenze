@@ -138,6 +138,17 @@ const sk = {
 		terms: "Podmienky používania",
 		policy: "Zásady ochrany osobných údajov",
 	},
+	help: {
+		addformTitle: "Pomoc",
+		subtitle: "Napíšte nám svoj problém a my sa vám pokúsime pomôcť.",
+		subject: "Predmet",
+		message: "Správa",
+		messageHelpText: "Napíšte nám svoj problém alebo otázku.",
+	},
+	admin: {
+		title: "Administrácia",
+		helpAdmin: "Help admin",
+	},
 };
 
 export default sk;

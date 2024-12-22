@@ -13,6 +13,7 @@ import { Fragment } from "react";
 import { useI18n } from "@/locales/client";
 import { handleOpenModal, handleTemplateModal } from "@/store/features/modal/modalSlice";
 import { HelpCenterModal } from "./modals/HelpCenterModal";
+import { useSession } from "next-auth/react";
 
 function CallToAction() {
 	const t = useI18n();
@@ -63,9 +64,16 @@ function SitemapLink(props) {
 function Sitemap() {
 	const t = useI18n();
 	const dispatch = useDispatch();
+	const { data: session, status } = useSession();
 
 	const handleHelpModal = () => {
-		dispatch(handleTemplateModal(() => <HelpCenterModal />));
+		dispatch(
+			handleTemplateModal(() => (
+				<div className="md:w-[666px]">
+					<HelpCenterModal />
+				</div>
+			))
+		);
 		dispatch(handleOpenModal(true));
 	};
 
@@ -81,6 +89,9 @@ function Sitemap() {
 					>
 						{t("footer.helpCenter")}
 					</Button>
+					{session?.user?.email === "miso.krasnansky@gmail.com" && (
+						<SitemapLink href="/admin/help">{t("admin.helpAdmin")}</SitemapLink>
+					)}
 				</SitemapLinks>
 			</div>
 			<div>
