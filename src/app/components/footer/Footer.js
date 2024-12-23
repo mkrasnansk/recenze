@@ -97,8 +97,8 @@ function Sitemap() {
 			<div>
 				<SitemapHeading>{t("footer.rules")}</SitemapHeading>
 				<SitemapLinks>
-					<SitemapLink href="#">{t("footer.terms")}</SitemapLink>
-					<SitemapLink href="#">{t("footer.policy")}</SitemapLink>
+					<SitemapLink href="/terms">{t("footer.terms")}</SitemapLink>
+					<SitemapLink href="/policy">{t("footer.policy")}</SitemapLink>
 				</SitemapLinks>
 			</div>
 		</div>

@@ -138,6 +138,102 @@ const en = {
 		terms: "Terms of Use",
 		policy: "Privacy Policy",
 	},
+	help: {
+		addformTitle: "Help",
+		subtitle: "Write us your problem and we will try to help you.",
+		subject: "Subject",
+		message: "Message",
+		messageHelpText: "Write us your problem or question.",
+	},
+	admin: {
+		title: "Administration",
+		helpAdmin: "Help admin",
+	},
+	rules: {
+		title: "Rules",
+		policy: {
+			title: "Privacy Policy",
+			sections: {
+				section1: {
+					title: "1. Introduction",
+					text: "Protecting your personal data is very important to us. This document explains how we process, store, and protect your personal data when using our website recenze.sk.",
+				},
+				section2: {
+					title: "2. What data we collect",
+					text: "Information you provide to us: name, email address, and comments. This data is collected solely for the purpose of improving user experience and communication. Opinions on third parties: User-submitted information in the form of reviews and ratings are their own opinions and are not considered personal data.",
+				},
+				section3: {
+					title: "3. How we use your data",
+					text: "We use your data for the following purposes: Responding to your questions, comments, or requests. Publishing comments and reviews you have provided.",
+				},
+				section4: {
+					title: "4. Data sharing",
+					text: "We do not share your personal data with third parties unless it is necessary to provide our services or required by law. We may share data with: Relevant authorities in case of legal requirements.",
+				},
+				section5: {
+					title: "5. Protecting your data",
+					text: "We use technical and organizational measures to protect your personal data from loss, misuse, and unauthorized access. This includes: Restricted access to data only for authorized persons. Regular security checks.",
+				},
+				section6: {
+					title: "6. Your rights",
+					text: "In relation to your personal data, you have the following rights: Right to access data. Right to correct inaccurate or incomplete data. Right to delete data (right to be forgotten). Right to restrict data processing. Right to object to data processing. If you wish to exercise your rights, contact us at info@recenze.sk.",
+				},
+				section7: {
+					title: "7. Cookies",
+					text: "This site does not use cookies to collect or store user data.",
+				},
+				section8: {
+					title: "8. Changes to the privacy policy",
+					text: "We may update this policy periodically. If we make changes, we will announce it on our site. We recommend regularly checking this section to stay informed about any changes.",
+				},
+				section9: {
+					title: "9. Contact information",
+					text: "If you have any questions or concerns regarding privacy, contact us: Email: support@recenze.sk © 2024 Recenze.sk. All rights reserved.",
+				},
+			},
+		},
+		terms: {
+			title: "Terms and Conditions",
+			sections: {
+				section1: {
+					title: "1. Introduction",
+					text: "Welcome to recenze.sk. These terms and conditions (hereinafter referred to as 'terms') govern the use of our website and all services we offer. By using this website, you agree to these terms. If you do not agree with the terms, please do not use the website.",
+				},
+				section2: {
+					title: "2. Provided Services",
+					text: "The website recenze.sk provides users with information, reviews, and ratings of products and services. The aim is to facilitate customer decision-making when choosing suitable products. The information on the website is intended solely for informational purposes. The operator does not guarantee the accuracy, timeliness, or completeness of the content.",
+				},
+				section3: {
+					title: "3. User Rights and Obligations",
+					text: "Each user is obliged to: Use the website in accordance with the laws of the Slovak Republic. Not to spread false, offensive, or illegal information through the website. Respect the intellectual property of the operator and third parties. The user must not: Insert content that violates the rights of third parties. Use the website content for commercial purposes without the prior consent of the operator.",
+				},
+				section4: {
+					title: "4. Website Content",
+					text: "All texts, images, videos, and other materials available on the website are protected by copyright. Any copying, modification, or distribution of the content is prohibited without the express consent of the operator.",
+				},
+				section5: {
+					title: "5. Personal Data Protection",
+					text: "The operator processes personal data in accordance with the GDPR regulation and other legal regulations of the Slovak Republic. More information on the processing of personal data is available in the Privacy Policy document.",
+				},
+				section6: {
+					title: "6. Limitation of Liability",
+					text: "The operator is not responsible for: Any damages caused by using the website. The accuracy or completeness of published reviews. The content of external websites to which it refers.",
+				},
+				section7: {
+					title: "7. Changes to the Terms",
+					text: "The operator reserves the right to change these terms at any time. Users will be informed of changes via a notice on the website. Continuing to use the website after changes to the terms means their acceptance.",
+				},
+				section8: {
+					title: "8. Contact Information",
+					text: "If you have any questions or comments, contact us: Email: support@recenze.sk",
+				},
+				section9: {
+					title: "9. Governing Law",
+					text: "These terms and conditions are governed by the laws of the Slovak Republic. All disputes arising from the use of this website will be resolved by the competent courts in the Slovak Republic. © 2024 Recenze.sk. All rights reserved.",
+				},
+			},
+		},
+	},
 };
 
 export default en;

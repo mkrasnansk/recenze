@@ -1,3 +1,5 @@
+import { rule } from "postcss";
+
 const cz = {
 	cz: "Čeština",
 	sk: "Slovenština",
@@ -136,6 +138,102 @@ const cz = {
 		rules: "Pravidla",
 		terms: "Podmínky používání",
 		policy: "Zásady ochrany osobních údajů",
+	},
+	help: {
+		addformTitle: "Pomoc",
+		subtitle: "Napíšte nám svůj problém a my se vám pokusíme pomoci.",
+		subject: "Předmět",
+		message: "Zpráva",
+		messageHelpText: "Napíšte nám svůj problém nebo otázku.",
+	},
+	admin: {
+		title: "Administrace",
+		helpAdmin: "Pomoc administrátorovi",
+	},
+	rules: {
+		title: "Pravidla",
+		policy: {
+			title: "Zásady ochrany osobních údajů",
+			sections: {
+				section1: {
+					title: "1. Úvod",
+					text: "Ochrana vašich osobních údajů je pro nás velmi důležitá. Tento dokument vysvětluje, jakým způsobem zpracováváme, uchováváme a chráníme vaše osobní údaje při používání naší webové stránky recenze.sk.",
+				},
+				section2: {
+					title: "2. Jaké údaje shromažďujeme",
+					text: "Informace, které nám poskytnete: jméno, e-mailová adresa a komentáře. Tyto údaje jsou shromažďovány výlučně za účelem zlepšení uživatelského zážitku a komunikace. Názory na třetí strany: Uživateli zadané informace ve formě recenzí a hodnocení jsou jejich vlastní názory a nejsou považovány za osobní údaje.",
+				},
+				section3: {
+					title: "3. Jak používáme vaše údaje",
+					text: "Vaše údaje využíváme k následujícím účelům: Odpovědi na vaše otázky, připomínky nebo požadavky. Publikování komentářů a recenzí, které jste nám poskytli.",
+				},
+				section4: {
+					title: "4. Sdílení údajů",
+					text: "Vaše osobní údaje nesdílíme s třetími stranami, pokud to není nezbytné pro poskytování našich služeb nebo pokud to vyžadují právní předpisy. Můžeme sdílet údaje s: Příslušnými orgány v případě zákonných požadavků.",
+				},
+				section5: {
+					title: "5. Ochrana vašich údajů",
+					text: "Používáme technická a organizační opatření k ochraně vašich osobních údajů před ztrátou, zneužitím a neoprávněným přístupem. Patří sem: Omezený přístup k údajům pouze pro oprávněné osoby. Pravidelné kontroly bezpečnostních opatření.",
+				},
+				section6: {
+					title: "6. Vaše práva",
+					text: "V souvislosti s vašimi osobními údaji máte následující práva: Právo na přístup k údajům. Právo na opravu nepřesných nebo neúplných údajů. Právo na vymazání údajů (právo být zapomenut). Právo omezit zpracování údajů. Právo namítat proti zpracování údajů. Pokud chcete uplatnit svá práva, kontaktujte nás na info@recenze.sk.",
+				},
+				section7: {
+					title: "7. Soubory cookie",
+					text: "Tato stránka nepoužívá soubory cookie ke shromažďování nebo ukládání údajů o uživatelích.",
+				},
+				section8: {
+					title: "8. Změny v zásadách ochrany osobních údajů",
+					text: "Tyto zásady můžeme průběžně aktualizovat. Pokud provedeme změny, oznámíme to na naší stránce. Doporučujeme pravidelně kontrolovat tuto sekci, abyste byli informováni o případných změnách.",
+				},
+				section9: {
+					title: "9. Kontaktní informace",
+					text: "Pokud máte otázky nebo obavy týkající se ochrany osobních údajů, kontaktujte nás: E-mail: support@recenze.sk © 2024 Recenze.sk. Všechna práva vyhrazena.",
+				},
+			},
+		},
+		terms: {
+			title: "Obchodní podmínky",
+			sections: {
+				section1: {
+					title: "1. Úvod",
+					text: "Vítejte na stránce recenze.sk. Tyto obchodní podmínky (dále jen `podmínky`) upravují používání naší stránky a všech služeb, které nabízíme. Používáním této stránky souhlasíte s těmito podmínkami. Pokud s podmínkami nesouhlasíte, prosíme vás, abyste stránku nepoužívali.",
+				},
+				section2: {
+					title: "2. Poskytované služby",
+					text: "Stránka recenze.sk poskytuje uživatelům informace, recenze a hodnocení produktů a služeb. Cílem je usnadnit rozhodování zákazníků při výběru vhodných produktů. Informace na stránce jsou určeny výhradně pro informační účely. Provozovatel nezaručuje správnost, aktuálnost ani úplnost obsahu.",
+				},
+				section3: {
+					title: "3. Práva a povinnosti uživatele",
+					text: "Každý uživatel je povinen: Používat stránku v souladu s právními předpisy České republiky. Nešířit nepravdivé, urážlivé nebo nezákonné informace prostřednictvím stránky. Respektovat duševní vlastnictví provozovatele a třetích stran. Uživatel nesmí: Vkládat obsah, který porušuje práva třetích stran. Využívat obsah stránky pro komerční účely bez předchozího souhlasu provozovatele.",
+				},
+				section4: {
+					title: "4. Obsah stránky",
+					text: "Všechny texty, obrázky, videa a jiné materiály dostupné na stránce jsou chráněny autorským právem. Jakékoliv kopírování, úpravy nebo šíření obsahu jsou zakázány bez výslovného souhlasu provozovatele.",
+				},
+				section5: {
+					title: "5. Ochrana osobních údajů",
+					text: "Provozovatel zpracovává osobní údaje v souladu s nařízením GDPR a dalšími právními předpisy České republiky. Bližší informace o zpracování osobních údajů jsou dostupné v dokumentu Zásady ochrany osobních údajů.",
+				},
+				section6: {
+					title: "6. Omezení odpovědnosti",
+					text: "Provozovatel nenese odpovědnost za: Jakékoliv škody způsobené používáním stránky. Správnost nebo úplnost zveřejněných recenzí. Obsah externích stránek, na které odkazuje.",
+				},
+				section7: {
+					title: "7. Změny podmínek",
+					text: "Provozovatel si vyhrazuje právo kdykoliv změnit tyto podmínky. O změnách bude uživatel informován prostřednictvím oznámení na stránce. Pokračování v používání stránky po změně podmínek znamená jejich akceptaci.",
+				},
+				section8: {
+					title: "8. Kontaktní informace",
+					text: "Pokud máte jakékoliv otázky nebo připomínky, kontaktujte nás: E-mail: support@recenze.sk",
+				},
+				section9: {
+					title: "9. Rozhodné právo",
+					text: "Tyto obchodní podmínky se řídí právními předpisy České republiky. Všechny spory vzniklé z používání této stránky budou řešeny příslušnými soudy v České republice. © 2024 Recenze.sk. Všechna práva vyhrazena.",
+				},
+			},
+		},
 	},
 };
 
