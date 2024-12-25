@@ -9,6 +9,10 @@ const sk = {
 	submit: "Odoslať",
 	cancel: "Zrušiť",
 	or: "alebo",
+	bread: {
+		"/competition/preregistration": "Pred registrácia",
+		"/competition": "Súťaže",
+	},
 	err: {
 		invalid: "Formulár sa nepodarilo odoslať.",
 	},

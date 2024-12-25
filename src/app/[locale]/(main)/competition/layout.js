@@ -1,0 +1,21 @@
+"use client";
+
+import { Gradient } from "@/app/components/Gradient";
+import { BackButton } from "@/app/components/layout/BackButton";
+import { TiniTopBar } from "@/app/components/layout/TiniTopBar";
+
+const layout = ({ children }) => {
+	return (
+		<div className="text-gray-950 antialiased">
+			<div className="relative h-[200px] ">
+				<Gradient className="absolute inset-0 md:inset-2 bottom-0 rounded-b-3xl md:rounded-3xl ring-1 ring-inset ring-black/5 h-[200px]" />
+				<TiniTopBar />
+				<div className="absolute z-20 right-8 top-4">
+					<BackButton href="/" />
+				</div>
+			</div>
+			<div className="p-4">{children}</div>
+		</div>
+	);
+};
+export default layout;
