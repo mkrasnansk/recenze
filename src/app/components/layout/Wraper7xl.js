@@ -1,7 +1,7 @@
 export const Wraper7xl = ({ children }) => {
 	return (
-		<div className="flex justify-center ">
-			<div className="max-w-7xl flex-1 justify-start items-start ">{children}</div>
+		<div className="flex justify-center overflow-hidden ">
+			<div className="w-full lg:max-w-7xl lg:w-7xl flex justify-start items-start ">{children}</div>
 		</div>
 	);
 };

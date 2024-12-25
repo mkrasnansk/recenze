@@ -11,6 +11,10 @@ const cz = {
 	submit: "Odeslat",
 	cancel: "Zrušit",
 	or: "nebo",
+	bread: {
+		"/competition/preregistration": "Předregistrace",
+		"/competition": "Soutěže",
+	},
 	err: {
 		invalid: "Formulář se nepodařilo odeslat.",
 	},
@@ -25,7 +29,7 @@ const cz = {
 		ie: "tj.", // Nebo odstranit, pokud je redundantní
 	},
 	home: {
-		bannerText: "Soutěže o výlet se losují ze 100 nejaktivnějších recenzentů.",
+		bannerText: "Soutěže o zajímavé ceny.",
 		displaytitle: "Nepodléhejme emocím!",
 		searchPlaceholder: "Hledat recenzi",
 		search: "Hledat recenze!",

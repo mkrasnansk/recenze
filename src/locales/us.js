@@ -9,6 +9,10 @@ const en = {
 	submit: "Submit",
 	cancel: "Cancel",
 	or: "or",
+	bread: {
+		"/competition/preregistration": "Pre-registration",
+		"/competition": "Competitions",
+	},
 	err: {
 		invalid: "Failed to submit the form.",
 	},
@@ -23,7 +27,7 @@ const en = {
 		ie: "ie", // Needs context, potentially "i.e." or remove if redundant
 	},
 	home: {
-		bannerText: "Trip contests are drawn from the 100 most active reviewers.",
+		bannerText: "Competitions for interesting prizes.",
 		displaytitle: "Let's not succumb to emotions!",
 		searchPlaceholder: "Search review",
 		search: "Search reviews!",

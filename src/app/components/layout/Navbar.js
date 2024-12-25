@@ -143,31 +143,32 @@ export function Navbar({ banner }) {
 	useCallback(() => {}, [status]);
 
 	return (
-		<Disclosure>
-			{(panel) => {
-				return (
-					<>
-						<PlusGrid className="pt-12 sm:pt-16">
-							<PlusGridRow className="relative flex justify-between z-20">
-								<div className="relative flex gap-6">
-									<PlusGridItem className="py-3">
-										<Link href="/">
-											{/* <Logo className="h-9" /> */}
-											<div className="w-16 h-10">
-												<ThreeSquares vertical left size={"xs"} className="border-amber-800 text-amber-900 " />
-											</div>
-										</Link>
-									</PlusGridItem>
-									{banner && <div className="relative hidden items-center py-3 lg:flex">{banner}</div>}
-								</div>
-								<DesktopNav />
-								<MobileNavButton panel={panel} />
-							</PlusGridRow>
-						</PlusGrid>
+		<div className="overflow-hidden">
+			<Disclosure>
+				{(panel) => {
+					return (
+						<>
+							<PlusGrid className="pt-12 sm:pt-16">
+								<PlusGridRow className="relative flex justify-between z-20">
+									<div className="relative flex gap-6">
+										<PlusGridItem className="py-3">
+											<Link href="/">
+												{/* <Logo className="h-9" /> */}
+												<div className="w-16 h-10">
+													<ThreeSquares vertical left size={"xs"} className="border-amber-800 text-amber-900 " />
+												</div>
+											</Link>
+										</PlusGridItem>
+										{banner && <div className="relative hidden items-center py-3 lg:flex">{banner}</div>}
+									</div>
+									<DesktopNav />
+									<MobileNavButton panel={panel} />
+								</PlusGridRow>
+							</PlusGrid>
 
-						<MobileNav />
+							<MobileNav />
 
-						{/* <Disclosure.Button onClick={ () => {                        
+							{/* <Disclosure.Button onClick={ () => {                        
 							if (!open) {
 							  // On the first click, the panel is opened but the "open" prop's value is still false. Therefore the falsey verification
 							  // This will make so the panel close itself when we click it while open 
@@ -181,9 +182,10 @@ export function Navbar({ banner }) {
 						  <Disclosure.Panel>
 							{ item }
 						  </Disclosure.Panel> */}
-					</>
-				);
-			}}
-		</Disclosure>
+						</>
+					);
+				}}
+			</Disclosure>
+		</div>
 	);
 }

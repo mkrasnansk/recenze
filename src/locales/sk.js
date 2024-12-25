@@ -10,7 +10,7 @@ const sk = {
 	cancel: "Zrušiť",
 	or: "alebo",
 	bread: {
-		"/competition/preregistration": "Pred registrácia",
+		"/competition/preregistration": "Predregistrácia",
 		"/competition": "Súťaže",
 	},
 	err: {
@@ -27,7 +27,7 @@ const sk = {
 		ie: "ie",
 	},
 	home: {
-		bannerText: "Súťaže o výlet žrebuje sa zo 100 najviac aktívnych recenzentov.",
+		bannerText: "Súťaže o zaujímavé ceny.",
 		displaytitle: "Nepodliehajme emóciám!",
 		searchPlaceholder: "Hľadaj recenziu",
 		search: "Hľadať recenzie!",
