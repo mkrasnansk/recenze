@@ -159,7 +159,7 @@ export function Navbar({ banner }) {
 												</div>
 											</Link>
 										</PlusGridItem>
-										{banner && <div className="relative hidden items-center py-3 lg:flex">{banner}</div>}
+										{banner && <div className="relative  items-center py-3 flex">{banner}</div>}
 									</div>
 									<DesktopNav />
 									<MobileNavButton panel={panel} />

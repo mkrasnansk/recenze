@@ -28,6 +28,7 @@ const en = {
 		ie: "ie", // Needs context, potentially "i.e." or remove if redundant
 	},
 	home: {
+		smallText: "Competitions",
 		bannerText: "Competitions for interesting prizes.",
 		bannerSideText: "Join us and win!",
 		displaytitle: "Let's not succumb to emotions!",

@@ -88,7 +88,7 @@ export const Hero = () => {
 					banner={
 						<Link
 							href="/competition"
-							className="group -my-2 ml-6  items-center gap-2 rounded-full bg-amber-500/25 px-3 py-2 text-xs text-slate-900 ring-1 ring-black/[0.08] ring-inset hover:bg-amber-500/50 hover:ring-black/[0.13] sm:flex md:ml-8  min-[80rem]:flex"
+							className="group -my-2   items-center gap-2 rounded-full bg-amber-500/25 px-3 py-2 text-xs text-slate-900 ring-1 ring-black/[0.08] ring-inset hover:bg-amber-500/50 hover:ring-black/[0.13] flex md:ml-8 "
 						>
 							<svg className="size-4 fill-amber-500" viewBox="0 0 24 24">
 								<path
@@ -97,11 +97,12 @@ export const Hero = () => {
 									clip-rule="evenodd"
 								></path>
 							</svg>
-							<span className="font-semibold">{t("home.bannerText")}</span>
+							<span className="font-semibold sm:hidden">{t("home.smallText")}</span>
+							<span className="font-semibold hidden sm:block">{t("home.bannerText")}</span>
 							<svg width="2" height="2" aria-hidden="true" className="fill-slate-900">
 								<circle cx="1" cy="1" r="1"></circle>
 							</svg>
-							<span className="font-medium">
+							<span className=" hidden lg:block font-medium">
 								<span>{t("home.bannerSideText")}</span>
 							</span>
 							<svg

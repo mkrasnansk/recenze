@@ -59,7 +59,7 @@ export const PreRegistration = () => {
 
 	return (
 		<div className=" flex flex-col lg:flex-row gap-10">
-			<div className=" mt-24 min-w-1/2 max-w-1/2 w-1/2 ">
+			<div className=" lg:mt-24 min-w-1/2 max-w-1/2 lg:w-1/2 p-4 ">
 				<div className="">
 					<div className="pr-10 border-r border-amber-600  ">
 						<h1 className="text-3xl font-bold text-amber-900 mb-4">{t("preregistration.title")}</h1>
@@ -146,26 +146,24 @@ export const PreRegistration = () => {
 											/>
 										</div>
 									</fieldset>
-									<div className="mt-6 flex flex-col sm:flex-row items-center gap-x-4">
-										<button
-											aria-label="btn"
-											className="flex gap-2 px-6 rounded-md bg-amber-950  py-2.5 text-sm font-semibold text-amber-100 shadow-sm hover:text-amber-100/90 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"
-											name="submit"
-											type="submit"
-											value="button"
-											onClick={() => setSubmitLoadingSubmit(true)}
-										>
-											{t("form.registerButton")}
-										</button>
-										{submitLoadingSubmit && <StaticSizeSpinner size="w-4 h-4 border-2 " className="text-amber-950" />}
-									</div>
+									<button
+										aria-label="btn"
+										className="flex gap-2 px-6 rounded-md bg-amber-950  py-2.5 text-sm font-semibold text-amber-100 shadow-sm hover:text-amber-100/90 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"
+										name="submit"
+										type="submit"
+										value="button"
+										onClick={() => setSubmitLoadingSubmit(true)}
+									>
+										{t("form.registerButton")}
+									</button>
+									{submitLoadingSubmit && <StaticSizeSpinner size="w-4 h-4 border-2 " className="text-amber-950" />}
 								</div>
 							</div>
 						</form>
 					</div>
 				</div>
 			</div>
-			<div className="mt-20 max-w-1/2 w-1/2 sepia ">
+			<div className="mt-20 max-w-1/2 w-1/2 sepia hidden lg:block">
 				<img
 					alt="Ukážka pripravovaných súťaží"
 					src="https://media.istockphoto.com/id/1392411734/photo/wooden-block-cubes-with-arrows.jpg?s=612x612&w=0&k=20&c=ZaY924tmP1jIz6ykkoDKJdrCivzoBILDVySAw9F7EGE="

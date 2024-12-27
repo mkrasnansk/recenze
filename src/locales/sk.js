@@ -28,6 +28,7 @@ const sk = {
 		ie: "ie",
 	},
 	home: {
+		smallText: "Súťaže",
 		bannerText: "Súťaže o zaujímavé ceny.",
 		bannerSideText: "Zapoj sa a vyhraj.",
 		displaytitle: "Nepodliehajme emóciám!",

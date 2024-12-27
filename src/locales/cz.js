@@ -30,6 +30,7 @@ const cz = {
 		ie: "tj.", // Nebo odstranit, pokud je redundantní
 	},
 	home: {
+		smallText: "Soutěže",
 		bannerText: "Soutěže o zajímavé ceny.",
 		bannerSideText: "Zúčastněte se a vyhrajte.",
 		displaytitle: "Nepodléhejme emocím!",
