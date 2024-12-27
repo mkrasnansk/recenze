@@ -13,6 +13,7 @@ import { SuccessPreRegistered } from "../notifications/SuccessPreRegistered";
 import { StaticSizeSpinner } from "../SpinnerDefault";
 import { ValidateTextInput } from "../ValidateTextInput";
 import { validationPreRegistration } from "./assets/validations";
+import Link from "next/link";
 
 export const PreRegistration = () => {
 	const t = useI18n();
@@ -103,10 +104,10 @@ export const PreRegistration = () => {
 										</div>
 									</div>
 									<fieldset>
-										<h2 className="text-base/7 font-semibold ">
-											{t("form.termsTitle")}{" "}
+										<Link href="/competition/preregistration/policy" className=" text-base/7 font-semibold ">
+											<span className="underline hover:text-amber-800">{t("form.termsTitle")}</span>{" "}
 											<span className="text-xs uppercase font-thin">({t("create.required")})</span>
-										</h2>
+										</Link>
 										<div className="mt-2 space-y-6">
 											<Controller
 												control={control}

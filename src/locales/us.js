@@ -13,6 +13,7 @@ const en = {
 	bread: {
 		"/competition/preregistration": "Pre-registration",
 		"/competition": "Competitions",
+		"/competition/preregistration/policy": "Pre-registration policy",
 	},
 	err: {
 		invalid: "Failed to submit the form.",
@@ -154,7 +155,7 @@ const en = {
 	},
 	admin: {
 		title: "Administration",
-		helpAdmin: "Help admin",
+		helpAdmin: "Admin",
 	},
 	rules: {
 		title: "Rules",
@@ -255,6 +256,18 @@ const en = {
 		assurance:
 			"Pre-registration ensures that you will be among the first to learn about all the news and details of the competitions. Don't miss this opportunity and get ready for unforgettable experiences!",
 		closing: "We look forward to your participation and wish you the best of luck!",
+		policy: {
+			title: "Pre-registration Policy",
+			greeting: "Dear users,",
+			intro:
+				"Your email address will be stored in our database and used to send further information about the upcoming competition. We want to assure you that your personal data will be processed in accordance with applicable legal regulations and will be protected against unauthorized access.",
+			consent:
+				"By pre-registering, you agree that we will send you emails with information about the upcoming competition, news, and other important announcements. If you do not wish to receive these emails, you can unsubscribe at any time using the link in the email.",
+			contact:
+				"If you have any questions or comments regarding the processing of your personal data, please do not hesitate to contact us at: support@recenze.sk.",
+			closing: "Thank you for your trust and we look forward to your participation in our upcoming competition!",
+			signature: "Sincerely, The Recenze.sk Team",
+		},
 	},
 	competitionComming: {
 		preregistrationButton: "Pre-registration started",

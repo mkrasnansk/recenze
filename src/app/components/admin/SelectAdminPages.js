@@ -1,0 +1,65 @@
+"use client";
+
+import { cn } from "@/lib/utils";
+import { useI18n } from "@/locales/client";
+import { Listbox, ListboxButton, ListboxOption, ListboxOptions } from "@headlessui/react";
+import { ChevronDownIcon } from "@heroicons/react/24/outline";
+import { useRouter } from "next/navigation";
+import { useState } from "react";
+import { ButtonIcon } from "../ButtonIcon";
+
+const localizations = [
+	{ id: 1, name: "Help center", href: "/admin/help" },
+	{ id: 2, name: "Pred registracia", href: "/admin/preregistration" },
+];
+export const SelectAdminPages = () => {
+	const t = useI18n();
+	const [selected, setSelected] = useState(null);
+	const router = useRouter();
+
+	const handleChangePage = (href) => {
+		router.push(href);
+	};
+	return (
+		<div>
+			<Listbox value={selected} onChange={setSelected}>
+				<div className="relative ">
+					<ListboxButton className="border mb-2 cursor-pointer grid w-full  grid-cols-1 rounded-md bg-amber-100 py-1.5 pl-3 pr-2 text-left text-gray-950   sm:text-sm/6">
+						<span className="col-start-1 row-start-1 flex items-center gap-3 pr-6">
+							<div className="group-data-[selected]:font-semibold text-neutral-950">
+								{selected?.name ? selected?.name : "Vyber page"}
+							</div>
+						</span>
+						<ChevronDownIcon
+							aria-hidden="true"
+							className="col-start-1 row-start-1 size-5 self-center justify-self-end text-gray-500 sm:size-4"
+						/>
+					</ListboxButton>
+
+					<ListboxOptions
+						anchor="bottom"
+						transition
+						className={cn(
+							"w-[var(--button-width)] rounded-xl border border-white/5 bg-amber-900 p-1 [--anchor-gap:var(--spacing-1)] focus:outline-none",
+							"transition duration-100 ease-in data-[leave]:data-[closed]:opacity-0",
+							"mt-2"
+						)}
+					>
+						{localizations.map((loc) => (
+							<ListboxOption
+								key={loc.href}
+								value={loc}
+								className=" group relative rounded-lg cursor-default select-none py-2 pl-3 pr-9 text-neutral-100 data-[focus]:bg-amber-600/40 data-[focus]:text-white data-[focus]:outline-none"
+								onClick={() => handleChangePage(loc.href)}
+							>
+								<div className="flex items-center text-green-300 text-xs group-[&:not([data-selected])]:text-neutral-100">
+									<div className="group-data-[selected]:font-semibold text-neutral-100">{t(`${loc.name}`)}</div>
+								</div>
+							</ListboxOption>
+						))}
+					</ListboxOptions>
+				</div>
+			</Listbox>
+		</div>
+	);
+};

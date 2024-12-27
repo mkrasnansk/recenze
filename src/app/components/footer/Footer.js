@@ -90,7 +90,7 @@ function Sitemap() {
 						{t("footer.helpCenter")}
 					</Button>
 					{session?.user?.email === "miso.krasnansky@gmail.com" && (
-						<SitemapLink href="/admin/help">{t("admin.helpAdmin")}</SitemapLink>
+						<SitemapLink href="/admin">{t("admin.helpAdmin")}</SitemapLink>
 					)}
 				</SitemapLinks>
 			</div>

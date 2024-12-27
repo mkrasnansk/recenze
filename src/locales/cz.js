@@ -15,6 +15,7 @@ const cz = {
 	bread: {
 		"/competition/preregistration": "Předregistrace",
 		"/competition": "Soutěže",
+		"/competition/preregistration/policy": "Podmínky",
 	},
 	err: {
 		invalid: "Formulář se nepodařilo odeslat.",
@@ -155,7 +156,7 @@ const cz = {
 	},
 	admin: {
 		title: "Administrace",
-		helpAdmin: "Pomoc administrátorovi",
+		helpAdmin: "Admin",
 	},
 	rules: {
 		title: "Pravidla",
@@ -256,6 +257,18 @@ const cz = {
 		assurance:
 			"Predregistrácia vám zabezpečí, že budete medzi prvými, ktorí sa dozvedia o všetkých novinkách a detailoch súťaží. Nezmeškajte túto príležitosť a pripravte sa na nezabudnuteľné zážitky!",
 		closing: "Tešíme sa na vašu účasť a prajeme vám veľa šťastia!",
+		policy: {
+			title: "Podmienky Predregistrácie",
+			greeting: "Milí užívatelia,",
+			intro:
+				"Vaša e-mailová adresa bude uložená v našej databáze a bude použitá na zasielanie ďalších informácií o nadchádzajúcej súťaži. Chceme vás uistiť, že vaše osobné údaje budú spracovávané v súlade s platnými právnymi predpismi a budú chránené pred neoprávneným prístupom.",
+			consent:
+				"Predregistráciou súhlasíte s tým, že vám budeme zasielať e-maily s informáciami o nadchádzajúcej súťaži, novinkách a ďalších dôležitých oznámeniach. Ak si neželáte dostávať tieto e-maily, môžete sa kedykoľvek odhlásiť pomocou odkazu v e-maile.",
+			contact:
+				"Ak máte akékoľvek otázky alebo pripomienky týkajúce sa spracovania vašich osobných údajov, neváhajte nás kontaktovať na e-mailovej adrese: support@recenze.sk.",
+			closing: "Ďakujeme za vašu dôveru a tešíme sa na vašu účasť v našej nadchádzajúcej súťaži!",
+			signature: "S pozdravom, Tím Recenze.sk",
+		},
 	},
 	competitionComming: {
 		preregistrationButton: "Předregistrace spuštěna",

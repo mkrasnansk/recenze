@@ -24,9 +24,9 @@ export const SelectDropDownLocalization = () => {
 	return (
 		<Listbox value={selected} onChange={setSelected}>
 			<div className="relative ">
-				<ListboxButton className="grid w-full cursor-default grid-cols-1 rounded-md bg-transparent py-1.5 pl-3 pr-2 text-left text-gray-900   sm:text-sm/6">
+				<ListboxButton className="cursor-pointer grid w-full  grid-cols-1 rounded-md bg-transparent py-1.5 pl-3 pr-2 text-left text-gray-900   sm:text-sm/6">
 					<span className="col-start-1 row-start-1 flex items-center gap-3 pr-6">
-						<FlagIcon code={selected.code.toUpperCase()} size={20} />
+						<FlagIcon code={selected.code === "us" ? "GB" : selected.code.toUpperCase()} size={20} />
 						<span className="block truncate">{t(`${selected.code}`)}</span>
 					</span>
 					<ChevronDownIcon
@@ -39,7 +39,7 @@ export const SelectDropDownLocalization = () => {
 					anchor="bottom"
 					transition
 					className={cn(
-						"w-[var(--button-width)] rounded-xl border border-white/5 bg-white/5 p-1 [--anchor-gap:var(--spacing-1)] focus:outline-none",
+						"w-[var(--button-width)] rounded-xl border border-white/5 bg-amber-900/80 p-1 [--anchor-gap:var(--spacing-1)] focus:outline-none",
 						"transition duration-100 ease-in data-[leave]:data-[closed]:opacity-0"
 					)}
 				>
@@ -47,11 +47,11 @@ export const SelectDropDownLocalization = () => {
 						<ListboxOption
 							key={loc.code}
 							value={loc}
-							className=" group relative cursor-default select-none py-2 pl-3 pr-9 text-gray-900 data-[focus]:bg-amber-600/40 data-[focus]:text-white data-[focus]:outline-none"
+							className=" group relative rounded-lg cursor-default select-none py-2 pl-3 pr-9 text-neutral-100 data-[focus]:bg-amber-600/40 data-[focus]:text-white data-[focus]:outline-none"
 							onClick={() => changeLocale(loc.code)}
 						>
-							<div className="flex items-center text-green-600 text-xs group-[&:not([data-selected])]:text-gray-900">
-								<FlagIcon code={loc.code.toUpperCase()} size={16} />
+							<div className="flex items-center text-green-300 text-xs group-[&:not([data-selected])]:text-neutral-100">
+								<FlagIcon code={loc.code === "us" ? "GB" : loc.code.toUpperCase()} size={16} />
 								<div className="ml-3   font-normal group-data-[selected]:font-semibold">{t(`${loc.code}`)}</div>
 							</div>
 						</ListboxOption>
