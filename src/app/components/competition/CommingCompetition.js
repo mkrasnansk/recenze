@@ -1,9 +1,11 @@
 "use client";
+import { useI18n } from "@/locales/client";
 import { BookmarkIcon } from "@heroicons/react/20/solid";
 import { ArrowTrendingUpIcon, PencilIcon, PhotoIcon } from "@heroicons/react/24/outline";
 import { useRouter } from "next/navigation";
 
 export const CommingCompetition = () => {
+	const t = useI18n();
 	const router = useRouter();
 
 	const handlePreRegistration = () => {
@@ -21,7 +23,7 @@ export const CommingCompetition = () => {
 							onClick={() => handlePreRegistration()}
 						>
 							<BookmarkIcon aria-hidden="true" className="-ml-0.5 size-5 text-amber-400" />
-							Predregistracia spustena
+							{t("competitionComming.preregistrationButton")}
 						</button>
 						<button
 							type="button"
@@ -35,55 +37,54 @@ export const CommingCompetition = () => {
 			</div>
 
 			<div className=" flex flex-col lg:flex-row gap-10">
-				<div className="mt-20 ">
+				<div className=" hidden lg:block mt-20 ">
 					<img
 						alt="Ukážka pripravovaných súťaží"
 						src="https://images.unsplash.com/photo-1559136555-9303baea8ebd?ixlib=rb-4.0.3&ixid=MnwxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8&auto=format&fit=crop&crop=focalpoint&fp-x=.4&w=2560&h=3413&&q=60"
 						className=" rounded-2xl insets-y-0 bg-gray-50 object-cover"
 					/>
 				</div>
-				<div className=" mt-24 ">
-					<p className="text-base/7 font-semibold text-amber-600">Pripravované Súťaže</p>
+				<div className="p-4 mt-20 lg:mt-24 ">
+					<p className="text-base/7 font-semibold text-amber-600">{t("competitionComming.title")}</p>
 					<h1 className="mt-2 text-pretty text-4xl font-semibold tracking-tight text-gray-900 sm:text-5xl">
-						Milí užívatelia,
+						{t("competitionComming.greeting")}
 					</h1>
-					<p className="mt-6 text-xl/8 text-gray-700 text-pretty text-wrap">
-						Máme pre vás skvelé správy! V blízkej budúcnosti plánujeme množstvo vzrušujúcich súťaží, v ktorých budete
-						mať možnosť vyhrať úžasné ceny. Chceme vás motivovať k aktívnemu zapájaniu sa do našej komunity a odmeniť
-						vás za vašu vernosť a príspevky.
-					</p>
+					<p className="mt-6 text-xl/8 text-gray-700 text-pretty text-wrap">{t("competitionComming.intro")}</p>
 					<div className="mt-10 max-w-xl text-base/7 text-gray-700 lg:max-w-none">
-						<h2 className="mt-16 text-2xl font-bold tracking-tight text-gray-900">Čo môžete očakávať:</h2>
+						<h2 className="mt-16 text-2xl font-bold tracking-tight text-gray-900">
+							{t("competitionComming.expectationsTitle")}
+						</h2>
 
 						<ul role="list" className="mt-8 space-y-8 text-gray-600">
 							<li className="flex gap-3">
 								<PencilIcon aria-hidden="true" className="mt-1 size-5 flex-none text-amber-600" />
 								<span>
-									<strong className="font-semibold text-gray-900">Recenzné súťaže:</strong> Príležitosť zdieľať vaše
-									názory a vyhrať atraktívne ceny.
+									<strong className="font-semibold text-gray-900">
+										{t("competitionComming.expectations.0.title")}
+									</strong>{" "}
+									{t("competitionComming.expectations.0.description")}
 								</span>
 							</li>
 							<li className="flex  gap-3">
 								<ArrowTrendingUpIcon aria-hidden="true" className="mt-1 size-5 flex-none text-amber-600" />
 								<span>
-									<strong className="font-semibold text-gray-900">Hodnotiace súťaže:</strong> Vyjadrite svoj názor a
-									zapojte sa do zaujímavých diskusií.
+									<strong className="font-semibold text-gray-900">
+										{t("competitionComming.expectations.1.title")}
+									</strong>{" "}
+									{t("competitionComming.expectations.1.description")}
 								</span>
 							</li>
 							<li className="flex  gap-3">
 								<PhotoIcon aria-hidden="true" className="mt-1 size-5 flex-none text-amber-600" />
 								<span>
-									<strong className="font-semibold text-gray-900">Fotografické súťaže:</strong> Predveďte svoj talent a
-									inšpirujte ostatných.
+									<strong className="font-semibold text-gray-900">
+										{t("competitionComming.expectations.2.title")}
+									</strong>{" "}
+									{t("competitionComming.expectations.2.description")}
 								</span>
 							</li>
 						</ul>
-						<p className="mt-8">
-							Sledujte našu stránku aby ste nezmeškali žiadnu z našich pripravovaných súťaží. Tešíme sa na vašu účasť a
-							prajeme vám veľa šťastia!
-						</p>
-						<p className="mt-6">S pozdravom,</p>
-						<p className="">Tím Recenze.sk</p>
+						<p className="mt-8">{t("competitionComming.closing")}</p>
 					</div>
 				</div>
 			</div>

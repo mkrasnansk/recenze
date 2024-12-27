@@ -250,9 +250,35 @@ const en = {
 	preregistration: {
 		title: "Pre-registration",
 		greeting: "Dear user,",
-		intro: "We are excited that you are interested in our upcoming competitions! You can look forward to many exciting challenges and amazing prizes. Our community is full of enthusiastic and talented people, and we believe that you will be a part of it.",
-		assurance: "Pre-registration ensures that you will be among the first to learn about all the news and details of the competitions. Don't miss this opportunity and get ready for unforgettable experiences!",
+		intro:
+			"We are excited that you are interested in our upcoming competitions! You can look forward to many exciting challenges and amazing prizes. Our community is full of enthusiastic and talented people, and we believe that you will be a part of it.",
+		assurance:
+			"Pre-registration ensures that you will be among the first to learn about all the news and details of the competitions. Don't miss this opportunity and get ready for unforgettable experiences!",
 		closing: "We look forward to your participation and wish you the best of luck!",
+	},
+	competitionComming: {
+		preregistrationButton: "Pre-registration started",
+		title: "Upcoming Competitions",
+		greeting: "Dear users,",
+		intro:
+			"We have great news for you! In the near future, we are planning a number of exciting competitions where you will have the chance to win amazing prizes. We want to motivate you to actively participate in our community and reward you for your loyalty and contributions.",
+		expectationsTitle: "What you can expect:",
+		expectations: [
+			{
+				title: "Review Competitions",
+				description: "Write a review of your favorite product or service and get a chance to win valuable prizes.",
+			},
+			{
+				title: "Photography Competitions",
+				description: "Share your best photos of products and services with us and win great rewards.",
+			},
+			{
+				title: "Rating Competitions",
+				description: "Rate the reviews of other users and earn points that you can exchange for prizes.",
+			},
+		],
+		closing:
+			"Follow our website and social media so you don't miss any of our upcoming competitions. We look forward to your participation and wish you the best of luck! Sincerely, The Recenze.sk Team",
 	},
 };
 

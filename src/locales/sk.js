@@ -256,6 +256,30 @@ const sk = {
 			"Predregistrácia vám zabezpečí, že budete medzi prvými, ktorí sa dozvedia o všetkých novinkách a detailoch súťaží. Nezmeškajte túto príležitosť a pripravte sa na nezabudnuteľné zážitky!",
 		closing: "Tešíme sa na vašu účasť a prajeme vám veľa šťastia!",
 	},
+	competitionComming: {
+		preregistrationButton: "Predregistrácia spustená",
+		title: "Pripravované Súťaže",
+		greeting: "Milí užívatelia,",
+		intro:
+			"Máme pre vás skvelé správy! V blízkej budúcnosti plánujeme množstvo vzrušujúcich súťaží, v ktorých budete mať možnosť vyhrať úžasné ceny. Chceme vás motivovať k aktívnemu zapájaniu sa do našej komunity a odmeniť vás za vašu vernosť a príspevky.",
+		expectationsTitle: "Čo môžete očakávať:",
+		expectations: [
+			{
+				title: "Recenzné súťaže",
+				description: "Napíšte recenziu na váš obľúbený produkt alebo službu a získajte šancu vyhrať hodnotné ceny.",
+			},
+			{
+				title: "Fotografické súťaže",
+				description: "Podeľte sa s nami o vaše najlepšie fotografie produktov a služieb a vyhrajte skvelé odmeny.",
+			},
+			{
+				title: "Hodnotiace súťaže",
+				description: "Hodnoťte recenzie ostatných užívateľov a získajte body, ktoré môžete vymeniť za ceny.",
+			},
+		],
+		closing:
+			"Sledujte našu stránku a sociálne siete, aby ste nezmeškali žiadnu z našich pripravovaných súťaží. Tešíme sa na vašu účasť a prajeme vám veľa šťastia! S pozdravom, Tím Recenze.sk",
+	},
 };
 
 export default sk;

@@ -247,14 +247,39 @@ const cz = {
 		termsTitle: "Podmínky",
 		termsPolicy: "Přečetl jsem si a souhlasím s podmínkami",
 		registerButton: "Registrovat",
-
 	},
 	preregistration: {
 		title: "Predregistrácia",
 		greeting: "Milí uživatel,",
-		intro: "Sme nadšení, že máte záujem o naše pripravované súťaže! Môžete sa tešiť na množstvo vzrušujúcich výziev a úžasných cien, ktoré vás čakajú. Naša komunita je plná nadšených a talentovaných ľudí, a veríme, že aj vy budete jej súčasťou.",
-		assurance: "Predregistrácia vám zabezpečí, že budete medzi prvými, ktorí sa dozvedia o všetkých novinkách a detailoch súťaží. Nezmeškajte túto príležitosť a pripravte sa na nezabudnuteľné zážitky!",
+		intro:
+			"Sme nadšení, že máte záujem o naše pripravované súťaže! Môžete sa tešiť na množstvo vzrušujúcich výziev a úžasných cien, ktoré vás čakajú. Naša komunita je plná nadšených a talentovaných ľudí, a veríme, že aj vy budete jej súčasťou.",
+		assurance:
+			"Predregistrácia vám zabezpečí, že budete medzi prvými, ktorí sa dozvedia o všetkých novinkách a detailoch súťaží. Nezmeškajte túto príležitosť a pripravte sa na nezabudnuteľné zážitky!",
 		closing: "Tešíme sa na vašu účasť a prajeme vám veľa šťastia!",
+	},
+	competitionComming: {
+		preregistrationButton: "Předregistrace spuštěna",
+		title: "Připravované Soutěže",
+		greeting: "Milí uživatelé,",
+		intro:
+			"Máme pro vás skvělé zprávy! V blízké budoucnosti plánujeme množství vzrušujících soutěží, ve kterých budete mít možnost vyhrát úžasné ceny. Chceme vás motivovat k aktivnímu zapojení se do naší komunity a odměnit vás za vaši věrnost a příspěvky.",
+		expectationsTitle: "Co můžete očekávat:",
+		expectations: [
+			{
+				title: "Recenzní soutěže",
+				description: "Napište recenzi na váš oblíbený produkt nebo službu a získejte šanci vyhrát hodnotné ceny.",
+			},
+			{
+				title: "Fotografické soutěže",
+				description: "Podělte se s námi o vaše nejlepší fotografie produktů a služeb a vyhrajte skvělé odměny.",
+			},
+			{
+				title: "Hodnotící soutěže",
+				description: "Hodnoťte recenze ostatních uživatelů a získejte body, které můžete vyměnit za ceny.",
+			},
+		],
+		closing:
+			"Sledujte naši stránku a sociální sítě, abyste nezmeškali žádnou z našich připravovaných soutěží. Těšíme se na vaši účast a přejeme vám hodně štěstí! S pozdravem, Tým Recenze.sk",
 	},
 };
 
