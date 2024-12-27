@@ -7,6 +7,7 @@ const en = {
 	logOut: "Log out",
 	uploadImg: "Upload image",
 	submit: "Submit",
+	duplicateEmail: "This email is already registered.",
 	cancel: "Cancel",
 	or: "or",
 	bread: {
@@ -28,6 +29,7 @@ const en = {
 	},
 	home: {
 		bannerText: "Competitions for interesting prizes.",
+		bannerSideText: "Join us and win!",
 		displaytitle: "Let's not succumb to emotions!",
 		searchPlaceholder: "Search review",
 		search: "Search reviews!",
@@ -237,6 +239,19 @@ const en = {
 				},
 			},
 		},
+	},
+	form: {
+		email: "Email",
+		termsTitle: "Terms and Conditions",
+		termsPolicy: "I agree to the terms and conditions",
+		registerButton: "Register",
+	},
+	preregistration: {
+		title: "Pre-registration",
+		greeting: "Dear user,",
+		intro: "We are excited that you are interested in our upcoming competitions! You can look forward to many exciting challenges and amazing prizes. Our community is full of enthusiastic and talented people, and we believe that you will be a part of it.",
+		assurance: "Pre-registration ensures that you will be among the first to learn about all the news and details of the competitions. Don't miss this opportunity and get ready for unforgettable experiences!",
+		closing: "We look forward to your participation and wish you the best of luck!",
 	},
 };
 

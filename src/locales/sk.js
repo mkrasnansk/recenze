@@ -7,6 +7,7 @@ const sk = {
 	logOut: "Odhlásiť sa",
 	uploadImg: "Nahrať obrázok",
 	submit: "Odoslať",
+	duplicateEmail: "Tento email už bol použitý.",
 	cancel: "Zrušiť",
 	or: "alebo",
 	bread: {
@@ -28,6 +29,7 @@ const sk = {
 	},
 	home: {
 		bannerText: "Súťaže o zaujímavé ceny.",
+		bannerSideText: "Zapoj sa a vyhraj.",
 		displaytitle: "Nepodliehajme emóciám!",
 		searchPlaceholder: "Hľadaj recenziu",
 		search: "Hľadať recenzie!",
@@ -237,6 +239,21 @@ const sk = {
 				},
 			},
 		},
+	},
+	form: {
+		email: "Email",
+		termsTitle: "Podmienky",
+		termsPolicy: "Súhlasím s podmienkami",
+		registerButton: "Registrovať",
+	},
+	preregistration: {
+		title: "Predregistrácia",
+		greeting: "Milí uživatel,",
+		intro:
+			"Sme nadšení, že máte záujem o naše pripravované súťaže! Môžete sa tešiť na množstvo vzrušujúcich výziev a úžasných cien, ktoré vás čakajú. Naša komunita je plná nadšených a talentovaných ľudí, a veríme, že aj vy budete jej súčasťou.",
+		assurance:
+			"Predregistrácia vám zabezpečí, že budete medzi prvými, ktorí sa dozvedia o všetkých novinkách a detailoch súťaží. Nezmeškajte túto príležitosť a pripravte sa na nezabudnuteľné zážitky!",
+		closing: "Tešíme sa na vašu účasť a prajeme vám veľa šťastia!",
 	},
 };
 

@@ -9,6 +9,7 @@ const cz = {
 	logOut: "Odhlásit se",
 	uploadImg: "Nahrát obrázek",
 	submit: "Odeslat",
+	duplicateEmail: "Tento e-mail je již registrován.",
 	cancel: "Zrušit",
 	or: "nebo",
 	bread: {
@@ -30,6 +31,7 @@ const cz = {
 	},
 	home: {
 		bannerText: "Soutěže o zajímavé ceny.",
+		bannerSideText: "Zúčastněte se a vyhrajte.",
 		displaytitle: "Nepodléhejme emocím!",
 		searchPlaceholder: "Hledat recenzi",
 		search: "Hledat recenze!",
@@ -238,6 +240,20 @@ const cz = {
 				},
 			},
 		},
+	},
+	form: {
+		email: "E-mail",
+		termsTitle: "Podmínky",
+		termsPolicy: "Přečetl jsem si a souhlasím s podmínkami",
+		registerButton: "Registrovat",
+
+	},
+	preregistration: {
+		title: "Predregistrácia",
+		greeting: "Milí uživatel,",
+		intro: "Sme nadšení, že máte záujem o naše pripravované súťaže! Môžete sa tešiť na množstvo vzrušujúcich výziev a úžasných cien, ktoré vás čakajú. Naša komunita je plná nadšených a talentovaných ľudí, a veríme, že aj vy budete jej súčasťou.",
+		assurance: "Predregistrácia vám zabezpečí, že budete medzi prvými, ktorí sa dozvedia o všetkých novinkách a detailoch súťaží. Nezmeškajte túto príležitosť a pripravte sa na nezabudnuteľné zážitky!",
+		closing: "Tešíme sa na vašu účasť a prajeme vám veľa šťastia!",
 	},
 };
 
