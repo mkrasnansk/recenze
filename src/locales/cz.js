@@ -7,15 +7,20 @@ const cz = {
 	us: "Angličtina", // Duplikát, zvažte odstranění jednoho
 	login: "Přihlásit se",
 	logOut: "Odhlásit se",
+	myReviews: "Moje recenze",
 	uploadImg: "Nahrát obrázek",
 	submit: "Odeslat",
 	duplicateEmail: "Tento e-mail je již registrován.",
 	cancel: "Zrušit",
 	or: "nebo",
+	rating: "Hodnocení",
+	created: "Vytvořeno",
+	ownRewiews: "Moje recenze",
 	bread: {
 		"/competition/preregistration": "Předregistrace",
 		"/competition": "Soutěže",
 		"/competition/preregistration/policy": "Podmínky",
+		"/profile/reviews": "Moje recenze",
 	},
 	err: {
 		invalid: "Formulář se nepodařilo odeslat.",

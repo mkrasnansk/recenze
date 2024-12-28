@@ -12,6 +12,7 @@ import { useCallback } from "react";
 import { useDispatch } from "react-redux";
 import { NotificationSoon } from "../NotificationSoon";
 import { SelectDropDownLocalization } from "../SelectDropDownLocalization";
+import { SelectDropDownSettings } from "../SelectDropDownSettings";
 import { ThreeSquares } from "../ThreeSquares";
 import { PlusGrid, PlusGridItem, PlusGridRow } from "./PlusGrid";
 
@@ -23,7 +24,7 @@ const links = [
 	{ href: "/profile", label: "Profile" },
 ];
 
-const DesktopNavLink = ({ href, label, cb = () => {} }) => {
+export const DesktopNavLink = ({ href, label, cb = () => {} }) => {
 	return (
 		<PlusGridItem key={href} className="relative flex">
 			<Button
@@ -58,7 +59,7 @@ const DesktopNav = () => {
 	return (
 		<nav className="relative hidden lg:flex items-center">
 			<SelectDropDownLocalization />
-			{status === "authenticated" && <DesktopNavLink href="/profile" label={t("logOut")} cb={handleLogOut} />}
+			{status === "authenticated" && <SelectDropDownSettings />}
 			{status === "unauthenticated" && <DesktopNavLink href="/login" label={t("login")} cb={handleLogIn} />}
 		</nav>
 	);

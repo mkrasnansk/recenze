@@ -55,9 +55,12 @@ const authOptions = {
 			const isUser = await checkUser(session.user.email);
 			if (!isUser) {
 				const saveUser = await addUser(session.user);
+				session.accessToken = token.accessToken;
+				return { ...session, ...saveUser };
+			} else {
+				session.accessToken = token.accessToken;
+				return { ...session, ...isUser };
 			}
-			session.accessToken = token.accessToken;
-			return session;
 		},
 	},
 };

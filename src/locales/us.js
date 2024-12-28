@@ -5,15 +5,20 @@ const en = {
 	us: "English", // Duplicate, consider removing one
 	login: "Log in",
 	logOut: "Log out",
+	myReviews: "My reviews",
 	uploadImg: "Upload image",
 	submit: "Submit",
 	duplicateEmail: "This email is already registered.",
 	cancel: "Cancel",
 	or: "or",
+	rating: "Rating",
+	created: "Created",
+	ownRewiews: "My reviews",
 	bread: {
 		"/competition/preregistration": "Pre-registration",
 		"/competition": "Competitions",
 		"/competition/preregistration/policy": "Pre-registration policy",
+		"/profile/reviews": "My reviews",
 	},
 	err: {
 		invalid: "Failed to submit the form.",
