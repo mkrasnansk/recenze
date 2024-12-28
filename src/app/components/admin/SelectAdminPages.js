@@ -9,9 +9,10 @@ import { useState } from "react";
 import { ButtonIcon } from "../ButtonIcon";
 
 const localizations = [
-	{ id: 1, name: "Help center", href: "/admin/help" },
-	{ id: 2, name: "Pred registracia", href: "/admin/preregistration" },
-	{ id: 3, name: "Newsletter", href: "/admin/newsletter" },
+	{ id: 1, name: "Users", href: "/admin/users" },
+	{ id: 2, name: "Help center", href: "/admin/help" },
+	{ id: 3, name: "Pred registracia", href: "/admin/preregistration" },
+	{ id: 4, name: "Newsletter", href: "/admin/newsletter" },
 ];
 export const SelectAdminPages = () => {
 	const t = useI18n();
