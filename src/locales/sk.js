@@ -293,6 +293,27 @@ const sk = {
 		closing:
 			"Sledujte našu stránku a sociálne siete, aby ste nezmeškali žiadnu z našich pripravovaných súťaží. Tešíme sa na vašu účasť a prajeme vám veľa šťastia! S pozdravom, Tím Recenze.sk",
 	},
+	newsletter: {
+		title: "Newsletter",
+		greeting: "Milí užívatelia,",
+		intro:
+			"Momentálne je dostupný iba jednoduchý newsletter, kde budete informovaní o novinkách na našom webe. V budúcnosti sa budete môcť prihlásiť na odber konkrétnych kategórií recenzií, ktoré si zvolíte podľa vašich záujmov.",
+		followUp:
+			"Sledujte naše novinky a buďte medzi prvými, ktorí sa dozvedia o všetkých aktualizáciách a zaujímavostiach!",
+		closing: "S pozdravom,",
+		signature: "Tím Recenze.sk",
+		policy: {
+			title: "Podmienky Predregistrácie",
+			greeting: "Milí užívatelia,",
+			intro:
+				"Vaša e-mailová adresa bude uložená v našej databáze a bude použitá na zasielanie ďalších informácií o novinkách na našom webe. Chceme vás uistiť, že vaše osobné údaje budú spracovávané v súlade s platnými právnymi predpismi a budú chránené pred neoprávneným prístupom.",
+			consent:
+				"Registraciou súhlasíte s tým, že vám budeme zasielať e-maily s informáciami o aktualizaciach na nasom webe, novinkách a ďalších dôležitých oznámeniach. Ak si neželáte dostávať tieto e-maily, môžete sa kedykoľvek odhlásiť pomocou odkazu v e-maile.",
+			contact:
+				"Ak máte akékoľvek otázky alebo pripomienky týkajúce sa spracovania vašich osobných údajov, neváhajte nás kontaktovať na e-mailovej adrese: support@recenze.sk.",
+			signature: "S pozdravom, Tím Recenze.sk",
+		},
+	},
 };
 
 export default sk;

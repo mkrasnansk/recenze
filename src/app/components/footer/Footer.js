@@ -1,7 +1,11 @@
 "use client";
+import { useI18n } from "@/locales/client";
+import { handleOpenModal, handleTemplateModal } from "@/store/features/modal/modalSlice";
 import { handleOpenNotification, handleTemplateNotification } from "@/store/features/notification/notificationSlice";
 import { Button } from "@headlessui/react";
+import { useSession } from "next-auth/react";
 import Link from "next/link";
+import { Fragment } from "react";
 import { useDispatch } from "react-redux";
 import { Gradient } from "../Gradient";
 import { NotificationSoon } from "../NotificationSoon";
@@ -9,11 +13,8 @@ import { Subheading } from "../Text";
 import { ThreeSquares } from "../ThreeSquares";
 import { Container } from "../layout/Container";
 import { PlusGrid, PlusGridItem, PlusGridRow } from "../layout/PlusGrid";
-import { Fragment } from "react";
-import { useI18n } from "@/locales/client";
-import { handleOpenModal, handleTemplateModal } from "@/store/features/modal/modalSlice";
 import { HelpCenterModal } from "./modals/HelpCenterModal";
-import { useSession } from "next-auth/react";
+import { NewsletterRegisteredModal } from "./modals/NewsletterRegisteredModal";
 
 function CallToAction() {
 	const t = useI18n();
@@ -22,6 +23,16 @@ function CallToAction() {
 	const handleNotification = () => {
 		dispatch(handleTemplateNotification(() => <NotificationSoon />));
 		dispatch(handleOpenNotification(true));
+	};
+	const handleModalRegisteredNewsletter = () => {
+		dispatch(
+			handleTemplateModal(() => (
+				<div className="w-full md:w-[888px] p-4">
+					<NewsletterRegisteredModal />
+				</div>
+			))
+		);
+		dispatch(handleOpenModal(true));
 	};
 
 	return (
@@ -35,7 +46,7 @@ function CallToAction() {
 			<p className="mx-auto mt-6 max-w-xs text-sm/6 text-amber-800">{t("footer.cta.subtitle")}</p>
 			<div className="mt-6">
 				<Button
-					onClick={handleNotification}
+					onClick={handleModalRegisteredNewsletter}
 					className="flex-none rounded-md bg-amber-950 px-3.5 py-2.5 text-sm font-semibold text-amber-100 shadow-sm hover:text-amber-200 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"
 				>
 					{t("footer.cta.button")}

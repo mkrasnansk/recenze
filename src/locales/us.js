@@ -293,6 +293,26 @@ const en = {
 		closing:
 			"Follow our website and social media so you don't miss any of our upcoming competitions. We look forward to your participation and wish you the best of luck! Sincerely, The Recenze.sk Team",
 	},
+	newsletter: {
+		title: "Newsletter",
+		greeting: "Dear users,",
+		intro:
+			"Currently, only a simple newsletter is available, where you will be informed about news on our website. In the future, you will be able to subscribe to specific categories of reviews according to your interests.",
+		followUp: "Follow our news and be among the first to learn about all updates and interesting information!",
+		closing: "Sincerely,",
+		signature: "The Recenze.sk Team",
+		policy: {
+			title: "Pre-registration Policy",
+			greeting: "Dear users,",
+			intro:
+				"Your email address will be stored in our database and used to send further information about news on our website. We want to assure you that your personal data will be processed in accordance with applicable legal regulations and will be protected against unauthorized access.",
+			consent:
+				"By registering, you agree that we will send you emails with information about updates on our website, news, and other important announcements. If you do not wish to receive these emails, you can unsubscribe at any time using the link in the email.",
+			contact:
+				"If you have any questions or comments regarding the processing of your personal data, please do not hesitate to contact us at: support@recenze.sk.",
+			signature: "Sincerely, The Recenze.sk Team",
+		},
+	},
 };
 
 export default en;
