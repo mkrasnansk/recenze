@@ -9,6 +9,9 @@ export const UserReviews = ({ data }) => {
 	if (status === "unauthenticated") {
 		return <div>Unauthenticated</div>;
 	}
+
+	console.log(data);
+
 	return (
 		<div>
 			<h1 className="text-center text-3xl font-semibold text-amber-900 my-4">{t("ownRewiews")}</h1>

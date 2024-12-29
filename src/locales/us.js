@@ -14,6 +14,7 @@ const en = {
 	rating: "Rating",
 	created: "Created",
 	ownRewiews: "My reviews",
+	visiblity: "Visibility",
 	bread: {
 		"/competition/preregistration": "Pre-registration",
 		"/competition": "Competitions",

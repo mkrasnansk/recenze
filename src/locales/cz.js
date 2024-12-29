@@ -16,6 +16,7 @@ const cz = {
 	rating: "Hodnocení",
 	created: "Vytvořeno",
 	ownRewiews: "Moje recenze",
+	visiblity: "Viditelnost",
 	bread: {
 		"/competition/preregistration": "Předregistrace",
 		"/competition": "Soutěže",

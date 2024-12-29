@@ -14,6 +14,7 @@ const sk = {
 	rating: "Hodnotenie",
 	created: "Vytvorené",
 	ownRewiews: "Moje recenzie",
+	visiblity: "Viditeľnosť",
 	bread: {
 		"/competition/preregistration": "Predregistrácia",
 		"/competition": "Súťaže",
