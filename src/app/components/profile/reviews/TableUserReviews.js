@@ -3,9 +3,24 @@ import { useI18n } from "@/locales/client";
 import dayjs from "dayjs";
 import { ButtonIcon } from "../../ButtonIcon";
 import { EyeIcon, EyeSlashIcon } from "@heroicons/react/24/outline";
+import { useDispatch } from "react-redux";
+import { handleOpenModal, handleTemplateModal } from "@/store/features/modal/modalSlice";
+import { EditProductReview } from "./edit/EditProductReview";
 
 export const TableUserReviews = ({ data }) => {
 	const t = useI18n();
+	const dispatch = useDispatch();
+
+	const handleOpenEditModal = (dataRow) => {
+		dispatch(
+			handleTemplateModal(() => (
+				<div className="w-full md:w-[888px] p-4">
+					<EditProductReview data={dataRow} />
+				</div>
+			))
+		);
+		dispatch(handleOpenModal(true));
+	};
 	return (
 		<div className="px-4 sm:px-6 lg:px-8">
 			<div className="mt-8 flow-root">
@@ -55,7 +70,11 @@ export const TableUserReviews = ({ data }) => {
 											</td>
 											<td className=" text-sm font-medium ">
 												<div className="flex justify-end items-end">
-													<ButtonIcon icon="PencilIcon" className="me-4 text-green-600" />
+													<ButtonIcon
+														press={() => handleOpenEditModal(person)}
+														icon="PencilIcon"
+														className="me-4 text-green-600"
+													/>
 												</div>
 											</td>
 										</tr>
