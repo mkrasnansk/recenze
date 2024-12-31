@@ -15,6 +15,7 @@ import { SelectDropDownLocalization } from "../SelectDropDownLocalization";
 import { SelectDropDownSettings } from "../SelectDropDownSettings";
 import { ThreeSquares } from "../ThreeSquares";
 import { PlusGrid, PlusGridItem, PlusGridRow } from "./PlusGrid";
+import { SelectDropDownSettingsMobile } from "../SelectDropDownSettingsMobile";
 
 const links = [
 	// { href: "/pricing", label: "Pricing" },
@@ -85,7 +86,8 @@ function MobileNavButton({ panel }) {
 
 	return (
 		<div className="flex  size-12 items-center justify-center self-center rounded-lg text-neutral-500 lg:hidden">
-			{status === "authenticated" && <ArrowLeftStartOnRectangleIcon className="size-6" onClick={handleLogOut} />}
+			{status === "authenticated" && <SelectDropDownSettingsMobile />}
+			{/* {status === "authenticated" && <ArrowLeftStartOnRectangleIcon className="size-6" onClick={handleLogOut} />} */}
 			{status === "unauthenticated" && <ArrowLeftEndOnRectangleIcon className="size-6" onClick={handleLogIn} />}
 		</div>
 	);
