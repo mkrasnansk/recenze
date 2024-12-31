@@ -17,6 +17,7 @@ const cz = {
 	created: "Vytvořeno",
 	ownRewiews: "Moje recenze",
 	visiblity: "Viditelnost",
+	allowedcomments: "Povolené komentáře",
 	bread: {
 		"/competition/preregistration": "Předregistrace",
 		"/competition": "Soutěže",
@@ -88,6 +89,11 @@ const cz = {
 		searchTitle: "Výsledek vašeho hledání",
 	},
 	create: {
+		edit: {
+			title: "Upravit recenzi",
+			allovComments: "Povolené komentáře",
+			showReview: "Zobrazit recenzi",
+		},
 		add: "Přidat produkt / službu!",
 		searchBtn: "Vyhledat!",
 		searchPlaceholder: "Hledat..",

@@ -33,6 +33,9 @@ module.exports = {
 			fontSize: {
 				xxs: "10px",
 			},
+			animation: {
+				"select-spin": "spin 1s linear",
+			},
 		},
 		plugins: [],
 	},

@@ -15,6 +15,7 @@ const sk = {
 	created: "Vytvorené",
 	ownRewiews: "Moje recenzie",
 	visiblity: "Viditeľnosť",
+	allowedcomments: "Povolené komentáre",
 	bread: {
 		"/competition/preregistration": "Predregistrácia",
 		"/competition": "Súťaže",
@@ -86,6 +87,11 @@ const sk = {
 		searchTitle: "Výsledok vášho hľadania",
 	},
 	create: {
+		edit: {
+			title: "Upraviť recenziu",
+			allovComments: "Povolené komentáre",
+			showReview: "Zobrazená recenzia",
+		},
 		add: "Pridať produkt / službu!",
 		searchBtn: "Vyhladať!",
 		searchPlaceholder: "Hladať..",

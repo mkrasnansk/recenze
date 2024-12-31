@@ -2,7 +2,7 @@
 import { useI18n } from "@/locales/client";
 import dayjs from "dayjs";
 import { ButtonIcon } from "../../ButtonIcon";
-import { EyeIcon, EyeSlashIcon } from "@heroicons/react/24/outline";
+import { CheckIcon, EyeIcon, EyeSlashIcon, XMarkIcon } from "@heroicons/react/24/outline";
 import { useDispatch } from "react-redux";
 import { handleOpenModal, handleTemplateModal } from "@/store/features/modal/modalSlice";
 import { EditProductReview } from "./edit/EditProductReview";
@@ -33,14 +33,20 @@ export const TableUserReviews = ({ data }) => {
 										<th scope="col" className="py-3.5 pl-4 pr-3 text-left text-sm font-semibold text-gray-900 sm:pl-6">
 											{t("create.productTitle")}
 										</th>
-										<th scope="col" className="py-3.5 pl-4 pr-3 text-left text-sm font-semibold text-gray-900 sm:pl-6">
-											{t("rating")}
-										</th>
 										<th scope="col" className="px-3 py-3.5 text-left text-sm font-semibold text-gray-900">
 											{t("created")}
 										</th>
+										<th
+											scope="col"
+											className="py-3.5 pl-4 pr-3 text-center text-sm font-semibold text-gray-900 sm:pl-6"
+										>
+											{t("rating")}
+										</th>
 										<th scope="col" className="px-3 py-3.5 text-left text-sm font-semibold text-gray-900">
 											<div className="flex justify-center">{t("visiblity")}</div>
+										</th>
+										<th scope="col" className="px-3 py-3.5 text-left text-sm font-semibold text-gray-900">
+											<div className="flex justify-center">{t("allowedcomments")}</div>
 										</th>
 										<th scope="col" className="relative py-3.5 pl-3 pr-4 sm:pr-6">
 											<span className="sr-only"></span>
@@ -53,11 +59,11 @@ export const TableUserReviews = ({ data }) => {
 											<td className="whitespace-nowrap py-4 pl-4 pr-3 text-sm font-medium text-gray-900 sm:pl-6">
 												{person.title}
 											</td>
-											<td className="whitespace-nowrap py-4 pl-4 pr-3 text-sm font-medium text-gray-900 sm:pl-6">
-												{person.rating}
-											</td>
 											<td className="whitespace-nowrap px-3 py-4 text-sm text-gray-500">
 												{dayjs(person.created_at).format("DD. MM. YYYY HH:mm:ss")}
+											</td>
+											<td className="whitespace-nowrap py-4 text-center pl-4 pr-3 text-sm font-medium text-gray-900 sm:pl-6">
+												{!!person.rating ? person.rating : "N/A"}
 											</td>
 											<td className="whitespace-nowrap py-4 pl-4 pr-3 text-sm font-medium text-gray-900 sm:pl-6">
 												<div className="flex justify-center">
@@ -65,6 +71,15 @@ export const TableUserReviews = ({ data }) => {
 														<EyeIcon className="size-4 text-green-600" />
 													) : (
 														<EyeSlashIcon className="size-4 text-red-600" />
+													)}
+												</div>
+											</td>
+											<td className="whitespace-nowrap py-4 pl-4 pr-3 text-sm font-medium text-gray-900 sm:pl-6">
+												<div className="flex justify-center">
+													{!!person.allovComments ? (
+														<CheckIcon className="size-4 text-green-600" />
+													) : (
+														<XMarkIcon className="size-4 text-red-600" />
 													)}
 												</div>
 											</td>

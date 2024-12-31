@@ -25,3 +25,15 @@ export const validationAddReview = z.object({
 		})
 		.optional(),
 });
+
+export const validationEditReview = z.object({
+	subtitle: z.string().trim().min(1, {
+		message: "default",
+	}),
+	urlLink: z
+		.string()
+		.refine((value) => value === "" || /^(https?):\/\/(?=.*\.[a-z]{2,})[^\s$.?#].[^\s]*$/i.test(value), {
+			message: "url",
+		})
+		.optional(),
+});

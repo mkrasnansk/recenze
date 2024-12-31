@@ -15,6 +15,7 @@ const en = {
 	created: "Created",
 	ownRewiews: "My reviews",
 	visiblity: "Visibility",
+	allowedcomments: "Allowed comments",
 	bread: {
 		"/competition/preregistration": "Pre-registration",
 		"/competition": "Competitions",
@@ -86,6 +87,11 @@ const en = {
 		searchTitle: "Your search result",
 	},
 	create: {
+		edit: {
+			title: "Edit review",
+			allovComments: "Allow comments",
+			showReview: "Show review",
+		},
 		add: "Add product / service!",
 		searchBtn: "Search!",
 		searchPlaceholder: "Search..",
