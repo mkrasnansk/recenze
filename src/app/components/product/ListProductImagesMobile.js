@@ -5,7 +5,7 @@ import { useDispatch } from "react-redux";
 import { handleOpenModal, handleTemplateModal } from "@/store/features/modal/modalSlice";
 import { ModalImageView } from "../ModalImageView";
 
-export const ListProductImages = ({ images, size = 100 }) => {
+export const ListProductImagesMobile = ({ images, size = 100 }) => {
 	const dispatch = useDispatch();
 	const handleOpenImageModal = (src) => {
 		if (!src) {

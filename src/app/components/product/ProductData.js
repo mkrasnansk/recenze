@@ -8,8 +8,8 @@ import { MinusItem } from "./components/MinusItem";
 const BrandContent = ({ data }) => {
 	return (
 		<>
-			<div className="mt-8 flex items-center gap-4">
-				<div className="text-5xl font-medium text-gray-950">{data.title}</div>
+			<div className="mt-4 flex items-center gap-4">
+				<div className="text-2xl font-medium text-gray-950">{data.title}</div>
 				<div className="text-sm/5 text-gray-950/75">
 					<p>{data.seller}</p>
 					<p>{data.brand}</p>
@@ -87,22 +87,18 @@ const CommentsContent = ({ data }) => {
 };
 
 export const ProductData = ({ data, rating, brand, properties, comments }) => {
+	console.log(data);
+
 	return (
-		<div className={cn(" flex-1 justify-end", !!brand ? " h-full" : "")}>
-			<div className=" grid grid-cols-1 rounded-4xl ring-1 h-full ring-neutral-200/5  max-lg:w-lg max-lg:max-w-lg bg-neutral-300/5">
-				<div className="grid grid-cols-1 rounded-4xl p-2 shadow shadow-black/5">
-					<div className="md:rounded-3xl bg-neutral-100/5 px-10 lg:pt-10 pb-9  shadow-md ">
-						{!!rating && (
-							<div className="hidden lg:block">
-								<HeartIconToRating id={data.id} data={data.rating} />
-							</div>
-						)}
-						{!!brand && <BrandContent data={data} />}
-						{!!properties && <PropertiesContent data={data} />}
-						{!!comments && <CommentsContent data={data} />}
-					</div>
+		<div className="py-4 px-2">
+			{!!rating && (
+				<div className="hidden lg:block">
+					<HeartIconToRating data={data} />
 				</div>
-			</div>
+			)}
+			{!!brand && <BrandContent data={data} />}
+			{!!properties && <PropertiesContent data={data} />}
+			{!!comments && <CommentsContent data={data} />}
 		</div>
 	);
 };

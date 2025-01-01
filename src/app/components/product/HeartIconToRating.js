@@ -6,14 +6,16 @@ import { useDispatch, useSelector } from "react-redux";
 import { Subheading } from "../Text";
 import { cn } from "@/lib/utils";
 
-export const HeartIconToRating = ({ data, id }) => {
+export const HeartIconToRating = ({ data }) => {
 	const productsRating = useSelector((state) => state.rating.products);
-	const [favorites, setFavorites] = useState(productsRating.includes(id));
+	const [favorites, setFavorites] = useState(productsRating.includes(data.id));
 	const dispatch = useDispatch();
 
+	console.log(data.rating);
+
 	const handleSetFavorite = () => {
-		dispatch(toggleRating({ id: id, favorite: !favorites }));
-		updateProductRating({ id: id, increase: !favorites });
+		dispatch(toggleRating({ id: data.id, favorite: !favorites }));
+		updateProductRating({ id: data.id, increase: !favorites });
 	};
 
 	return (
@@ -22,12 +24,10 @@ export const HeartIconToRating = ({ data, id }) => {
 				onClick={handleSetFavorite}
 				className={cn(
 					"size-5 text-amber-700 cursor-pointer hover:scale-105 ",
-					productsRating.includes(id) ? "fill-amber-600" : ""
+					productsRating.includes(data.id) ? "fill-amber-600" : ""
 				)}
 			/>
-			<Subheading className={cn(!!data?.rating ? "" : "text-neutral-300")}>
-				{!!data?.rating ? data.rating : "first rate"}
-			</Subheading>
+			{!!data?.rating && <Subheading className="text-amber-700"> {data.rating}</Subheading>}
 		</div>
 	);
 };

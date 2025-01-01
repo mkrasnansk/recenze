@@ -23,7 +23,7 @@ function FeatureItem({ description, disabled = false }) {
 
 function PricingCard({ tier }) {
 	return (
-		<div className="-m-2 grid grid-cols-1 rounded-4xl shadow-[inset_0_0_2px_1px_#ffffff4d] ring-1 ring-black/5 max-lg:mx-auto max-lg:w-full max-lg:max-w-md">
+		<div className="-m-2 grid grid-cols-1 rounded-4xl shadow-[inset_0_0_2px_1px_#ffffff4d] ring-1 ring-black/5 max-md:mx-auto max-md:w-full max-md:max-w-md">
 			<div className="grid grid-cols-1 rounded-4xl p-2 shadow shadow-black/5">
 				<div className="rounded-3xl bg-white p-10 pb-9 shadow-2xl ring-1 ring-black/5">
 					<Subheading>{tier.name}</Subheading>
@@ -53,31 +53,25 @@ function PricingCard({ tier }) {
 }
 export const Cover = ({ cover, data, rating }) => {
 	return (
-		<div className="relative md:rounded-3xl bg-white lg:shadow-2xl ring-1 ring-black/5">
-			<div className="hidden lg:block absolute top-6 left-6 z-40">
+		<div className="relative  bg-white  ring-1 ring-black/5">
+			<div className="hidden md:block absolute top-6 left-6 z-40">
 				<Subheading>cover image</Subheading>
 			</div>
 			{!!rating && (
-				<div className="absolute top-6 left-6 z-40 lg:hidden">
-					<HeartIconToRating id={data.id} data={data.rating} />
+				<div className="absolute top-6 left-6 z-40 md:hidden">
+					<HeartIconToRating  data={data} />
 				</div>
 			)}
-			<div className="absolute top-6 right-6 z-40 lg:hidden">
+			<div className="absolute top-6 right-6 z-40 md:hidden">
 				<BackButton />
 			</div>
-			<div className="w-full lg:h-[500px] ">
+			<div className="w-full  rounded-md">
 				{!!cover ? (
-					<div className="lg:w-[500px] lg:h-[500px]  ">
-						<ImageWrapper
-							src={cover}
-							alt={"cover image"}
-							h={500}
-							w={500}
-							className=" md:rounded-xl  filter saturate-50  hover:saturate-0 transition delay-100 ease-out border border-neutral-300 "
-						/>
+					<div className=" ">
+						<ImageWrapper src={cover} alt={"cover image"} h={500} w={500} className="rounded-md   " />
 					</div>
 				) : (
-					<div className="w-[500px] h-[500px]  md:rounded-xl bg-neutral-200  flex items-center justify-center ">
+					<div className=" rounded-md  bg-neutral-200  flex items-center justify-center ">
 						<PhotoIcon className="size-14 text-neutral-300 " />
 					</div>
 				)}
