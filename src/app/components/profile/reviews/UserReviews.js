@@ -6,15 +6,19 @@ import { useSession } from "next-auth/react";
 import { Suspense, useEffect, useState } from "react";
 import { TableUserReviews } from "./TableUserReviews";
 import Loading from "@/app/[locale]/loading";
+import { useDispatch } from "react-redux";
+import { EditProductReview } from "./edit/EditProductReview";
+import { handleOpenModal, handleTemplateModal } from "@/store/features/modal/modalSlice";
 
 export const UserReviews = () => {
 	const t = useI18n();
 	const { data: session, status } = useSession();
-	const [dataState, setDataState] = useState([]);
+	const [dataState, setDataState] = useState(null);
+	const dispatch = useDispatch();
 
-	if (status === "unauthenticated") {
-		return <div>Unauthenticated</div>;
-	}
+	useEffect(() => {
+		refreshData();
+	}, []);
 
 	const refreshData = async () => {
 		const res = await fetch("/api/user/reviews", { method: "GET", revalidate: 5 });
@@ -22,23 +26,26 @@ export const UserReviews = () => {
 		setDataState(newData);
 	};
 
-	useEffect(() => {
-		refreshData();
-	}, []);
+	const openEditModal = (row) => {
+		dispatch(
+			handleTemplateModal(() => (
+				<div className="w-full md:w-[888px] p-4">
+					<EditProductReview data={row} refresh={() => refreshData()} />
+				</div>
+			))
+		);
+		dispatch(handleOpenModal(true));
+	};
+
+	if (status === "unauthenticated") {
+		return <div>Unauthenticated</div>;
+	}
 
 	return (
 		<div className="relative">
 			<h1 className="text-center text-3xl font-semibold text-amber-900 my-4">{t("ownRewiews")}</h1>
-			<Button
-				type="button"
-				className="absolute top-0 right-6 focus:animate-select-spin duration-500  flex-none rounded-md  px-3.5 py-2.5 text-sm font-bold text-amber-950  hover:text-amber-800 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white  "
-				onClick={refreshData}
-			>
-				<ArrowPathIcon className="size-6" />
-			</Button>
-			<Suspense fallback={<Loading />}>
-				<TableUserReviews data={dataState} />
-			</Suspense>
+
+			{!!dataState ? <TableUserReviews data={dataState} editModal={openEditModal} /> : <Loading />}
 		</div>
 	);
 };

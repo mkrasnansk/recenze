@@ -21,8 +21,6 @@ export const HelpCenterModal = () => {
 	const [submitLoadingSubmit, setSubmitLoadingSubmit] = useState(false);
 	const { data: session, status } = useSession();
 
-	console.log(session, "SESSION");
-
 	const {
 		values: TFieldValues,
 		control,

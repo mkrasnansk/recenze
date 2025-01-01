@@ -1,25 +1,14 @@
 "use client";
 import { useI18n } from "@/locales/client";
+import { CheckIcon, EyeIcon, EyeSlashIcon, XMarkIcon } from "@heroicons/react/24/outline";
 import dayjs from "dayjs";
 import { ButtonIcon } from "../../ButtonIcon";
-import { CheckIcon, EyeIcon, EyeSlashIcon, XMarkIcon } from "@heroicons/react/24/outline";
-import { useDispatch } from "react-redux";
-import { handleOpenModal, handleTemplateModal } from "@/store/features/modal/modalSlice";
-import { EditProductReview } from "./edit/EditProductReview";
 
-export const TableUserReviews = ({ data }) => {
+export const TableUserReviews = ({ data, editModal }) => {
 	const t = useI18n();
-	const dispatch = useDispatch();
 
 	const handleOpenEditModal = (dataRow) => {
-		dispatch(
-			handleTemplateModal(() => (
-				<div className="w-full md:w-[888px] p-4">
-					<EditProductReview data={dataRow} />
-				</div>
-			))
-		);
-		dispatch(handleOpenModal(true));
+		editModal(dataRow);
 	};
 	return (
 		<div className="px-4 sm:px-6 lg:px-8">

@@ -9,7 +9,6 @@ export async function GET() {
 
 	try {
 		const data = await getUserReviewsById(session.id);
-		console.log(data, "DATA");
 		return Response.json(data);
 	} catch (error) {
 		console.error(error);

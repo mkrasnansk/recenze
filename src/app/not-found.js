@@ -7,8 +7,6 @@ export default function NotFound() {
 	const router = useRouter();
 	useEffect(() => {
 		setTimeout(() => {
-			console.log("redirect");
-
 			router.replace("/");
 		}, 3000);
 	}, []);

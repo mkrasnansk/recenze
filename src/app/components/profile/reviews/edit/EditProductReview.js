@@ -24,7 +24,7 @@ import { useDispatch } from "react-redux";
 import AsyncSelect from "react-select/async";
 import AsyncCreatableSelect from "react-select/async-creatable";
 
-export const EditProductReview = ({ data }) => {
+export const EditProductReview = ({ data, refresh }) => {
 	const t = useI18n();
 	const dispatch = useDispatch();
 
@@ -127,6 +127,7 @@ export const EditProductReview = ({ data }) => {
 			dispatch(handleOpenModal(false));
 			dispatch(handleTemplateNotification(() => <SuccessEditProduct />));
 			dispatch(handleOpenNotification(true));
+			refresh();
 		}
 
 		return state.message;
