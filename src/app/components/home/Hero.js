@@ -82,7 +82,7 @@ export const Hero = () => {
 
 	return (
 		<div className="relative">
-			<Gradient className="absolute inset-0 md:inset-2 bottom-0 rounded-b-3xl md:rounded-3xl ring-1 ring-inset ring-black/5" />
+			<Gradient className="absolute inset-0 lg:inset-2 bottom-0 rounded-b-3xl lg:rounded-3xl ring-1 ring-inset ring-black/5" />
 			<Container className="relative mx-3">
 				<Navbar
 					banner={

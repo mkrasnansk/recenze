@@ -16,21 +16,18 @@ export const Product = ({ data }) => {
 			<div className="relative flex flex-col gap-4">
 				<ProductTitle data={data} />
 				<div className="flex flex-col lg:flex-row gap-4">
-					<div className="flex flex-col md:flex-row  gap-2 md:gap-5 ">
+					<div className="flex flex-col lg:flex-row  gap-2 md:gap-5 ">
 						<ListProductImagesDesktop size={60} images={data.images.list} />
 						<div className="relative">
 							<Cover cover={data.images.cover} data={data} rating />
-							<div className="absolute bottom-0 flex md:hidden justify-center">
+							<div className="absolute bottom-0 flex lg:hidden justify-center">
 								<ListProductImagesMobile size={60} images={data.images.list} />
 							</div>
 						</div>
 					</div>
-					<div className=" max-h-[500px] border-r border-neutral-400 hidden lg:block"></div>
-					<div className="relative w-1/2 ">
+					<div className="border-r border-neutral-400 hidden lg:block"></div>
+					<div className="relative wfull md:w-1/2 ">
 						<MainProductInfo data={data} />
-						<div className="hidden absolute top-6 right-6 z-40 lg:block">
-							<BackButton />
-						</div>
 					</div>
 				</div>
 				{/* <div className=" hidden md:flex">

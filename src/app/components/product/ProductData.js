@@ -8,17 +8,23 @@ import { MinusItem } from "./components/MinusItem";
 const BrandContent = ({ data }) => {
 	return (
 		<>
-			<div className="mt-4 flex items-center gap-4">
-				<div className="text-2xl font-medium text-gray-950">{data.title}</div>
-				<div className="text-sm/5 text-gray-950/75">
-					<p>{data.seller}</p>
-					<p>{data.brand}</p>
+			<div className=" lg:hidden flex-row items-center gap-4 divide-x divide-dotted divide-neutral-400">
+				<div className="text-xl font-bold uppercase  text-gray-950 bg-gradient-to-r from-amber-950 to-amber-600 bg-clip-text text-transparent">
+					{data.title}
 				</div>
+				<div className="pl-4 text-amber-600">{data.seller}</div>
+				{data.seller !== data.brand && <div className="pl-4 text-amber-600">{data.brand}</div>}
 			</div>
-			<div className="flex flex-col lg:flex-row">
-				<div className="mt-8">
+			<ul className="flex gap-1 list-disc mt-4 ">
+				<li className="text-base font-semibold text-balance text-gray-950">{data.alias}</li>
+				<span className="text-base  text-balance text-gray-950">napisal/a</span>
+			</ul>
+			<div className="text-base text-balance text-gray-950">{data.subtitle}</div>
+			<h3 className="mt-4 text-base font-semibold text-center text-gray-950">Najcastejsie hodnotenie uzivatelov:</h3>
+			<div className="flex flex-col lg:flex-row mt-4">
+				<div className="">
 					<h3 className="text-sm/6 font-medium text-gray-950">
-						Pros: <span className="text-xs/3 text-neutral-500">What We Liked</span>
+						<span className="text-xs/3 text-neutral-500">What We Liked</span>
 					</h3>
 					<ul className=" space-y-2">
 						<PlusItem description={data.city} />
@@ -26,9 +32,8 @@ const BrandContent = ({ data }) => {
 						<PlusItem description={data.address} />
 					</ul>
 				</div>
-				<div className="mt-8">
+				<div className="">
 					<h3 className="text-sm/6 font-medium text-gray-950">
-						Cons:
 						<span className="text-xs/3 text-neutral-500">What We Didn’t Like</span>
 					</h3>
 					<ul className=" space-y-2">

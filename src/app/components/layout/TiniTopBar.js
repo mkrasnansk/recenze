@@ -4,13 +4,13 @@ import { usePathname } from "next/navigation";
 import { Container } from "./Container";
 import { Navbar } from "./Navbar";
 
-export const TiniTopBar = () => {
+export const TiniTopBar = ({ ofBanner = false, customBanner }) => {
 	const t = useI18n();
 	const pathname = usePathname();
 	return (
 		<div>
 			<Container className="relative mx-3">
-				<Navbar banner={t(`bread.${pathname}`)} />
+				<Navbar banner={!!customBanner ? customBanner : !ofBanner && t(`bread.${pathname}`)} />
 			</Container>
 		</div>
 	);

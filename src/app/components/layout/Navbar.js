@@ -3,7 +3,7 @@
 import { useI18n } from "@/locales/client";
 import { handleOpenNotification, handleTemplateNotification } from "@/store/features/notification/notificationSlice";
 import { Button, Disclosure, DisclosureButton, DisclosurePanel } from "@headlessui/react";
-import { ArrowLeftEndOnRectangleIcon, ArrowLeftStartOnRectangleIcon } from "@heroicons/react/24/outline";
+import { ArrowLeftEndOnRectangleIcon, ArrowLeftIcon, ArrowLeftStartOnRectangleIcon } from "@heroicons/react/24/outline";
 import { Bars2Icon } from "@heroicons/react/24/solid";
 import { motion } from "framer-motion";
 import { signIn, signOut, useSession } from "next-auth/react";
@@ -16,6 +16,9 @@ import { SelectDropDownSettings } from "../SelectDropDownSettings";
 import { ThreeSquares } from "../ThreeSquares";
 import { PlusGrid, PlusGridItem, PlusGridRow } from "./PlusGrid";
 import { SelectDropDownSettingsMobile } from "../SelectDropDownSettingsMobile";
+import { BackButton } from "./BackButton";
+import { usePathname, useRouter } from "next/navigation";
+import { cn } from "@/lib/utils";
 
 const links = [
 	// { href: "/pricing", label: "Pricing" },
@@ -73,6 +76,8 @@ function MobileNavButton({ panel }) {
 	const { data: session, status } = useSession();
 	const handleLogIn = () => signIn();
 	const handleLogOut = () => signOut();
+	const pathnname = usePathname();
+	const router = useRouter();
 	// useEffect(() => {
 	// 	if (open) {
 	// 		console.log(open);
@@ -85,10 +90,19 @@ function MobileNavButton({ panel }) {
 	// }, [open]);
 
 	return (
-		<div className="flex  size-12 items-center justify-center self-center rounded-lg text-neutral-500 lg:hidden">
+		<div className="relative flex  size-12 items-center justify-center self-center rounded-lg text-neutral-500 lg:hidden">
 			{status === "authenticated" && <SelectDropDownSettingsMobile />}
 			{/* {status === "authenticated" && <ArrowLeftStartOnRectangleIcon className="size-6" onClick={handleLogOut} />} */}
 			{status === "unauthenticated" && <ArrowLeftEndOnRectangleIcon className="size-6" onClick={handleLogIn} />}
+			{pathnname !== "/" && (
+				<Button
+					type="button"
+					className={cn("z-20 ml-4 px-4  text-sm font-semibold text-amber-950 ")}
+					onClick={() => router.push("/")}
+				>
+					<ArrowLeftIcon className="size-6" />
+				</Button>
+			)}
 		</div>
 	);
 
@@ -151,7 +165,7 @@ export function Navbar({ banner }) {
 				{(panel) => {
 					return (
 						<>
-							<PlusGrid className="pt-12 sm:pt-16">
+							<PlusGrid className="pt-2 lg:pt-16">
 								<PlusGridRow className="relative flex justify-between z-20">
 									<div className="relative flex gap-6">
 										<PlusGridItem className="py-3">

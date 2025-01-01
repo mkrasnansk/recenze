@@ -59,7 +59,7 @@ export const Cover = ({ cover, data, rating }) => {
 			</div>
 			{!!rating && (
 				<div className="absolute top-6 left-6 z-40 md:hidden">
-					<HeartIconToRating  data={data} />
+					<HeartIconToRating data={data} />
 				</div>
 			)}
 			<div className="absolute top-6 right-6 z-40 md:hidden">
@@ -71,7 +71,7 @@ export const Cover = ({ cover, data, rating }) => {
 						<ImageWrapper src={cover} alt={"cover image"} h={500} w={500} className="rounded-md   " />
 					</div>
 				) : (
-					<div className=" rounded-md  bg-neutral-200  flex items-center justify-center ">
+					<div className=" min-h-[200px]  md:w-[500px] md:h-[500px] rounded-md  bg-neutral-200  flex items-center justify-center ">
 						<PhotoIcon className="size-14 text-neutral-300 " />
 					</div>
 				)}
