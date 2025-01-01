@@ -3,12 +3,17 @@ import { useI18n } from "@/locales/client";
 import { CheckIcon, EyeIcon, EyeSlashIcon, XMarkIcon } from "@heroicons/react/24/outline";
 import dayjs from "dayjs";
 import { ButtonIcon } from "../../ButtonIcon";
+import { useRouter } from "next/navigation";
 
 export const TableUserReviews = ({ data, editModal }) => {
 	const t = useI18n();
-
+	const router = useRouter();
 	const handleOpenEditModal = (dataRow) => {
 		editModal(dataRow);
+	};
+
+	const handleOpenDetail = (id) => {
+		router.push(`/product/${id}`);
 	};
 	return (
 		<div className="px-4 sm:px-6 lg:px-8">
@@ -73,11 +78,18 @@ export const TableUserReviews = ({ data, editModal }) => {
 												</div>
 											</td>
 											<td className=" text-sm font-medium ">
-												<div className="flex justify-end items-end">
+												<div className="flex justify-end items-end gap-3">
+													<ButtonIcon
+														press={() => handleOpenDetail(person.id)}
+														icon="EyeIcon"
+														iconType="solid"
+														className="text-teal-400 hover:text-teal-600"
+													/>
+													<div className="border-r border-gray-300 h-6"></div>
 													<ButtonIcon
 														press={() => handleOpenEditModal(person)}
 														icon="PencilIcon"
-														className="me-4 text-green-600"
+														className="me-4 text-blue-700 hover:text-blue-900"
 													/>
 												</div>
 											</td>
