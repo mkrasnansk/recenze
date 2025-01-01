@@ -8,18 +8,13 @@ import { ListProductImagesMobile } from "./ListProductImagesMobile";
 import { ListProductImagesDesktop } from "./ListProductImagesDesktop";
 import { MainProductInfo } from "./MainProductInfo";
 import { ProductData } from "./ProductData";
+import { ProductTitle } from "./components/ProductTitle";
 
 export const Product = ({ data }) => {
 	return (
-		<Container className="relative mt-8">
+		<Container className="relative md:mt-8">
 			<div className="relative flex flex-col gap-4">
-				<div className="flex flex-row items-center gap-4 divide-x divide-dotted divide-neutral-400">
-					<div className="text-3xl font-bold uppercase text-center text-gray-950 bg-gradient-to-r from-amber-950 to-amber-600 bg-clip-text text-transparent">
-						{data.title}
-					</div>
-					<div className="pl-4 text-amber-600">{data.seller}</div>
-					{data.seller !== data.brand && <div className="pl-4 text-amber-600">{data.brand}</div>}
-				</div>
+				<ProductTitle data={data} />
 				<div className="flex flex-col lg:flex-row gap-4">
 					<div className="flex flex-col md:flex-row  gap-2 md:gap-5 ">
 						<ListProductImagesDesktop size={60} images={data.images.list} />
@@ -31,7 +26,7 @@ export const Product = ({ data }) => {
 						</div>
 					</div>
 					<div className=" max-h-[500px] border-r border-neutral-400 hidden lg:block"></div>
-					<div className="relative ">
+					<div className="relative w-1/2 ">
 						<MainProductInfo data={data} />
 						<div className="hidden absolute top-6 right-6 z-40 lg:block">
 							<BackButton />

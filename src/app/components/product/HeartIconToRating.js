@@ -11,8 +11,6 @@ export const HeartIconToRating = ({ data }) => {
 	const [favorites, setFavorites] = useState(productsRating.includes(data.id));
 	const dispatch = useDispatch();
 
-	console.log(data.rating);
-
 	const handleSetFavorite = () => {
 		dispatch(toggleRating({ id: data.id, favorite: !favorites }));
 		updateProductRating({ id: data.id, increase: !favorites });
