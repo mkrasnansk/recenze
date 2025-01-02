@@ -19,6 +19,7 @@
     "@radix-ui/themes": "^3.1.4",
     "@reduxjs/toolkit": "^2.3.0",
     "clsx": "^2.1.1",
+    "cookies-next": "^4.3.0",
     "dayjs": "^1.11.13",
     "framer-motion": "^11.11.10",
     "mysql2": "^3.11.3",
@@ -43,6 +44,7 @@
     "sharp": "^0.33.5",
     "tailwind-merge": "^2.5.4",
     "usehooks-ts": "^3.1.0",
+    "uuid": "^11.0.3",
     "vaul": "^1.1.0",
     "zod": "^3.23.8"
   },

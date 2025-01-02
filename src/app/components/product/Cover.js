@@ -58,12 +58,16 @@ export const Cover = ({ cover, data, rating }) => {
 				<Subheading>cover image</Subheading>
 			</div>
 			{!!rating && (
-				<div className="absolute top-6 left-6 z-40 md:hidden">
-					<HeartIconToRating data={data} />
+				<div className="absolute bg-white/55 ps-10   p-8 rounded-ee-3xl md:hidden">
+					<div className="absolute top-6 left-6 z-40 ">
+						<HeartIconToRating data={data} />
+					</div>
 				</div>
 			)}
-			<div className="absolute top-6 right-6 z-40 md:hidden">
-				<BackButton />
+			<div className="absolute bg-white/55 pe-9 right-0  p-8 rounded-es-3xl md:hidden">
+				<div className="absolute top-6 right-6 z-40 md:hidden">
+					<BackButton classIcon="text-black font-bold size-5 " className="bg-transparent p-0" />
+				</div>
 			</div>
 			<div className="w-full  rounded-md">
 				{!!cover ? (

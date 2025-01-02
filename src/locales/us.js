@@ -140,6 +140,14 @@ const en = {
 			title: "We're working on it!",
 			subtitle: "This feature is still under development.",
 		},
+		addFavorite: {
+			delTitle: "Success",
+			delSubtitle: "The product has been removed from your favorites.",
+			okTitle: "Success",
+			okSubtitle: "The product has been added to your favorites.",
+			unautorizedTitle: "Unauthorized",
+			unautorizedSubtitle: "You must be logged in to add a product to your favorites.",
+		},
 	},
 	cta: {
 		joinUsTitle: "If you want to add a product, you must log in.",

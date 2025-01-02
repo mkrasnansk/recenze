@@ -5,7 +5,7 @@ import { ArrowLeftIcon, BackspaceIcon } from "@heroicons/react/24/outline";
 import { useRouter } from "next/navigation";
 import React from "react";
 
-export const BackButton = ({ href, className }) => {
+export const BackButton = ({ href, className, classIcon }) => {
 	const router = useRouter();
 	return (
 		<div>
@@ -17,7 +17,7 @@ export const BackButton = ({ href, className }) => {
 				)}
 				onClick={() => (!!href ? router.push(href) : router.back())}
 			>
-				<ArrowLeftIcon className="size-6" />
+				<ArrowLeftIcon className={cn("size-6", classIcon)} />
 			</Button>
 		</div>
 	);

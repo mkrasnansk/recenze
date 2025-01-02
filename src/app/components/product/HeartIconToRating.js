@@ -1,10 +1,17 @@
 import { updateProductRating } from "@/actions/db/update/productRating";
+import { cn } from "@/lib/utils";
+import { handleOpenNotification, handleTemplateNotification } from "@/store/features/notification/notificationSlice";
 import { toggleRating } from "@/store/features/rating/ratingSlice";
 import { HeartIcon } from "@heroicons/react/24/outline";
 import { useState } from "react";
 import { useDispatch, useSelector } from "react-redux";
+
+import {
+	AddFavoriteAutorized,
+	AddFavoriteUnautorized,
+	RemoveFavoriteAutorized,
+} from "../notifications/AddFavoriteUnautorized";
 import { Subheading } from "../Text";
-import { cn } from "@/lib/utils";
 
 export const HeartIconToRating = ({ data }) => {
 	const productsRating = useSelector((state) => state.rating.products);
@@ -13,7 +20,22 @@ export const HeartIconToRating = ({ data }) => {
 
 	const handleSetFavorite = () => {
 		dispatch(toggleRating({ id: data.id, favorite: !favorites }));
-		updateProductRating({ id: data.id, increase: !favorites });
+		updateProductRating({ id: data.id, increase: !favorites }).then((e) => {
+			console.log(e);
+			if (e.message === "Unauthorized") {
+				dispatch(handleTemplateNotification(() => <AddFavoriteUnautorized />));
+				dispatch(handleOpenNotification(true));
+			} else if (e.message === "error") {
+			} else if (e.status === 200) {
+				if (!favorites) {
+					dispatch(handleTemplateNotification(() => <AddFavoriteAutorized />));
+				} else {
+					dispatch(handleTemplateNotification(() => <RemoveFavoriteAutorized />));
+				}
+				dispatch(handleOpenNotification(true));
+				setFavorites(!favorites);
+			}
+		});
 	};
 
 	return (

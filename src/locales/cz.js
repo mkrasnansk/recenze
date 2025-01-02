@@ -141,6 +141,14 @@ const cz = {
 			title: "Pracujeme na tom!",
 			subtitle: "Tato funkce je stále ve vývoji.",
 		},
+		addFavorite: {
+			delTitle: "Odstraněno",
+			delSubtitle: "Produkt byl odebrán z oblíbených.",
+			okTitle: "Přidáno",
+			okSubtitle: "Produkt byl přidán do oblíbených.",
+			unautorizedTitle: "Neprihlásený",
+			unautorizedSubtitle: "Pre pridanie produktu do obľúbených musíte byť prihlásený.",
+		},
 	},
 	cta: {
 		joinUsTitle: "Pokud chcete přidat produkt, musíte se k nám přihlásit.",

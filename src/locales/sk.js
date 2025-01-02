@@ -1,3 +1,5 @@
+import { OK } from "zod";
+
 const sk = {
 	cz: "Česky",
 	sk: "Slovensky",
@@ -139,6 +141,14 @@ const sk = {
 		comming: {
 			title: "Pracujeme na tom!",
 			subtitle: "Funkcia je ešte vo vývoji.",
+		},
+		addFavorite: {
+			delTitle: "Odstránené",
+			delSubtitle: "Produkt bol odstránený z obľúbených.",
+			okTitle: "Pridané",
+			okSubtitle: "Produkt bol pridaný do obľúbených.",
+			unautorizedTitle: "Neprihlásený",
+			unautorizedSubtitle: "Pre pridanie do obľúbených sa musíte prihlásiť.",
 		},
 	},
 	cta: {
