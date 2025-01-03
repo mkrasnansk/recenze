@@ -92,8 +92,6 @@ const CommentsContent = ({ data }) => {
 };
 
 export const ProductData = ({ data, rating, brand, properties, comments }) => {
-	console.log(data);
-
 	return (
 		<div className="py-4 px-2">
 			{!!rating && (

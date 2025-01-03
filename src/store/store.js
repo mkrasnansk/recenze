@@ -6,7 +6,7 @@ import rootReducer from "./reducer";
 const persistConfig = {
 	key: "root",
 	storage: storage,
-	whitelist: ["recenze", "rating"],
+	whitelist: ["recenze"],
 	blacklist: ["modalState", "notificationState", "createRecenze", "category", "searching", "overlay"],
 };
 const persistedReducer = persistReducer(persistConfig, rootReducer);

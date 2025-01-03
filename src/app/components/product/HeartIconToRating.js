@@ -1,11 +1,11 @@
-import { updateProductRating } from "@/actions/db/update/productRating";
 import { cn } from "@/lib/utils";
 import { handleOpenNotification, handleTemplateNotification } from "@/store/features/notification/notificationSlice";
-import { toggleRating } from "@/store/features/rating/ratingSlice";
 import { HeartIcon } from "@heroicons/react/24/outline";
-import { useState } from "react";
-import { useDispatch, useSelector } from "react-redux";
+import { useEffect, useState } from "react";
+import { useDispatch } from "react-redux";
 
+import { getFavoritesCountByProductId } from "@/actions/db/favorites/getFavoritesCountByProductId";
+import { updateProductFavorites } from "@/actions/db/favorites/updateProductFavorites";
 import {
 	AddFavoriteAutorized,
 	AddFavoriteUnautorized,
@@ -13,15 +13,35 @@ import {
 } from "../notifications/AddFavoriteUnautorized";
 import { Subheading } from "../Text";
 
+const fetchFavoritesCount = async (id) => {
+	try {
+		const res = await getFavoritesCountByProductId(id);
+		return res;
+	} catch (error) {
+		return false;
+	}
+};
+
 export const HeartIconToRating = ({ data }) => {
-	const productsRating = useSelector((state) => state.rating.products);
-	const [favorites, setFavorites] = useState(productsRating.includes(data.id));
+	const [favorites, setFavorites] = useState(false);
+	const [dataFavorites, setDataFavorites] = useState(null);
 	const dispatch = useDispatch();
 
+	useEffect(() => {
+		fetchFavoritesCount(data.id)
+			.then((e) => {
+				if (e.status === 200) {
+					setDataFavorites(e);
+					setFavorites(e.isFavorite);
+				}
+			})
+			.catch((e) => {
+				setDataFavorites(null);
+			});
+	}, []);
+
 	const handleSetFavorite = () => {
-		dispatch(toggleRating({ id: data.id, favorite: !favorites }));
-		updateProductRating({ id: data.id, increase: !favorites }).then((e) => {
-			console.log(e);
+		updateProductFavorites({ id: data.id, increase: !favorites }).then((e) => {
 			if (e.message === "Unauthorized") {
 				dispatch(handleTemplateNotification(() => <AddFavoriteUnautorized />));
 				dispatch(handleOpenNotification(true));
@@ -42,12 +62,9 @@ export const HeartIconToRating = ({ data }) => {
 		<div className="flex flex-row items-center gap-1">
 			<HeartIcon
 				onClick={handleSetFavorite}
-				className={cn(
-					"size-5 text-amber-700 cursor-pointer hover:scale-105 ",
-					productsRating.includes(data.id) ? "fill-amber-600" : ""
-				)}
+				className={cn("size-5 text-amber-700 cursor-pointer hover:scale-105 ", favorites ? "fill-amber-600" : "")}
 			/>
-			{!!data?.rating && <Subheading className="text-amber-700"> {data.rating}</Subheading>}
+			{!!dataFavorites?.total && <Subheading className="text-amber-700"> {dataFavorites.total}</Subheading>}
 		</div>
 	);
 };
