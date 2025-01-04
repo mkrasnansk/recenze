@@ -1,46 +1,46 @@
 "use client";
-import Loading from "@/app/[locale]/loading";
+import { addCommentActions } from "@/actions/comments/addCommentActions";
 import { fetcher } from "@/lib/utils";
 import { useI18n } from "@/locales/client";
-import React, { useState } from "react";
+import { useState } from "react";
 import useSWR from "swr";
 import { ButtonIcon } from "../ButtonIcon";
-import { PaperAirplaneIcon } from "@heroicons/react/24/outline";
-import { addCommentActions } from "@/actions/comments/addCommentActions";
-import dayjs from "dayjs";
-import { CommentItem } from "./components/CommentItem";
+import { CommentsList } from "./components/CommentsList";
+import { XMarkIcon } from "@heroicons/react/24/outline";
 
 export const ProductComments = ({ id }) => {
 	const t = useI18n();
 	const [message, setMessage] = useState("");
-	const { data, error, isLoading, mutate } = useSWR(`/api/comments/${id}`, fetcher);
+	const [parent, setParent] = useState(null);
+	const { data, error, isLoading, mutate, isValidating } = useSWR(`/api/comments/${id}`, fetcher, {
+		revalidateIfStale: false,
+		revalidateOnFocus: false,
+		revalidateOnReconnect: false,
+	});
 
 	const handleAddComment = () => {
 		// productId, message, reactionToUserId, parentCommentId
 		if (message.trim() === "") {
 			console.log("empty");
-
 			return;
 		}
-		addCommentActions({ productId: id, message, reactionToUserId: null, parentCommentId: null }).then((e) => {
-			console.log(e);
-			if (e.status === 200) {
-				mutate();
+		addCommentActions({ productId: id, message, reactionToUserId: null, parentCommentId: parent.commentId }).then(
+			(e) => {
+				console.log(e);
+				if (e.status === 200) {
+					mutate();
+					setMessage("");
+				}
 			}
-		});
+		);
 	};
-
-	if (isLoading) {
-		return <Loading />;
-	}
-	console.log(data);
 
 	return (
 		<div className="p-4">
 			<div className="bg-neutral-200 p-4 rounded-md flex flex-col">
 				<div className="relative flex flex-col gap-1">
 					<textarea
-						className="block w-full rounded py-1.5  shadow-sm  text-sm border border-neutral-500 bg-neutral-100 "
+						className="block w-full rounded py-1.5  shadow-sm  text-sm border border-neutral-500 bg-neutral-100/50 "
 						type="text"
 						name="message"
 						id="message"
@@ -49,7 +49,19 @@ export const ProductComments = ({ id }) => {
 						onChange={(e) => setMessage(e.target.value)}
 						value={message}
 					/>
-					<div className="flex justify-end">
+					<div className="flex justify-end items-center gap-4">
+						{parent && (
+							<div className="flex gap-2 items-center">
+								<XMarkIcon
+									className="size-4 cursor-pointer text-neutral-600 hover:text-amber-800"
+									onClick={() => setParent(null)}
+								/>
+								<div className="size-4 rounded-full bg-amber-600"></div>
+								<div>
+									{t("comments.reactioTo")} <span className="text-amber-800">{parent.alias}</span>
+								</div>
+							</div>
+						)}
 						<ButtonIcon
 							type="button"
 							press={handleAddComment}
@@ -62,22 +74,7 @@ export const ProductComments = ({ id }) => {
 						></ButtonIcon>
 					</div>
 				</div>
-				<div className="flex gap-4 items-center mb-4">
-					<div className="text-xl font-semibold">{t("comments.title")}</div>
-					<div className="bg-amber-600 py-1.5 px-3 text-neutral-50 rounded">{data.length}</div>
-				</div>
-				<div className="flex flex-col gap-2">
-					{data.map((comment, index) => {
-						return (
-							<div
-								key={index}
-								className="odd:border-b odd:border-amber-500/30 even:border-b even:border-neutral-100 px-3 py-2 rounded "
-							>
-								<CommentItem comment={comment} />
-							</div>
-						);
-					})}
-				</div>
+				<CommentsList data={data} loading={isLoading || isValidating} parent={parent} setParent={setParent} />
 			</div>
 		</div>
 	);
