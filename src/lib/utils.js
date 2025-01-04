@@ -64,22 +64,11 @@ export function isEmptyObject(obj) {
 	return Object.keys(obj).length === 0;
 }
 
-export const fetcher = async (url) => {
-	const res = await fetch(url, {
-		method: "get",
-		next: { revalidate: 36000 },
-	});
-
-	/*if (!res.ok) {
-		const error = new Error("An error occurred while fetching the data.");
-		error.info = await res.json();
-		error.status = res.status;
-		throw error;
-	}*/
-
-	const data = await res.json();
-	return data;
-};
+export const fetcher = (url) =>
+	fetch(url, {
+		method: "GET",
+		next: { revalidate: 500 },
+	}).then((r) => r.json());
 
 export const wait = (ms) => new Promise((res) => setTimeout(res, ms));
 
@@ -100,7 +89,6 @@ export const getUniqueOptions = (data, column) => {
 
 	return Array.from(uniqueVals).map((u) => ({ value: u, label: u }));
 };
-
 
 export const transformLocaleString = (locale, cs, enGB, sk) => {
 	switch (locale) {

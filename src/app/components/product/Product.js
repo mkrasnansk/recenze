@@ -9,6 +9,7 @@ import { ListProductImagesDesktop } from "./ListProductImagesDesktop";
 import { MainProductInfo } from "./MainProductInfo";
 import { ProductData } from "./ProductData";
 import { ProductTitle } from "./components/ProductTitle";
+import { ProductComments } from "./ProductComments";
 
 export const Product = ({ data }) => {
 	return (
@@ -29,6 +30,9 @@ export const Product = ({ data }) => {
 					<div className="relative wfull md:w-1/2 ">
 						<MainProductInfo data={data} />
 					</div>
+				</div>
+				<div>
+					<ProductComments id={data.id} />
 				</div>
 				{/* <div className=" hidden md:flex">
 					<div className="md:hidden grid grid-cols-1 w-full rounded-4xl ring-1 h-full ring-neutral-200/5  max-lg:w-lg max-lg:max-w-lg bg-neutral-300/5">

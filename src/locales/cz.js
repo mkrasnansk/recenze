@@ -334,6 +334,12 @@ const cz = {
 			signature: "S pozdravem, Tým Recenze.sk",
 		},
 	},
+	comments: {
+		replyButton: "Odpovědět",
+		placeholder: "Napište komentář...",
+		sendButton: "Odeslat",
+		title: "Komentáře",
+	},
 };
 
 export default cz;

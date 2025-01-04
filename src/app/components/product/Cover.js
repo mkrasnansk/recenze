@@ -72,10 +72,10 @@ export const Cover = ({ cover, data, rating }) => {
 			<div className="w-full  rounded-md">
 				{!!cover ? (
 					<div className=" ">
-						<ImageWrapper src={cover} alt={"cover image"} h={500} w={500} className="rounded-md   " />
+						<ImageWrapper src={cover} alt={"cover image"} h={500} w={500} className="rounded-md   max-h-[500px]" />
 					</div>
 				) : (
-					<div className=" min-h-[200px]  md:w-[500px] md:h-[500px] rounded-md  bg-neutral-200  flex items-center justify-center ">
+					<div className=" min-h-[200px]   md:w-[500px] md:h-[500px] rounded-md  bg-neutral-200  flex items-center justify-center ">
 						<PhotoIcon className="size-14 text-neutral-300 " />
 					</div>
 				)}

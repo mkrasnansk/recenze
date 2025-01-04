@@ -333,6 +333,12 @@ const en = {
 			signature: "Sincerely, The Recenze.sk Team",
 		},
 	},
+	comments: {
+		replyButton: "Reply",
+		placeholder: "Write a comment...",
+		sendButton: "Send",
+		title: "Comments",
+	},
 };
 
 export default en;

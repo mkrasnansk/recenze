@@ -336,6 +336,12 @@ const sk = {
 			signature: "S pozdravom, Tím Recenze.sk",
 		},
 	},
+	comments: {
+		replyButton: "Odpovedať",
+		placeholder: "Napíšte komentár...",
+		sendButton: "Odoslať",
+		title: "Komentáre",
+	},
 };
 
 export default sk;
