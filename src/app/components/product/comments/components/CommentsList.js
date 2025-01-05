@@ -42,10 +42,6 @@ export const CommentsList = ({ data, loading, parent, setParent, mutate }) => {
 	if (loading) {
 		return (
 			<>
-				<div className="flex gap-4 items-center mb-4">
-					<div className="text-xl font-semibold">{t("comments.title")}</div>
-					<div className="bg-neutral-600 py-1.5 px-3 size-9 text-neutral-50 rounded animate-pulse"></div>
-				</div>
 				<div className="flex flex-col gap-2 ">
 					{[1, 2, 3].map((comment, index) => {
 						return (
@@ -64,10 +60,6 @@ export const CommentsList = ({ data, loading, parent, setParent, mutate }) => {
 
 	return (
 		<>
-			<div className="flex gap-4 items-center mb-4">
-				<div className="text-xl font-semibold">{t("comments.title")}</div>
-				<div className="bg-amber-600 py-1.5 px-3 text-neutral-50 rounded">{mainComments.length}</div>
-			</div>
 			<div className="flex flex-col gap-2">
 				{mainComments.map((comment, index) => {
 					return (

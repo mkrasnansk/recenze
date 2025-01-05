@@ -9,7 +9,7 @@ import { ListProductImagesDesktop } from "./ListProductImagesDesktop";
 import { MainProductInfo } from "./MainProductInfo";
 import { ProductData } from "./ProductData";
 import { ProductTitle } from "./components/ProductTitle";
-import { ProductComments } from "./ProductComments";
+import { ProductComments } from "./comments/ProductComments";
 
 export const Product = ({ data }) => {
 	return (

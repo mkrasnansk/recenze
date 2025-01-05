@@ -1,7 +1,7 @@
 "use client";
 import dayjs from "dayjs";
 import React from "react";
-import { ButtonIcon } from "../../ButtonIcon";
+import { ButtonIcon } from "../../../ButtonIcon";
 import { useI18n } from "@/locales/client";
 import { ArrowTurnDownRightIcon } from "@heroicons/react/24/outline";
 import { cn } from "@/lib/utils";
@@ -10,7 +10,7 @@ import { useSession } from "next-auth/react";
 import { useDispatch } from "react-redux";
 import { removeCommentActions } from "@/actions/comments/removeCommentActions";
 import { handleOpenNotification, handleTemplateNotification } from "@/store/features/notification/notificationSlice";
-import { AddCommentUnautorized, RemoveCommentAutorized } from "../../notifications/AddCommentUnautorized";
+import { AddCommentUnautorized, RemoveCommentAutorized } from "../../../notifications/AddCommentUnautorized";
 
 export const CommentItem = ({ comment, parent, setParent, subComments, mutate }) => {
 	const dispatch = useDispatch();

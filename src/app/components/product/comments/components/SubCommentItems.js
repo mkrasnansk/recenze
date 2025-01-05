@@ -4,9 +4,9 @@ import { ArrowTurnLeftUpIcon, ArrowTurnUpLeftIcon, ChevronDownIcon } from "@hero
 import dayjs from "dayjs";
 import { useSession } from "next-auth/react";
 import React from "react";
-import { ButtonIcon } from "../../ButtonIcon";
+import { ButtonIcon } from "../../../ButtonIcon";
 import { removeCommentActions } from "@/actions/comments/removeCommentActions";
-import { AddCommentUnautorized, RemoveCommentAutorized } from "../../notifications/AddCommentUnautorized";
+import { AddCommentUnautorized, RemoveCommentAutorized } from "../../../notifications/AddCommentUnautorized";
 import { useDispatch } from "react-redux";
 import { handleOpenNotification, handleTemplateNotification } from "@/store/features/notification/notificationSlice";
 
