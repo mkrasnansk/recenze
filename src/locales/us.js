@@ -338,6 +338,9 @@ const en = {
 		placeholder: "Write a comment...",
 		sendButton: "Send",
 		title: "Comments",
+		like: "Like",
+		dislike: "Dislike",
+		reactionTo: "Reaction to",
 	},
 };
 

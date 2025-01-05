@@ -1,21 +1,26 @@
 "use client";
-import dayjs from "dayjs";
-import React from "react";
-import { ButtonIcon } from "../../../ButtonIcon";
-import { useI18n } from "@/locales/client";
-import { ArrowTurnDownRightIcon } from "@heroicons/react/24/outline";
+import { removeCommentActions } from "@/actions/comments/removeCommentActions";
 import { cn } from "@/lib/utils";
-import { SubCommentItems } from "./SubCommentItems";
+import { useI18n } from "@/locales/client";
+import { handleOpenNotification, handleTemplateNotification } from "@/store/features/notification/notificationSlice";
+import dayjs from "dayjs";
 import { useSession } from "next-auth/react";
 import { useDispatch } from "react-redux";
-import { removeCommentActions } from "@/actions/comments/removeCommentActions";
-import { handleOpenNotification, handleTemplateNotification } from "@/store/features/notification/notificationSlice";
+import { ButtonIcon } from "../../../ButtonIcon";
 import { AddCommentUnautorized, RemoveCommentAutorized } from "../../../notifications/AddCommentUnautorized";
+import { SubCommentItems } from "./SubCommentItems";
+import { useState } from "react";
 
 export const CommentItem = ({ comment, parent, setParent, subComments, mutate }) => {
 	const dispatch = useDispatch();
 	const t = useI18n();
 	const { data: session, status } = useSession();
+	const [reactionType, setReactionType] = useState(null);
+
+	const handleLikeToggler = (type) => {
+		setReactionType(type);
+	};
+	console.log(comment);
 
 	const handleRemoveMainComment = (id) => {
 		console.log(id);
@@ -55,13 +60,31 @@ export const CommentItem = ({ comment, parent, setParent, subComments, mutate })
 					<div>{comment.alias}</div>
 					<div className="text-xs/3 text-neutral-500 ">{dayjs(comment.created_at).format("DD. MM. YYYY HH:mm")}</div>
 					{!!session && (
-						<ButtonIcon
-							icon="ArrowTurnDownRightIcon"
-							name={t("comments.replyButton")}
-							type="button"
-							press={() => setParent(comment)}
-							className="bg-neutral-300 px-2 py-1 text-xs"
-						/>
+						<>
+							<ButtonIcon
+								icon="HandThumbUpIcon"
+								name={t("comments.like")}
+								type="button"
+								press={() => handleLikeToggler(reactionType === "like" ? null : "like")}
+								className={cn("bg-neutral-300 px-2 py-1 text-xs", reactionType === "like" ? "text-green-600" : "")}
+								iconType={reactionType === "like" ? "solid" : "outline"}
+							/>
+							<ButtonIcon
+								icon="HandThumbDownIcon"
+								name={t("comments.dislike")}
+								type="button"
+								press={() => handleLikeToggler(reactionType === "dislike" ? null : "dislike")}
+								className={cn("bg-neutral-300 px-2 py-1 text-xs", reactionType === "dislike" ? "text-red-600" : "")}
+								iconType={reactionType === "dislike" ? "solid" : "outline"}
+							/>
+							<ButtonIcon
+								icon="ArrowTurnDownRightIcon"
+								name={t("comments.replyButton")}
+								type="button"
+								press={() => setParent(comment)}
+								className="bg-neutral-300 px-2 py-1 text-xs"
+							/>
+						</>
 					)}
 					{comment.userId === session?.id && (
 						<ButtonIcon
@@ -71,6 +94,7 @@ export const CommentItem = ({ comment, parent, setParent, subComments, mutate })
 							className="bg-neutral-300 px-2 py-1 text-xs"
 						/>
 					)}
+					<div className="border-2 border-neutral-300 px-2 py-1.5 text-xs">{t("comments.votes")}</div>
 				</div>
 				<div className="flex gap-1  mb-2">
 					<div className="size-2 border-b mt-1.5 border-neutral-400  "></div>

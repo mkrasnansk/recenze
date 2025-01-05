@@ -341,6 +341,9 @@ const sk = {
 		placeholder: "Napíšte komentár...",
 		sendButton: "Odoslať",
 		title: "Komentáre",
+		like: "Páči sa mi",
+		dislike: "Nepáči sa mi",
+		reactionTo: "Reakcia na",
 	},
 };
 

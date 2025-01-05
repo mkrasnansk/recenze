@@ -35,8 +35,6 @@ export const ProductComments = ({ id }) => {
 			reactionToUserId: null,
 			parentCommentId: !!parent?.commentId ? parent.commentId : null,
 		}).then((e) => {
-			console.log(e, "RESS ADD");
-
 			if (e.message === "Unauthorized") {
 				dispatch(handleTemplateNotification(() => <AddCommentUnautorized />));
 				dispatch(handleOpenNotification(true));
