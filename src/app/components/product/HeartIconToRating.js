@@ -28,6 +28,8 @@ export const HeartIconToRating = ({ data }) => {
 	const dispatch = useDispatch();
 
 	useEffect(() => {
+		console.log(data,'+----------------');
+
 		fetchFavoritesCount(data.id)
 			.then((e) => {
 				if (e.status === 200) {

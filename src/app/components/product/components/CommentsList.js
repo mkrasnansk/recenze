@@ -24,7 +24,7 @@ const Sceleton = () => {
 	);
 };
 
-export const CommentsList = ({ data, loading, parent, setParent }) => {
+export const CommentsList = ({ data, loading, parent, setParent, mutate }) => {
 	const t = useI18n();
 
 	const [mainComments, setMainComments] = useState([]);
@@ -80,6 +80,7 @@ export const CommentsList = ({ data, loading, parent, setParent }) => {
 								parent={parent}
 								setParent={setParent}
 								subComments={subComments.filter((e) => e.parentCommentId === comment.commentId)}
+								mutate={mutate}
 							/>
 						</div>
 					);

@@ -7,9 +7,14 @@ import useSWR from "swr";
 import { ButtonIcon } from "../ButtonIcon";
 import { CommentsList } from "./components/CommentsList";
 import { XMarkIcon } from "@heroicons/react/24/outline";
+import { useDispatch } from "react-redux";
+import { handleOpenNotification, handleTemplateNotification } from "@/store/features/notification/notificationSlice";
+import { AddFavoriteUnautorized } from "../notifications/AddFavoriteUnautorized";
+import { AddCommentAutorized, AddCommentUnautorized } from "../notifications/AddCommentUnautorized";
 
 export const ProductComments = ({ id }) => {
 	const t = useI18n();
+	const dispatch = useDispatch();
 	const [message, setMessage] = useState("");
 	const [parent, setParent] = useState(null);
 	const { data, error, isLoading, mutate, isValidating } = useSWR(`/api/comments/${id}`, fetcher, {
@@ -24,15 +29,25 @@ export const ProductComments = ({ id }) => {
 			console.log("empty");
 			return;
 		}
-		addCommentActions({ productId: id, message, reactionToUserId: null, parentCommentId: parent.commentId }).then(
-			(e) => {
-				console.log(e);
-				if (e.status === 200) {
-					mutate();
-					setMessage("");
-				}
+		addCommentActions({
+			productId: id,
+			message,
+			reactionToUserId: null,
+			parentCommentId: !!parent?.commentId ? parent.commentId : null,
+		}).then((e) => {
+			console.log(e, "RESS ADD");
+
+			if (e.message === "Unauthorized") {
+				dispatch(handleTemplateNotification(() => <AddCommentUnautorized />));
+				dispatch(handleOpenNotification(true));
 			}
-		);
+			if (e.status === 200) {
+				dispatch(handleTemplateNotification(() => <AddCommentAutorized />));
+				dispatch(handleOpenNotification(true));
+				mutate();
+				setMessage("");
+			}
+		});
 	};
 
 	return (
@@ -74,7 +89,13 @@ export const ProductComments = ({ id }) => {
 						></ButtonIcon>
 					</div>
 				</div>
-				<CommentsList data={data} loading={isLoading || isValidating} parent={parent} setParent={setParent} />
+				<CommentsList
+					data={data}
+					loading={isLoading || isValidating}
+					parent={parent}
+					setParent={setParent}
+					mutate={() => mutate()}
+				/>
 			</div>
 		</div>
 	);
