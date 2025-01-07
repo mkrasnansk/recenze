@@ -9,24 +9,46 @@ import { useDispatch } from "react-redux";
 import { ButtonIcon } from "../../../ButtonIcon";
 import { AddCommentUnautorized, RemoveCommentAutorized } from "../../../notifications/AddCommentUnautorized";
 import { SubCommentItems } from "./SubCommentItems";
-import { useState } from "react";
+import { useEffect, useState } from "react";
+import { addCommentReActions } from "@/actions/comments/addCommentReActions";
+import { CheckBadgeIcon } from "@heroicons/react/20/solid";
 
-export const CommentItem = ({ comment, parent, setParent, subComments, mutate }) => {
+export const CommentItem = ({ comment, reactions, parent, setParent, subComments, mutate }) => {
 	const dispatch = useDispatch();
 	const t = useI18n();
 	const { data: session, status } = useSession();
 	const [reactionType, setReactionType] = useState(null);
+	const [countVotes, setCountVotes] = useState(0);
+	const [greenFlag, setGreenFlag] = useState(false);
+
+	useEffect(() => {
+		const currentReaction = !!session ? reactions.find((e) => e.reactionUserId === session.id) : null;
+		if (!!currentReaction) {
+			setReactionType(currentReaction.reactionType);
+			setCountVotes(currentReaction.totalReactions);
+		} else {
+			setCountVotes(reactions[0].totalReactions);
+		}
+
+		const dis = reactions.filter((e) => e.reactionType === "dislike");
+		const like = reactions.filter((e) => e.reactionType === "like");
+
+		setGreenFlag(like > dis);
+	}, []);
 
 	const handleLikeToggler = (type) => {
-		setReactionType(type);
+		addCommentReActions({ commentId: comment.commentId, productId: comment.productId, reactionType: type }).then(
+			(e) => {
+				if (e.status === 200) {
+					setReactionType(type);
+				}
+			}
+		);
 	};
-	console.log(comment);
 
 	const handleRemoveMainComment = (id) => {
 		console.log(id);
 		removeCommentActions(id).then((e) => {
-			console.log(e, "RESS DELETE");
-
 			if (e.message === "Unauthorized") {
 				dispatch(handleTemplateNotification(() => <AddCommentUnautorized />));
 				dispatch(handleOpenNotification(true));
@@ -50,6 +72,11 @@ export const CommentItem = ({ comment, parent, setParent, subComments, mutate })
 					parent?.commentId === comment.commentId ? "bg-amber-600" : ""
 				)}
 			>
+				{greenFlag && (
+					<div className="absolute -top-3 -left-3">
+						<CheckBadgeIcon className="size-7   fill-green-600" />
+					</div>
+				)}
 				<div className="uppercase text-neutral-50  ">
 					{comment.alias.slice(0, 1)}
 					{comment.alias.slice(-1)}
@@ -94,7 +121,9 @@ export const CommentItem = ({ comment, parent, setParent, subComments, mutate })
 							className="bg-neutral-300 px-2 py-1 text-xs"
 						/>
 					)}
-					<div className="border-2 border-neutral-300 px-2 py-1.5 text-xs">{t("comments.votes")}</div>
+					<div className="border-2 border-neutral-300 px-2 py-1.5 text-xs">
+						{t("comments.votesCount")}: {countVotes}
+					</div>
 				</div>
 				<div className="flex gap-1  mb-2">
 					<div className="size-2 border-b mt-1.5 border-neutral-400  "></div>

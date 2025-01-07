@@ -344,6 +344,7 @@ const sk = {
 		like: "Páči sa mi",
 		dislike: "Nepáči sa mi",
 		reactionTo: "Reakcia na",
+		votesCount: "Počet hlasov",
 	},
 };
 

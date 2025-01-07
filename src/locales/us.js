@@ -341,6 +341,7 @@ const en = {
 		like: "Like",
 		dislike: "Dislike",
 		reactionTo: "Reaction to",
+		votesCount: "Votes count",
 	},
 };
 

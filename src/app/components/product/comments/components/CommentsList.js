@@ -29,13 +29,15 @@ export const CommentsList = ({ data, loading, parent, setParent, mutate }) => {
 
 	const [mainComments, setMainComments] = useState([]);
 	const [subComments, setSubComments] = useState([]);
+	const [reactions, setReactions] = useState([]);
 
 	useEffect(() => {
-		if (data) {
-			const main = data.filter((e) => !e.parentCommentId);
-			const sub = data.filter((e) => e.parentCommentId);
+		if (!!data?.comments) {
+			const main = data.comments.filter((e) => !e.parentCommentId);
+			const sub = data.comments.filter((e) => e.parentCommentId);
 			setMainComments(main);
 			setSubComments(sub);
+			setReactions(data?.reactions);
 		}
 	}, [data]);
 
@@ -70,6 +72,7 @@ export const CommentsList = ({ data, loading, parent, setParent, mutate }) => {
 							<CommentItem
 								comment={comment}
 								parent={parent}
+								reactions={reactions.filter((e) => e.commentId === comment.commentId)}
 								setParent={setParent}
 								subComments={subComments.filter((e) => e.parentCommentId === comment.commentId)}
 								mutate={mutate}

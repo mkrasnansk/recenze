@@ -15,10 +15,7 @@ export const SubCommentItems = ({ subComments, mutate }) => {
 	const { data: session, status } = useSession();
 
 	const handleRemoveSubComment = (id) => {
-		console.log(id);
 		removeCommentActions(id).then((e) => {
-			console.log(e, "RESS DELETE");
-
 			if (e.message === "Unauthorized") {
 				dispatch(handleTemplateNotification(() => <AddCommentUnautorized />));
 				dispatch(handleOpenNotification(true));
@@ -34,7 +31,6 @@ export const SubCommentItems = ({ subComments, mutate }) => {
 	if (!subComments.length) {
 		return;
 	}
-	console.log(subComments);
 
 	return (
 		<div className="ms-6 ">

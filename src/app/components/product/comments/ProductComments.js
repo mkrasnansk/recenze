@@ -26,7 +26,6 @@ export const ProductComments = ({ id }) => {
 	const handleAddComment = () => {
 		// productId, message, reactionToUserId, parentCommentId
 		if (message.trim() === "") {
-			console.log("empty");
 			return;
 		}
 		addCommentActions({
@@ -57,7 +56,7 @@ export const ProductComments = ({ id }) => {
 							{t("comments.title")}
 
 							<div className="bg-neutral-600 py-0.5 px-2 rounded  text-xs font-thin text-neutral-50">
-								{!!data?.length ? data.filter((e) => !e.parentCommentId).length : 0}
+								{!!data?.comments?.length ? data.comments.filter((e) => !e.parentCommentId).length : 0}
 							</div>
 						</Subheading>
 					</div>
@@ -81,7 +80,7 @@ export const ProductComments = ({ id }) => {
 									/>
 									<div className="size-4 rounded-full bg-amber-600"></div>
 									<div>
-										{t("comments.reactioTo")} <span className="text-amber-800">{parent.alias}</span>
+										{t("comments.reactionTo")} <span className="text-amber-800">{parent.alias}</span>
 									</div>
 								</div>
 							)}

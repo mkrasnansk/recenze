@@ -334,15 +334,16 @@ const cz = {
 			signature: "S pozdravem, Tým Recenze.sk",
 		},
 	},
-    comments: {
-        replyButton: "Odpovědět",
-        placeholder: "Napište komentář...",
-        sendButton: "Odeslat",
-        title: "Komentáře",
-        like: "Líbí se mi",
-        dislike: "Nelíbí se mi",
-        reactionTo: "Reakce na",
-    },
+	comments: {
+		replyButton: "Odpovědět",
+		placeholder: "Napište komentář...",
+		sendButton: "Odeslat",
+		title: "Komentáře",
+		like: "Líbí se mi",
+		dislike: "Nelíbí se mi",
+		reactionTo: "Reakce na",
+		votesCount: "Počet hlasů",
+	},
 };
 
 export default cz;
