@@ -1,15 +1,13 @@
 "use client";
 
-import { BackButton } from "../layout/BackButton";
 import { Container } from "../layout/Container";
-import { Subheading } from "../Text";
-import { Cover } from "./Cover";
-import { ListProductImagesMobile } from "./ListProductImagesMobile";
-import { ListProductImagesDesktop } from "./ListProductImagesDesktop";
-import { MainProductInfo } from "./MainProductInfo";
-import { ProductData } from "./ProductData";
-import { ProductTitle } from "./components/ProductTitle";
 import { ProductComments } from "./comments/ProductComments";
+import { ProductTitle } from "./components/ProductTitle";
+import { Cover } from "./Cover";
+import { ProductEvaluation } from "./evaluation/ProductEvaluation";
+import { ListProductImagesDesktop } from "./ListProductImagesDesktop";
+import { ListProductImagesMobile } from "./ListProductImagesMobile";
+import { MainProductInfo } from "./MainProductInfo";
 
 export const Product = ({ data }) => {
 	return (
@@ -31,7 +29,8 @@ export const Product = ({ data }) => {
 						<MainProductInfo data={data} />
 					</div>
 				</div>
-				<div>
+				<div className=" flex flex-col gap-1 p-4 ">
+					<ProductEvaluation id={data.id} />
 					<ProductComments id={data.id} />
 				</div>
 				{/* <div className=" hidden md:flex">

@@ -1,7 +1,32 @@
 import { cn } from "@/lib/utils";
-import React from "react";
+import { ExclamationCircleIcon } from "@heroicons/react/24/outline";
+import React, { useState } from "react";
+import { Tooltip } from "./Tooltip";
 
-export const TextTruncate = ({ className, children, size }) => {
+const getPosibleTooltip = (children, size) => {
+	switch (size) {
+		case "xxs":
+			return children.length > 3;
+		case "xs":
+			return children.length > 8;
+		case "md":
+			return children.length > 19;
+		case "lg":
+			return children.length > 27;
+		case "xl":
+			return children.length > 35;
+		case "2xl":
+			return children.length > 51;
+		case "3xl":
+			return children.length > 70;
+		default:
+			return children.length > 19;
+	}
+};
+
+export const TextTruncate = ({ className, children, size, tooltip }) => {
+	const [posibleTooltip, setPosibleTooltip] = useState(getPosibleTooltip(children, size));
+
 	const wSize =
 		size === "xxs"
 			? ` max-w-[50px] `
@@ -18,5 +43,16 @@ export const TextTruncate = ({ className, children, size }) => {
 			: size === "3xl"
 			? " max-w-[1200px] "
 			: " max-w-[200px] ";
-	return <div className={cn("inline-block truncate", wSize, className)}>{children}</div>;
+	return (
+		<div className={cn("inline-block truncate ", wSize, className)}>
+			{children}
+			{!!tooltip && posibleTooltip && (
+				<div className="absolute top-0 -right-6 mt-1">
+					<Tooltip message={children}>
+						<ExclamationCircleIcon className=" size-4" />
+					</Tooltip>
+				</div>
+			)}
+		</div>
+	);
 };
