@@ -18,6 +18,9 @@ export const Tooltip = ({ message, children, direction = "right", className }) =
 					"left-1/2 -translate-x-1/2": direction === "top",
 					"left-0": direction === "left",
 					"right-0": direction === "right",
+					"left-1/2 -translate-x-1/2 -bottom-full z-10 inset-0 ": direction === "bottom",
+					" right-full top-full z-10  ": direction === "bottomright",
+					" left-full top-full z-10  ": direction === "bottomleft",
 					flex: show,
 				})}
 			>
@@ -27,6 +30,8 @@ export const Tooltip = ({ message, children, direction = "right", className }) =
 				<div
 					className={cn("size-3 -mt-2 rotate-45 bg-surfaces-basic-intense", {
 						hidden: direction === "top",
+						hidden: direction === "bottom",
+						hidden: direction === "bottomright",
 						"ms-1.5 self-start": direction === "left",
 						"me-1.5 self-end": direction === "right",
 					})}

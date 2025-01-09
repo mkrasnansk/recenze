@@ -150,6 +150,14 @@ const sk = {
 			unautorizedTitle: "Neprihlásený",
 			unautorizedSubtitle: "Pre pridanie do obľúbených sa musíte prihlásiť.",
 		},
+		evaluation: {
+			delTitle: "Odstránené",
+			delSubtitle: "Hodnotenie bolo odstránené.",
+			okTitle: "Pridané",
+			okSubtitle: "Hodnotenie bolo pridané.",
+			unautorizedTitle: "Neprihlásený",
+			unautorizedSubtitle: "Pre pridanie hodnotenia sa musíte prihlásiť.",
+		},
 	},
 	cta: {
 		joinUsTitle: "Ak chcete pridať produkt, musíte sa k nám prihlásiť.",
@@ -345,6 +353,11 @@ const sk = {
 		dislike: "Nepáči sa mi",
 		reactionTo: "Reakcia na",
 		votesCount: "Počet hlasov",
+	},
+	evaluation: {
+		positive: "Pozitívne",
+		negative: "Negatívne",
+		addButton: "Pridať",
 	},
 };
 

@@ -148,6 +148,14 @@ const en = {
 			unautorizedTitle: "Unauthorized",
 			unautorizedSubtitle: "You must be logged in to add a product to your favorites.",
 		},
+		evaluation: {
+			delTitle: "Success",
+			delSubtitle: "The evaluation has been removed.",
+			okTitle: "Success",
+			okSubtitle: "The evaluation has been added.",
+			unautorizedTitle: "Unauthorized",
+			unautorizedSubtitle: "You must be logged in to evaluate the product.",
+		},
 	},
 	cta: {
 		joinUsTitle: "If you want to add a product, you must log in.",
@@ -342,6 +350,11 @@ const en = {
 		dislike: "Dislike",
 		reactionTo: "Reaction to",
 		votesCount: "Votes count",
+	},
+	evaluation: {
+		positive: "Positive",
+		negative: "Negative",
+		addButton: "Add",
 	},
 };
 

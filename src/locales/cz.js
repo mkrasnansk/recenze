@@ -149,6 +149,14 @@ const cz = {
 			unautorizedTitle: "Neprihlásený",
 			unautorizedSubtitle: "Pre pridanie produktu do obľúbených musíte byť prihlásený.",
 		},
+		evaluation: {
+			delTitle: "Odstraněno",
+			delSubtitle: "Hodnocení bylo odebráno.",
+			okTitle: "Přidáno",
+			okSubtitle: "Hodnocení bylo přidáno.",
+			unautorizedTitle: "Neprihlásený",
+			unautorizedSubtitle: "Pro přidání hodnocení musíte být přihlášený.",
+		},
 	},
 	cta: {
 		joinUsTitle: "Pokud chcete přidat produkt, musíte se k nám přihlásit.",
@@ -343,6 +351,11 @@ const cz = {
 		dislike: "Nelíbí se mi",
 		reactionTo: "Reakce na",
 		votesCount: "Počet hlasů",
+	},
+	evaluation: {
+		positive: "Pozitivní",
+		negative: "Negativní",
+		addButton: "Přidat",
 	},
 };
 

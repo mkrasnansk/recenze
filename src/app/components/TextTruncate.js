@@ -24,7 +24,7 @@ const getPosibleTooltip = (children, size) => {
 	}
 };
 
-export const TextTruncate = ({ className, children, size, tooltip }) => {
+export const TextTruncate = ({ className, children, size, tooltip, direction = "top" }) => {
 	const [posibleTooltip, setPosibleTooltip] = useState(getPosibleTooltip(children, size));
 
 	const wSize =
@@ -48,7 +48,7 @@ export const TextTruncate = ({ className, children, size, tooltip }) => {
 			{children}
 			{!!tooltip && posibleTooltip && (
 				<div className="absolute top-0 -right-6 mt-1">
-					<Tooltip message={children}>
+					<Tooltip message={children} direction={direction}>
 						<ExclamationCircleIcon className=" size-4" />
 					</Tooltip>
 				</div>
