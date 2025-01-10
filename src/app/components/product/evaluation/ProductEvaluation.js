@@ -159,7 +159,7 @@ export const ProductEvaluation = ({ id }) => {
 					<div className="w-full flex flex-row mt-2 border rounded border-neutral-600">
 						<div className="w-4/5 ">
 							<Input
-								className="   text-sm"
+								className=" w-full  text-sm"
 								type="text"
 								value={prosState}
 								onChange={(e) => setProsState(e.target.value)}
@@ -209,7 +209,7 @@ export const ProductEvaluation = ({ id }) => {
 					<div className="w-full flex flex-row mt-2 border rounded border-neutral-600">
 						<div className="w-4/5 ">
 							<Input
-								className="    text-sm"
+								className="  w-full  text-sm"
 								type="text"
 								value={disState}
 								onChange={(e) => setDisState(e.target.value)}
