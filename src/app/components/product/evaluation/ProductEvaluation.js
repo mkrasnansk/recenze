@@ -14,114 +14,88 @@ import { AddFavoriteUnautorized } from "../../notifications/AddFavoriteUnautoriz
 import { useDispatch } from "react-redux";
 import { handleOpenNotification, handleTemplateNotification } from "@/store/features/notification/notificationSlice";
 import { AddVotesUnautorized } from "../../notifications/AddVotesUnautorized";
+import { getProductVotes } from "@/actions/db/votes/getProductVotes";
+import { deleteVoteDis } from "@/actions/db/votes/dis/deleteVoteDis";
+import { addVoteDis } from "@/actions/db/votes/dis/InsertVoteDis";
+import { deleteVotePros } from "@/actions/db/votes/pros/deleteVotePros";
+import { addVotePros } from "@/actions/db/votes/pros/InsertVotePros";
 
-const pros = [
-	{ id: 1, title: "Great battery life and performance", votes: 4, productId: 73 },
-	{
-		id: 2,
-		title: "Limited compatibility with older devices and difficult to repair if damaged",
-		votes: 3,
-		productId: 73,
-	},
-	{ id: 3, title: "Excellent build quality and design", votes: 10, productId: 73 },
-	{
-		id: 4,
-		title: "The screen is very bright and clear, making it easy to use even in direct sunlight",
-		votes: 3058,
-		productId: 73,
-	},
-	{
-		id: 5,
-		title: "Fast charging capabilities and long-lasting battery",
-		votes: 3058,
-		productId: 73,
-	},
-];
-
-const dis = [
-	{ id: 1, title: "The software has some bugs that need to be fixed", votes: 3, productId: 73 },
-	{ id: 2, title: "The device is a bit heavy and bulky", votes: 5454, productId: 73 },
-	{
-		id: 3,
-		title: "Limited compatibility with certain apps and services",
-		votes: 10,
-		productId: 73,
-	},
-	{
-		id: 4,
-		title: "The camera quality is not as good as expected, especially in low light conditions",
-		votes: 3058,
-		productId: 73,
-	},
-	{
-		id: 5,
-		title: "The device tends to overheat during heavy usage",
-		votes: 245,
-		productId: 73,
-	},
-	{
-		id: 6,
-		title: "The device tends to overheat during heavy usage",
-		votes: 245,
-		productId: 73,
-	},
-	{
-		id: 7,
-		title: "The device tends to overheat during heavy usage",
-		votes: 245,
-		productId: 73,
-	},
-];
-
-const userCheckDis = [3, 4];
-const userCheckPros = [1, 4];
+// const dis = [
 
 export const ProductEvaluation = ({ id }) => {
 	const t = useI18n();
 	const dispatch = useDispatch();
-	const [disChecked, setDisChecked] = useState(null);
-	const [prosChecked, setProsChecked] = useState(null);
+	const [disChecked, setDisChecked] = useState([]);
+	const [prosChecked, setProsChecked] = useState([]);
 	const [prosState, setProsState] = useState("");
 	const [disState, setDisState] = useState("");
+	const [pros, setPros] = useState([]);
+	const [dis, setDis] = useState([]);
 
 	useEffect(() => {
-		setDisChecked(userCheckDis);
-		setProsChecked(userCheckPros);
+		getProductVotes(id).then((res) => {
+			setPros(!!res?.pros ? res?.pros : []);
+			setDis(!!res?.dis ? res?.dis : []);
+
+			setDisChecked(!!res?.dis ? res.dis.map((e) => (!!e.voteDis ? e.voteDis : 0)) : []);
+			setProsChecked(!!res?.pros ? res.pros.map((e) => (!!e.votePros ? e.votePros : 0)) : []);
+		});
 	}, []);
+
+	const resUnauthorized = (res) => {
+		if (res.message === "Unauthorized") {
+			dispatch(handleTemplateNotification(() => <AddVotesUnautorized />));
+			dispatch(handleOpenNotification(true));
+		}
+	};
 
 	const handleAddPros = () => {
 		addVoteTitle({ productId: id, title: prosState, vote_type: 1 }).then((res) => {
-			console.log(res);
-			if (res.message === "Unauthorized") {
-				dispatch(handleTemplateNotification(() => <AddVotesUnautorized />));
-				dispatch(handleOpenNotification(true));
-			}
+			resUnauthorized(res);
 		});
-		console.log("add pros");
 	};
 	const handleAddDis = () => {
 		addVoteTitle({ productId: id, title: disState, vote_type: 0 }).then((res) => {
-			console.log(res);
-			if (res.message === "Unauthorized") {
-				dispatch(handleTemplateNotification(() => <AddVotesUnautorized />));
-				dispatch(handleOpenNotification(true));
-			}
+			resUnauthorized(res);
 		});
-		console.log("add dis");
 	};
 
 	const handleVote = (id, type) => {
-		if (type === "pros") {
+		if (type === 1) {
 			if (prosChecked?.find((e) => e === id)) {
-				setProsChecked(prosChecked.filter((e) => e !== id));
+				deleteVotePros(id).then((res) => {
+					if (res.status !== 200) {
+						resUnauthorized(res);
+					} else {
+						setProsChecked(prosChecked.filter((e) => e !== id));
+					}
+				});
 			} else {
-				setProsChecked([...prosChecked, id]);
+				addVotePros(id).then((res) => {
+					if (res.status !== 200) {
+						resUnauthorized(res);
+					} else {
+						setProsChecked([...prosChecked, id]);
+					}
+				});
 			}
 		} else {
 			if (disChecked?.find((e) => e === id)) {
-				setDisChecked(disChecked.filter((e) => e !== id));
+				deleteVoteDis(id).then((res) => {
+					if (res.status !== 200) {
+						resUnauthorized(res);
+					} else {
+						setDisChecked(disChecked.filter((e) => e !== id));
+					}
+				});
 			} else {
-				setDisChecked([...disChecked, id]);
+				addVoteDis(id).then((res) => {
+					if (res.status !== 200) {
+						resUnauthorized(res);
+					} else {
+						setDisChecked([...disChecked, id]);
+					}
+				});
 			}
 		}
 	};
@@ -134,27 +108,28 @@ export const ProductEvaluation = ({ id }) => {
 						{t("evaluation.positive")} <CheckBadgeIcon className="size-5 bg fill-green-600" />
 					</Subheading>
 					<div className="flex flex-col gap-1 max-h-[200px] overflow-y-auto">
-						{pros.map((item, idx) => {
-							return (
-								<div key={item.id} className=" flex justify-between items-center gap-1 pe-2 ">
-									<div className="relative w-5/6 bg-neutral-300 text-balance flex  gap-1 rounded-2xl px-2 ">
-										<div className="min-w-2 h-2 mt-2 bg-green-600 rounded-full"></div>
-										<TextTruncate size="xl" tooltip direction={idx > 2 ? "right" : "bottomright"}>
-											{item.title}
-										</TextTruncate>
+						{!!pros.length &&
+							pros.map((item, idx) => {
+								return (
+									<div key={item.id} className=" flex justify-between items-center gap-1 pe-2 ">
+										<div className="relative w-5/6 bg-neutral-300 text-balance flex  gap-1 rounded-2xl px-2 ">
+											<div className="min-w-2 h-2 mt-2 bg-green-600 rounded-full"></div>
+											<TextTruncate size="xl" tooltip direction={idx > 2 ? "right" : "bottomright"}>
+												{item.title}
+											</TextTruncate>
+										</div>
+										<div>
+											<ButtonIcon
+												type="button"
+												icon="HandThumbUpIcon"
+												className={prosChecked?.find((e) => e === item.id) ? "text-green-600" : ""}
+												press={() => handleVote(item.id, 1)}
+												iconType={prosChecked?.find((e) => e === item.id) ? "solid" : "outline"}
+											/>
+										</div>
 									</div>
-									<div>
-										<ButtonIcon
-											type="button"
-											icon="HandThumbUpIcon"
-											className={prosChecked?.find((e) => e === item.id) ? "text-green-600" : ""}
-											press={() => handleVote(item.id, "pros")}
-											iconType={prosChecked?.find((e) => e === item.id) ? "solid" : "outline"}
-										/>
-									</div>
-								</div>
-							);
-						})}
+								);
+							})}
 					</div>
 					<div className="w-full flex flex-row mt-2 border rounded border-neutral-600">
 						<div className="w-4/5 ">
@@ -183,27 +158,28 @@ export const ProductEvaluation = ({ id }) => {
 					</Subheading>
 
 					<div className="flex flex-col gap-1 max-h-[200px] overflow-y-auto" style={{}}>
-						{dis.map((item, idx) => {
-							return (
-								<div key={item.id} className=" flex justify-between items-center gap-1 pe-2 ">
-									<div className="relative w-5/6 bg-neutral-300 text-balance flex  gap-1 rounded-2xl px-2 ">
-										<div className="min-w-2 h-2 mt-2 bg-red-600 rounded-full"></div>
-										<TextTruncate size="xl" tooltip direction={idx > 2 ? "right" : "bottomright"}>
-											{item.title}
-										</TextTruncate>
+						{!!dis.length &&
+							dis.map((item, idx) => {
+								return (
+									<div key={item.id} className=" flex justify-between items-center gap-1 pe-2 ">
+										<div className="relative w-5/6 bg-neutral-300 text-balance flex  gap-1 rounded-2xl px-2 ">
+											<div className="min-w-2 h-2 mt-2 bg-red-600 rounded-full"></div>
+											<TextTruncate size="xl" tooltip direction={idx > 2 ? "right" : "bottomright"}>
+												{item.title}
+											</TextTruncate>
+										</div>
+										<div>
+											<ButtonIcon
+												type="button"
+												icon="HandThumbUpIcon"
+												className={disChecked?.find((e) => e === item.id) ? "text-red-600" : ""}
+												press={() => handleVote(item.id, 0)}
+												iconType={disChecked?.find((e) => e === item.id) ? "solid" : "outline"}
+											/>
+										</div>
 									</div>
-									<div>
-										<ButtonIcon
-											type="button"
-											icon="HandThumbUpIcon"
-											className={disChecked?.find((e) => e === item.id) ? "text-red-600" : ""}
-											press={() => handleVote(item.id, "dis")}
-											iconType={disChecked?.find((e) => e === item.id) ? "solid" : "outline"}
-										/>
-									</div>
-								</div>
-							);
-						})}
+								);
+							})}
 					</div>
 
 					<div className="w-full flex flex-row mt-2 border rounded border-neutral-600">
