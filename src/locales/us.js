@@ -355,6 +355,8 @@ const en = {
 		positive: "Positive",
 		negative: "Negative",
 		addButton: "Add",
+		noPros: "No positive evaluation yet.",
+		noDis: "No negative evaluation yet.",
 	},
 };
 

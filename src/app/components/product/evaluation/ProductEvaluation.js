@@ -4,9 +4,9 @@ import { Subheading } from "../../Text";
 import { useI18n } from "@/locales/client";
 import { Title } from "@radix-ui/react-dialog";
 import { Button, Input } from "@headlessui/react";
-import { CheckBadgeIcon, ShieldExclamationIcon, XMarkIcon } from "@heroicons/react/24/solid";
+import { CheckBadgeIcon, ShieldExclamationIcon, TrashIcon, XMarkIcon } from "@heroicons/react/24/solid";
 import { HandThumbUpIcon } from "@heroicons/react/24/outline";
-import { cn } from "@/lib/utils";
+import { cn, fetcher } from "@/lib/utils";
 import { ButtonIcon } from "../../ButtonIcon";
 import { TextTruncate } from "../../TextTruncate";
 import { addVoteTitle } from "@/actions/db/votes/InsertVote";
@@ -19,12 +19,18 @@ import { deleteVoteDis } from "@/actions/db/votes/dis/deleteVoteDis";
 import { addVoteDis } from "@/actions/db/votes/dis/InsertVoteDis";
 import { deleteVotePros } from "@/actions/db/votes/pros/deleteVotePros";
 import { addVotePros } from "@/actions/db/votes/pros/InsertVotePros";
+import useSWR from "swr";
+import { EvaluationLoadingSceleton } from "./components/EvaluationLoadingSceleton";
+import { deleteVoteTitle } from "@/actions/db/votes/deleteVoteTitle";
+import { useSession } from "next-auth/react";
 
 // const dis = [
 
 export const ProductEvaluation = ({ id }) => {
 	const t = useI18n();
 	const dispatch = useDispatch();
+	const { data: session, status } = useSession();
+
 	const [disChecked, setDisChecked] = useState([]);
 	const [prosChecked, setProsChecked] = useState([]);
 	const [prosState, setProsState] = useState("");
@@ -32,15 +38,19 @@ export const ProductEvaluation = ({ id }) => {
 	const [pros, setPros] = useState([]);
 	const [dis, setDis] = useState([]);
 
-	useEffect(() => {
-		getProductVotes(id).then((res) => {
-			setPros(!!res?.pros ? res?.pros : []);
-			setDis(!!res?.dis ? res?.dis : []);
+	const { data, error, isLoading, mutate, isValidating } = useSWR(`/api/evaluation/${id}`, fetcher, {
+		revalidateIfStale: false,
+		revalidateOnFocus: false,
+		revalidateOnReconnect: false,
+	});
 
-			setDisChecked(!!res?.dis ? res.dis.map((e) => (!!e.voteDis ? e.voteDis : 0)) : []);
-			setProsChecked(!!res?.pros ? res.pros.map((e) => (!!e.votePros ? e.votePros : 0)) : []);
-		});
-	}, []);
+	useEffect(() => {
+		setPros(!!data?.pros ? data?.pros : []);
+		setDis(!!data?.dis ? data?.dis : []);
+
+		setDisChecked(!!data?.dis ? data.dis.map((e) => (!!e.voteDis ? e.voteDis : 0)) : []);
+		setProsChecked(!!data?.pros ? data.pros.map((e) => (!!e.votePros ? e.votePros : 0)) : []);
+	}, [data]);
 
 	const resUnauthorized = (res) => {
 		if (res.message === "Unauthorized") {
@@ -49,14 +59,23 @@ export const ProductEvaluation = ({ id }) => {
 		}
 	};
 
+	const handleRoleFunctionDel = (id, type) => {
+		deleteVoteTitle({ voteId: id, vote_type: type }).then((res) => {
+			resUnauthorized(res);
+			mutate();
+		});
+	};
+
 	const handleAddPros = () => {
 		addVoteTitle({ productId: id, title: prosState, vote_type: 1 }).then((res) => {
 			resUnauthorized(res);
+			mutate();
 		});
 	};
 	const handleAddDis = () => {
 		addVoteTitle({ productId: id, title: disState, vote_type: 0 }).then((res) => {
 			resUnauthorized(res);
+			mutate();
 		});
 	};
 
@@ -100,15 +119,17 @@ export const ProductEvaluation = ({ id }) => {
 		}
 	};
 
+	if (isLoading) return <EvaluationLoadingSceleton />;
+
 	return (
 		<div className="bg-neutral-200 p-4 rounded-md ">
-			<div className="flex flex-col xl:flex-row gap-4 ">
+			<div className="flex flex-col xl:flex-row gap-4 py-4 px-2">
 				<div className="xl:w-1/2  xl:mr-4 xl:pr-4">
 					<Subheading className="text-neutral-800 flex  gap-2 items-center mb-2">
 						{t("evaluation.positive")} <CheckBadgeIcon className="size-5 bg fill-green-600" />
 					</Subheading>
 					<div className="flex flex-col gap-1 max-h-[200px] overflow-y-auto">
-						{!!pros.length &&
+						{!!pros.length ? (
 							pros.map((item, idx) => {
 								return (
 									<div key={item.id} className=" flex justify-between items-center gap-1 pe-2 ">
@@ -118,6 +139,17 @@ export const ProductEvaluation = ({ id }) => {
 												{item.title}
 											</TextTruncate>
 										</div>
+										{session?.userrole === "admin" && (
+											<div>
+												<ButtonIcon
+													type="button"
+													icon="TrashIcon"
+													className="text-red-600"
+													press={() => handleRoleFunctionDel(item.id, 1)}
+													iconType="solid"
+												/>
+											</div>
+										)}
 										<div>
 											<ButtonIcon
 												type="button"
@@ -129,7 +161,10 @@ export const ProductEvaluation = ({ id }) => {
 										</div>
 									</div>
 								);
-							})}
+							})
+						) : (
+							<div className="text-neutral-500 text-sm">{t("evaluation.noPros")}</div>
+						)}
 					</div>
 					<div className="w-full flex flex-row mt-2 border rounded border-neutral-600">
 						<div className="w-4/5 ">
@@ -158,7 +193,7 @@ export const ProductEvaluation = ({ id }) => {
 					</Subheading>
 
 					<div className="flex flex-col gap-1 max-h-[200px] overflow-y-auto" style={{}}>
-						{!!dis.length &&
+						{!!dis.length ? (
 							dis.map((item, idx) => {
 								return (
 									<div key={item.id} className=" flex justify-between items-center gap-1 pe-2 ">
@@ -168,6 +203,17 @@ export const ProductEvaluation = ({ id }) => {
 												{item.title}
 											</TextTruncate>
 										</div>
+										{session?.userrole === "admin" && (
+											<div>
+												<ButtonIcon
+													type="button"
+													icon="TrashIcon"
+													className="text-red-600"
+													press={() => handleRoleFunctionDel(item.id, 0)}
+													iconType="solid"
+												/>
+											</div>
+										)}
 										<div>
 											<ButtonIcon
 												type="button"
@@ -179,7 +225,10 @@ export const ProductEvaluation = ({ id }) => {
 										</div>
 									</div>
 								);
-							})}
+							})
+						) : (
+							<div className="text-neutral-500 text-sm">{t("evaluation.noDis")}</div>
+						)}
 					</div>
 
 					<div className="w-full flex flex-row mt-2 border rounded border-neutral-600">

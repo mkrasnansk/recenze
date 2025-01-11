@@ -358,6 +358,8 @@ const sk = {
 		positive: "Pozitívne",
 		negative: "Negatívne",
 		addButton: "Pridať",
+		noPros: "Zatiaľ žiadne pozitívne hodnotenie.",
+		noDis: "Zatiaľ žiadne negatívne hodnotenie.",
 	},
 };
 

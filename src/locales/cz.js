@@ -356,6 +356,8 @@ const cz = {
 		positive: "Pozitivní",
 		negative: "Negativní",
 		addButton: "Přidat",
+		noPros: "Zatím žádné pozitivní hodnocení.",
+		noDis: "Zatím žádné negativní hodnocení.",
 	},
 };
 

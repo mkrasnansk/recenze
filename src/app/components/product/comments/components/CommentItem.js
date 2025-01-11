@@ -23,17 +23,21 @@ export const CommentItem = ({ comment, reactions, parent, setParent, subComments
 
 	useEffect(() => {
 		const currentReaction = !!session ? reactions.find((e) => e.reactionUserId === session.id) : null;
-		if (!!currentReaction) {
-			setReactionType(currentReaction.reactionType);
-			setCountVotes(currentReaction.totalReactions);
-		} else {
-			setCountVotes(reactions[0].totalReactions);
+
+		console.log(reactions);
+		if (!!reactions.length) {
+			if (!!currentReaction) {
+				setReactionType(currentReaction.reactionType);
+				setCountVotes(currentReaction.totalReactions);
+			} else {
+				setCountVotes(reactions[0].totalReactions);
+			}
+
+			const dis = reactions.filter((e) => e.reactionType === "dislike");
+			const like = reactions.filter((e) => e.reactionType === "like");
+
+			setGreenFlag(like > dis);
 		}
-
-		const dis = reactions.filter((e) => e.reactionType === "dislike");
-		const like = reactions.filter((e) => e.reactionType === "like");
-
-		setGreenFlag(like > dis);
 	}, []);
 
 	const handleLikeToggler = (type) => {
