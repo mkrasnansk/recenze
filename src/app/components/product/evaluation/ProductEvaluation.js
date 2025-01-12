@@ -124,7 +124,7 @@ export const ProductEvaluation = ({ id }) => {
 	return (
 		<div className="bg-neutral-200 p-4 rounded-md ">
 			<div className="flex flex-col xl:flex-row gap-4 py-4 px-2">
-				<div className="xl:w-1/2  xl:mr-4 xl:pr-4">
+				<div className="xl:w-1/2  xl:mr-4 xl:pr-4   ">
 					<Subheading className="text-neutral-800 flex  gap-2 items-center mb-2">
 						{t("evaluation.positive")} <CheckBadgeIcon className="size-5 bg fill-green-600" />
 					</Subheading>
@@ -168,12 +168,12 @@ export const ProductEvaluation = ({ id }) => {
 					<div className="w-full flex flex-row mt-2 border rounded border-neutral-600">
 						<div className="w-4/5 relative">
 							<Input
-								className=" w-full  text-sm"
+								className=" w-full  text-sm pr-12"
 								type="text"
 								value={prosState}
 								onChange={(e) => e.target.value.length < 255 && setProsState(e.target.value)}
 							/>
-							<div className="absolute right-1 text-xxs">{prosState.length} / 255</div>
+							<div className="absolute right-1 bottom-2 text-xxs">{prosState.length} / 255</div>
 						</div>
 						<div className="w-1/5">
 							<Button
@@ -186,7 +186,7 @@ export const ProductEvaluation = ({ id }) => {
 						</div>
 					</div>
 				</div>
-
+				<div className="w-full border-b-2 border-neutral-50 my-4"></div>
 				<div className="xl:w-1/2">
 					<Subheading className="text-neutral-800 flex  gap-2 items-center mb-2">
 						{t("evaluation.negative")} <XMarkIcon className="size-5 bg fill-red-600" />
@@ -233,12 +233,12 @@ export const ProductEvaluation = ({ id }) => {
 					<div className="w-full flex flex-row mt-2 border rounded border-neutral-600">
 						<div className="w-4/5 relative ">
 							<Input
-								className="  w-full  text-sm"
+								className="  w-full  text-sm pr-12"
 								type="text"
 								value={disState}
 								onChange={(e) => e.target.value.length < 255 && setDisState(e.target.value)}
 							/>
-							<div className="absolute right-1 text-xxs">{disState.length} / 255</div>
+							<div className="absolute right-1 bottom-2 text-xxs">{disState.length} / 255</div>
 						</div>
 						<div className="w-1/5">
 							<Button

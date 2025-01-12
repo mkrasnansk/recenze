@@ -61,14 +61,14 @@ const BrandContent = ({ data }) => {
 			</ul>
 			<div className="flex flex-col gap-1 w-full">
 				<div className="flex flex-col lg:flex-row mt-1 jusbify-between gap-4 w-full">
-					<div className="w-1/2">
+					<div className="w-full lg:w-1/2">
 						<div className=" space-y-2">
 							{lastThrePros.map((item, index) => {
 								return <PlusItem key={index} description={item.title} voteData={item} />;
 							})}
 						</div>
 					</div>
-					<div className="w-1/2">
+					<div className="w-full lg:w-1/2">
 						<div className=" space-y-2">
 							{lastThreDis.map((item, index) => {
 								return <MinusItem key={index} description={item.title} voteData={item} />;

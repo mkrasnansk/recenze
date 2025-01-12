@@ -22,7 +22,7 @@ export const ListProductImagesDesktop = ({ images, size = 100 }) => {
 	};
 
 	return (
-		<div className="hidden md:flex flex-col justify-center gap-2 ">
+		<div className="hidden lg:flex flex-col  gap-2 ">
 			{images.map((img, index) => {
 				if (!img) {
 					return;
