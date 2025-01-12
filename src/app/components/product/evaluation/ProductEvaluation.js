@@ -121,6 +121,10 @@ export const ProductEvaluation = ({ id }) => {
 
 	if (isLoading) return <EvaluationLoadingSceleton />;
 
+
+
+
+
 	return (
 		<div className="bg-neutral-200 p-4 rounded-md ">
 			<div className="flex flex-col xl:flex-row gap-4 py-4 px-2">
@@ -128,7 +132,7 @@ export const ProductEvaluation = ({ id }) => {
 					<Subheading className="text-neutral-800 flex  gap-2 items-center mb-2">
 						{t("evaluation.positive")} <CheckBadgeIcon className="size-5 bg fill-green-600" />
 					</Subheading>
-					<div className="flex flex-col gap-1 max-h-[200px] overflow-y-auto">
+					<div className="flex flex-col gap-1 max-h-[200px] min-h-[100px] overflow-y-auto">
 						{!!pros.length ? (
 							pros.map((item, idx) => {
 								return (
@@ -167,13 +171,14 @@ export const ProductEvaluation = ({ id }) => {
 						)}
 					</div>
 					<div className="w-full flex flex-row mt-2 border rounded border-neutral-600">
-						<div className="w-4/5 ">
+						<div className="w-4/5 relative">
 							<Input
 								className=" w-full  text-sm"
 								type="text"
 								value={prosState}
-								onChange={(e) => setProsState(e.target.value)}
+								onChange={(e) => e.target.value.length < 255 && setProsState(e.target.value)}
 							/>
+							<div className="absolute right-1 text-xxs">{prosState.length} / 255</div>
 						</div>
 						<div className="w-1/5">
 							<Button
@@ -192,7 +197,7 @@ export const ProductEvaluation = ({ id }) => {
 						{t("evaluation.negative")} <XMarkIcon className="size-5 bg fill-red-600" />
 					</Subheading>
 
-					<div className="flex flex-col gap-1 max-h-[200px] overflow-y-auto" style={{}}>
+					<div className="flex flex-col gap-1 max-h-[200px] min-h-[100px]  overflow-y-auto" >
 						{!!dis.length ? (
 							dis.map((item, idx) => {
 								return (
@@ -232,13 +237,14 @@ export const ProductEvaluation = ({ id }) => {
 					</div>
 
 					<div className="w-full flex flex-row mt-2 border rounded border-neutral-600">
-						<div className="w-4/5 ">
+						<div className="w-4/5 relative ">
 							<Input
 								className="  w-full  text-sm"
 								type="text"
 								value={disState}
-								onChange={(e) => setDisState(e.target.value)}
+								onChange={(e) => e.target.value.length < 255 && setDisState(e.target.value)}
 							/>
+							<div className="absolute right-1 text-xxs">{disState.length} / 255</div>
 						</div>
 						<div className="w-1/5">
 							<Button

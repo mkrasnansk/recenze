@@ -361,6 +361,12 @@ const sk = {
 		noPros: "Zatiaľ žiadne pozitívne hodnotenie.",
 		noDis: "Zatiaľ žiadne negatívne hodnotenie.",
 	},
+	brand: {
+		wrote: "napísal/a",
+		frequentRatin: "Časté hodnotenie",
+		likeRating: "Páči sa nám",
+		disRating: "Nepáči sa nám",
+	},
 };
 
 export default sk;

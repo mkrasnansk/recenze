@@ -7,7 +7,7 @@ import { Cover } from "./Cover";
 import { ProductEvaluation } from "./evaluation/ProductEvaluation";
 import { ListProductImagesDesktop } from "./ListProductImagesDesktop";
 import { ListProductImagesMobile } from "./ListProductImagesMobile";
-import { MainProductInfo } from "./MainProductInfo";
+import { MainProductInfo } from "./mainInfo/MainProductInfo";
 
 export const Product = ({ data }) => {
 	return (

@@ -359,6 +359,12 @@ const cz = {
 		noPros: "Zatím žádné pozitivní hodnocení.",
 		noDis: "Zatím žádné negativní hodnocení.",
 	},
+	brand: {
+		wrote: "napsal(a)",
+		frequentRatin: "Časté hodnocení",
+		likeRating: "Líbí se nám",
+		disRating: "Nelíbí se nám",
+	},
 };
 
 export default cz;

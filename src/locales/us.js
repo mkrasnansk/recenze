@@ -358,6 +358,12 @@ const en = {
 		noPros: "No positive evaluation yet.",
 		noDis: "No negative evaluation yet.",
 	},
+	brand: {
+		wrote: "wrote",
+		frequentRatin: "Frequent ratings",
+		likeRating: "We like",
+		disRating: "We don't like",
+	},
 };
 
 export default en;
