@@ -17,6 +17,7 @@ const BrandContent = ({ data }) => {
 		getTopVotes(data.id).then((res) => {
 			setLastThrePros(res.pros);
 			setLastThreDis(res.dis);
+			console.log(res);
 		});
 	}, []);
 
@@ -42,9 +43,9 @@ const BrandContent = ({ data }) => {
 							<span className="text-xs/3 text-neutral-500">{t("brand.likeRating")}</span>
 						</h3>
 						<div className=" space-y-2">
-							<PlusItem description={data.city} />
-							<PlusItem description={data.country} />
-							<PlusItem description={data.address} />
+							{lastThrePros.map((item, index) => {
+								return <PlusItem key={index} description={item.title} />;
+							})}
 						</div>
 					</div>
 					<div className="w-1/2">
@@ -52,9 +53,9 @@ const BrandContent = ({ data }) => {
 							<span className="text-xs/3 text-neutral-500">{t("brand.disRating")}</span>
 						</h3>
 						<div className=" space-y-2">
-							<MinusItem description={data.city} />
-							<MinusItem description={data.country} />
-							<MinusItem description={data.address} />
+							{lastThreDis.map((item, index) => {
+								return <MinusItem key={index} description={item.title} />;
+							})}
 						</div>
 					</div>
 				</div>

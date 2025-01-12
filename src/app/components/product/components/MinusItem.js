@@ -1,23 +1,20 @@
 "use client";
-import { HandThumbDownIcon, MinusIcon } from "@heroicons/react/24/outline";
+import { useState } from "react";
+import { TextTruncate } from "../../TextTruncate";
 
-export const MinusItem = ({ description, disabled = false }) => {
+export const MinusItem = ({ description }) => {
+	const [collapsed, setCollapsed] = useState(true);
 	return (
-		<li
-			data-disabled={disabled ? true : undefined}
-			className="flex items-start gap-4 text-sm/6 text-gray-950/75 data-[disabled]:text-gray-950/25"
+		<div
+			className="cursor-pointer text-sm/6 flex items-center px-3 gap-2 bg-red-200 text-red-950 rounded-sm border border-red-300 hover:border-red-900"
+			onClick={() => setCollapsed(!collapsed)}
 		>
-			<span className="inline-flex h-6 items-center">
-				<MinusIcon className="size-[0.9375rem] shrink-0 text-red-500" />
-			</span>
-			{disabled && <span className="sr-only">Not included:</span>}
-			{description}
-			<span className="  flex justify-center items-center ">
-				<HandThumbDownIcon className="size-5 text-red-200" />
-				<span className="flex justify-center items-center text-xxs/3 text-red-800 p-0.5 h-3.5 border border-red-200">
-					344
-				</span>
-			</span>
-		</li>
+			<div className="w-2 h-2 bg-red-600 rounded-full "></div>
+			{collapsed ? (
+				<TextTruncate className="w-full  ">{description}</TextTruncate>
+			) : (
+				<div className="   w-full ">{description}</div>
+			)}
+		</div>
 	);
 };

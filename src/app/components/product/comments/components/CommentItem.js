@@ -24,7 +24,6 @@ export const CommentItem = ({ comment, reactions, parent, setParent, subComments
 	useEffect(() => {
 		const currentReaction = !!session ? reactions.find((e) => e.reactionUserId === session.id) : null;
 
-		console.log(reactions);
 		if (!!reactions.length) {
 			if (!!currentReaction) {
 				setReactionType(currentReaction.reactionType);
@@ -51,7 +50,6 @@ export const CommentItem = ({ comment, reactions, parent, setParent, subComments
 	};
 
 	const handleRemoveMainComment = (id) => {
-		console.log(id);
 		removeCommentActions(id).then((e) => {
 			if (e.message === "Unauthorized") {
 				dispatch(handleTemplateNotification(() => <AddCommentUnautorized />));

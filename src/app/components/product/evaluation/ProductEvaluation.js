@@ -121,10 +121,6 @@ export const ProductEvaluation = ({ id }) => {
 
 	if (isLoading) return <EvaluationLoadingSceleton />;
 
-
-
-
-
 	return (
 		<div className="bg-neutral-200 p-4 rounded-md ">
 			<div className="flex flex-col xl:flex-row gap-4 py-4 px-2">
@@ -148,9 +144,8 @@ export const ProductEvaluation = ({ id }) => {
 												<ButtonIcon
 													type="button"
 													icon="TrashIcon"
-													className="text-red-600"
+													className="text-neutral-500"
 													press={() => handleRoleFunctionDel(item.id, 1)}
-													iconType="solid"
 												/>
 											</div>
 										)}
@@ -197,7 +192,7 @@ export const ProductEvaluation = ({ id }) => {
 						{t("evaluation.negative")} <XMarkIcon className="size-5 bg fill-red-600" />
 					</Subheading>
 
-					<div className="flex flex-col gap-1 max-h-[200px] min-h-[100px]  overflow-y-auto" >
+					<div className="flex flex-col gap-1 max-h-[200px] min-h-[100px]  overflow-y-auto">
 						{!!dis.length ? (
 							dis.map((item, idx) => {
 								return (
@@ -213,9 +208,8 @@ export const ProductEvaluation = ({ id }) => {
 												<ButtonIcon
 													type="button"
 													icon="TrashIcon"
-													className="text-red-600"
+													className="text-neutral-500"
 													press={() => handleRoleFunctionDel(item.id, 0)}
-													iconType="solid"
 												/>
 											</div>
 										)}
