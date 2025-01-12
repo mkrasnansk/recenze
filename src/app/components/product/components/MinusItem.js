@@ -6,9 +6,8 @@ import { useI18n } from "@/locales/client";
 
 export const MinusItem = ({ description, voteData }) => {
 	const t = useI18n();
-
 	const [collapsed, setCollapsed] = useState(true);
-	console.log(voteData);
+	
 	return (
 		<div
 			className="cursor-pointer text-sm/6 flex items-center px-3 gap-2 bg-red-200 text-red-950 rounded-sm border border-red-300 hover:border-red-900"

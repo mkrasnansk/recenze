@@ -8,6 +8,12 @@ import { useI18n } from "@/locales/client";
 import { useEffect, useState } from "react";
 import { getTopVotes } from "@/actions/db/votes/getTopVotes";
 
+const Caps = ({ children, className }) => {
+	return (
+		<div className={cn("text-xs px-3 py-1 rounded-3xl bg-neutral-300 text-neutral-950", className)}>{children}</div>
+	);
+};
+
 const BrandContent = ({ data }) => {
 	const t = useI18n();
 	const [lastThrePros, setLastThrePros] = useState([]);
@@ -17,7 +23,6 @@ const BrandContent = ({ data }) => {
 		getTopVotes(data.id).then((res) => {
 			setLastThrePros(res.pros);
 			setLastThreDis(res.dis);
-			console.log(res);
 		});
 	}, []);
 
@@ -34,14 +39,29 @@ const BrandContent = ({ data }) => {
 				<li className="text-base font-semibold text-balance text-gray-950">{data.alias}</li>
 				<span className="text-base  text-balance text-gray-950">{t("brand.wrote")}</span>
 			</ul>
+			<div className=" flex flex-row items-center gap-4">
+				{data.brand && <Caps>{data.brand}</Caps>}
+				{data.seller && <Caps>{data.seller}</Caps>}
+				{data.country && <Caps>{data.country}</Caps>}
+				{data.city && <Caps>{data.city}</Caps>}
+			</div>
 			<div className="text-base text-balance text-gray-950">{data.subtitle}</div>
+			<div className=" flex flex-row items-center gap-4">
+				{data.address && (
+					<Caps className="text-amber-900 hover:text-amber-700 ">
+						<a target="_blank" href={data.address} rel="noopener noreferrer">
+							{data.address}
+						</a>
+					</Caps>
+				)}
+			</div>
+
+			<ul className="flex gap-1 list-disc mt-4  ">
+				<li className="text-base font-semibold text-balance text-gray-950">{t("brand.frequentRatin")}</li>
+			</ul>
 			<div className="flex flex-col gap-1 w-full">
-				<h3 className=" text-base font-semibold text-center text-gray-950">{t("brand.frequentRatin")}</h3>
 				<div className="flex flex-col lg:flex-row mt-1 jusbify-between gap-4 w-full">
 					<div className="w-1/2">
-						<h3 className="text-sm/6 font-medium text-gray-950 text-center uppercase">
-							<span className="text-xs/3 text-neutral-500">{t("brand.likeRating")}</span>
-						</h3>
 						<div className=" space-y-2">
 							{lastThrePros.map((item, index) => {
 								return <PlusItem key={index} description={item.title} voteData={item} />;
@@ -49,9 +69,6 @@ const BrandContent = ({ data }) => {
 						</div>
 					</div>
 					<div className="w-1/2">
-						<h3 className="text-sm/6 font-medium text-gray-950 text-center uppercase">
-							<span className="text-xs/3 text-neutral-500">{t("brand.disRating")}</span>
-						</h3>
 						<div className=" space-y-2">
 							{lastThreDis.map((item, index) => {
 								return <MinusItem key={index} description={item.title} voteData={item} />;
