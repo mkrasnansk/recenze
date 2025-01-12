@@ -44,7 +44,7 @@ const BrandContent = ({ data }) => {
 						</h3>
 						<div className=" space-y-2">
 							{lastThrePros.map((item, index) => {
-								return <PlusItem key={index} description={item.title} />;
+								return <PlusItem key={index} description={item.title} voteData={item} />;
 							})}
 						</div>
 					</div>
@@ -54,7 +54,7 @@ const BrandContent = ({ data }) => {
 						</h3>
 						<div className=" space-y-2">
 							{lastThreDis.map((item, index) => {
-								return <MinusItem key={index} description={item.title} />;
+								return <MinusItem key={index} description={item.title} voteData={item} />;
 							})}
 						</div>
 					</div>

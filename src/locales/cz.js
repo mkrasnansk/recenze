@@ -364,6 +364,8 @@ const cz = {
 		frequentRatin: "Časté hodnocení",
 		likeRating: "Líbí se nám",
 		disRating: "Nelíbí se nám",
+		rateUntilToDay: "Hodnocení do dnešního dne",
+
 	},
 };
 

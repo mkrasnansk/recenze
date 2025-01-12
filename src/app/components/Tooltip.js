@@ -28,7 +28,7 @@ export const Tooltip = ({ message, children, direction = "right", className }) =
 					{message}
 				</span>
 				<div
-					className={cn("size-3 -mt-2 rotate-45 bg-surfaces-basic-intense", {
+					className={cn("size-3 -mt-2 rotate-45 bg-amber-800", {
 						hidden: direction === "top",
 						hidden: direction === "bottom",
 						hidden: direction === "bottomright",

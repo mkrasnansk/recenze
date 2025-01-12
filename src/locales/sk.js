@@ -366,6 +366,7 @@ const sk = {
 		frequentRatin: "Časté hodnotenie",
 		likeRating: "Páči sa nám",
 		disRating: "Nepáči sa nám",
+		rateUntilToDay: "Hodnotené do dnešného dňa",
 	},
 };
 

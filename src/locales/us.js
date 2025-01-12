@@ -363,6 +363,7 @@ const en = {
 		frequentRatin: "Frequent ratings",
 		likeRating: "We like",
 		disRating: "We don't like",
+		rateUntilToDay: "Rate until today",
 	},
 };
 
