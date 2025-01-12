@@ -186,7 +186,7 @@ export const ProductEvaluation = ({ id }) => {
 						</div>
 					</div>
 				</div>
-				<div className="w-full border-b-2 border-neutral-50 my-4"></div>
+				<div className="xl:hidden w-full border-b-2 border-neutral-50 my-4"></div>
 				<div className="xl:w-1/2">
 					<Subheading className="text-neutral-800 flex  gap-2 items-center mb-2">
 						{t("evaluation.negative")} <XMarkIcon className="size-5 bg fill-red-600" />

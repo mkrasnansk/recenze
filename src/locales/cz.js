@@ -16,6 +16,7 @@ const cz = {
 	rating: "Hodnocení",
 	created: "Vytvořeno",
 	ownRewiews: "Moje recenze",
+	ownFavorites: "Moje oblíbené",
 	visiblity: "Viditelnost",
 	allowedcomments: "Povolené komentáře",
 	bread: {
@@ -23,6 +24,7 @@ const cz = {
 		"/competition": "Soutěže",
 		"/competition/preregistration/policy": "Podmínky",
 		"/profile/reviews": "Moje recenze",
+		"/profile/favorites": "Oblíbené",
 	},
 	err: {
 		invalid: "Formulář se nepodařilo odeslat.",

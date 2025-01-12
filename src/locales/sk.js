@@ -16,6 +16,7 @@ const sk = {
 	rating: "Hodnotenie",
 	created: "Vytvorené",
 	ownRewiews: "Moje recenzie",
+	ownFavorites: "Moje obľúbené",
 	visiblity: "Viditeľnosť",
 	allowedcomments: "Povolené komentáre",
 	bread: {
@@ -23,6 +24,7 @@ const sk = {
 		"/competition": "Súťaže",
 		"/competition/preregistration/policy": "Podmienky",
 		"/profile/reviews": "Moje recenzie",
+		"/profile/favorites": "Obľúbené",
 	},
 	err: {
 		invalid: "Formulár sa nepodarilo odoslať.",

@@ -14,6 +14,7 @@ const en = {
 	rating: "Rating",
 	created: "Created",
 	ownRewiews: "My reviews",
+	ownFavorites: "My favorites",
 	visiblity: "Visibility",
 	allowedcomments: "Allowed comments",
 	bread: {
@@ -21,6 +22,7 @@ const en = {
 		"/competition": "Competitions",
 		"/competition/preregistration/policy": "Pre-registration policy",
 		"/profile/reviews": "My reviews",
+		"/profile/favorites": "Favorites",
 	},
 	err: {
 		invalid: "Failed to submit the form.",
