@@ -94,15 +94,7 @@ function MobileNavButton({ panel }) {
 			{status === "authenticated" && <SelectDropDownSettingsMobile />}
 			{/* {status === "authenticated" && <ArrowLeftStartOnRectangleIcon className="size-6" onClick={handleLogOut} />} */}
 			{status === "unauthenticated" && <ArrowLeftEndOnRectangleIcon className="size-6" onClick={handleLogIn} />}
-			{pathnname !== "/" && (
-				<Button
-					type="button"
-					className={cn("z-20 ml-4 px-4  text-sm font-semibold text-amber-950 ")}
-					onClick={() => router.push("/")}
-				>
-					<ArrowLeftIcon className="size-6" />
-				</Button>
-			)}
+		
 		</div>
 	);
 

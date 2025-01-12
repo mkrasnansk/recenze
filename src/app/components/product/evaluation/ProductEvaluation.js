@@ -133,8 +133,8 @@ export const ProductEvaluation = ({ id }) => {
 							pros.map((item, idx) => {
 								return (
 									<div key={item.id} className=" flex justify-between items-center gap-1 pe-2 ">
-										<div className="relative w-5/6 bg-neutral-300 text-balance flex  gap-1 rounded-2xl px-2 ">
-											<div className="min-w-2 h-2 mt-2 bg-green-600 rounded-full"></div>
+										<div className="relative w-5/6 bg-neutral-300 text-balance flex items-center  gap-1 rounded-2xl px-2 ">
+											<div className="min-w-2 h-2  bg-green-600 rounded-full"></div>
 											<TextTruncate size="xl" tooltip direction={idx > 2 ? "right" : "bottomright"}>
 												{item.title}
 											</TextTruncate>
@@ -197,8 +197,8 @@ export const ProductEvaluation = ({ id }) => {
 							dis.map((item, idx) => {
 								return (
 									<div key={item.id} className=" flex justify-between items-center gap-1 pe-2 ">
-										<div className="relative w-5/6 bg-neutral-300 text-balance flex  gap-1 rounded-2xl px-2 ">
-											<div className="min-w-2 h-2 mt-2 bg-red-600 rounded-full"></div>
+										<div className="relative w-5/6 bg-neutral-300 text-balance flex items-center gap-1 rounded-2xl px-2 ">
+											<div className="min-w-2 h-2  bg-red-600 rounded-full"></div>
 											<TextTruncate size="xl" tooltip direction={idx > 2 ? "right" : "bottomright"}>
 												{item.title}
 											</TextTruncate>
