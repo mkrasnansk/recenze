@@ -7,6 +7,7 @@ import createRecenzeReducer from "./features/createRecenze/createRecenzeSlice";
 import categoryReducer from "./features/category/categorySlice";
 import searchingReducer from "./features/searching/searchingSlice";
 import overlayReducer from "./features/overlay/overlaySlice";
+import spinerReducer from "./features/eventSpiner/spinerSlice";
 
 const rootReducer = combineReducers({
 	recenze: recenzeReducer,
@@ -16,6 +17,7 @@ const rootReducer = combineReducers({
 	category: categoryReducer,
 	searching: searchingReducer,
 	overlay: overlayReducer,
+	spiner: spinerReducer,
 });
 
 export default rootReducer;

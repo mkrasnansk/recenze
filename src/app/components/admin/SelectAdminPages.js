@@ -7,6 +7,8 @@ import { ChevronDownIcon } from "@heroicons/react/24/outline";
 import { useRouter } from "next/navigation";
 import { useState } from "react";
 import { ButtonIcon } from "../ButtonIcon";
+import { useDispatch } from "react-redux";
+import { toggleVisibleEventSpiner } from "@/store/features/eventSpiner/spinerSlice";
 
 const localizations = [
 	{ id: 1, name: "Users", href: "/admin/users" },
@@ -18,8 +20,11 @@ export const SelectAdminPages = () => {
 	const t = useI18n();
 	const [selected, setSelected] = useState(null);
 	const router = useRouter();
+	const dispatch = useDispatch();
 
 	const handleChangePage = (href) => {
+		dispatch(toggleVisibleEventSpiner(true));
+
 		router.push(href);
 	};
 	return (

@@ -8,6 +8,7 @@ import { Container } from "@/app/components/layout/Container";
 import { Navbar } from "@/app/components/layout/Navbar";
 import { useI18n } from "@/locales/client";
 import { handleSetDataReviews } from "@/store/features/createRecenze/createRecenzeSlice";
+import { toggleVisibleEventSpiner } from "@/store/features/eventSpiner/spinerSlice";
 import { handleOpenModal, handleTemplateModal } from "@/store/features/modal/modalSlice";
 import {
 	handleChangeSearchingValue,
@@ -84,6 +85,9 @@ export const Hero = () => {
 				<Navbar
 					banner={
 						<Link
+							onClick={() => {
+								dispatch(toggleVisibleEventSpiner(true));
+							}}
 							href="/competition"
 							className="group -my-2   items-center gap-2 rounded-full bg-amber-500/25 px-3 py-2 text-xs text-slate-900 ring-1 ring-black/[0.08] ring-inset hover:bg-amber-500/50 hover:ring-black/[0.13] flex md:ml-8 "
 						>

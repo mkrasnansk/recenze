@@ -7,7 +7,7 @@ const persistConfig = {
 	key: "root",
 	storage: storage,
 	whitelist: ["recenze"],
-	blacklist: ["modalState", "notificationState", "createRecenze", "category", "searching", "overlay"],
+	blacklist: ["spiner", "modalState", "notificationState", "createRecenze", "category", "searching", "overlay"],
 };
 const persistedReducer = persistReducer(persistConfig, rootReducer);
 export const store = configureStore({

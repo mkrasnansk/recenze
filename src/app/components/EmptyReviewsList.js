@@ -9,6 +9,7 @@ import { useDispatch } from "react-redux";
 import { handleOpenModal, handleTemplateModal } from "@/store/features/modal/modalSlice";
 import { signIn, useSession } from "next-auth/react";
 import { useI18n } from "@/locales/client";
+import { toggleVisibleEventSpiner } from "@/store/features/eventSpiner/spinerSlice";
 export const EmptyReviewsList = () => {
 	const t = useI18n();
 	const dispatch = useDispatch();
@@ -16,6 +17,7 @@ export const EmptyReviewsList = () => {
 
 	const openAddProduct = () => {
 		if (status === "unauthenticated") {
+			dispatch(toggleVisibleEventSpiner(true));
 			signIn();
 			return;
 		}

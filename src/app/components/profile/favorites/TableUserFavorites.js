@@ -4,15 +4,20 @@ import { CheckIcon, EyeIcon, EyeSlashIcon, XMarkIcon } from "@heroicons/react/24
 import dayjs from "dayjs";
 import { ButtonIcon } from "../../ButtonIcon";
 import { useRouter } from "next/navigation";
+import { toggleVisibleEventSpiner } from "@/store/features/eventSpiner/spinerSlice";
+import { useDispatch } from "react-redux";
 
 export const TableUserFavorites = ({ data }) => {
 	const t = useI18n();
 	const router = useRouter();
+	const dispatch = useDispatch();
+
 	const handleOpenEditModal = (dataRow) => {
 		editModal(dataRow);
 	};
 
 	const handleOpenDetail = (id) => {
+		dispatch(toggleVisibleEventSpiner(true));
 		router.push(`/product/${id}`);
 	};
 

@@ -1,11 +1,18 @@
+"use client";
+import { toggleVisibleEventSpiner } from "@/store/features/eventSpiner/spinerSlice";
 import { Button } from "@headlessui/react";
 import { ArrowLongRightIcon } from "@heroicons/react/24/outline";
 import { signIn, useSession } from "next-auth/react";
+import { useDispatch } from "react-redux";
 
 export const ReviewSectionCTA = () => {
 	const { data: session, status } = useSession();
+	const dispatch = useDispatch();
 
-	const handleLogIn = () => signIn();
+	const handleLogIn = () => {
+		dispatch(toggleVisibleEventSpiner(true));
+		signIn();
+	};
 
 	if (!!session) {
 		return;
@@ -23,13 +30,6 @@ export const ReviewSectionCTA = () => {
 					Join us
 					<ArrowLongRightIcon className="size-5" />
 				</Button>
-				{/* <Link
-          href="#"
-          className="inline-flex items-center gap-2 text-sm/6 font-medium text-pink-600"
-        >
-          Join us
-          <ArrowLongRightIcon className="size-5" />
-        </Link> */}
 			</div>
 		</div>
 	);

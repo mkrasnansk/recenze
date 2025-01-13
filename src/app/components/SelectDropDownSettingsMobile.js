@@ -8,6 +8,8 @@ import { signOut } from "next-auth/react";
 import { useRouter } from "next/navigation";
 import { useState } from "react";
 import { PlusGridItem } from "./layout/PlusGrid";
+import { useDispatch } from "react-redux";
+import { toggleVisibleEventSpiner } from "@/store/features/eventSpiner/spinerSlice";
 
 const localizations = [
 	{ id: 1, code: "myReviews", href: "/profile/reviews" },
@@ -20,12 +22,18 @@ export const SelectDropDownSettingsMobile = () => {
 	const t = useI18n();
 	const [selected, setSelected] = useState(null);
 	const router = useRouter();
-	const handleLogOut = () => signOut();
+	const dispatch = useDispatch();
+
+	const handleLogOut = () => {
+		dispatch(toggleVisibleEventSpiner(true));
+		signOut();
+	};
 
 	const handleChange = (href) => {
 		if (!href) {
 			handleLogOut();
 		}
+		dispatch(toggleVisibleEventSpiner(true));
 		router.push(`${href}`);
 	};
 	return (

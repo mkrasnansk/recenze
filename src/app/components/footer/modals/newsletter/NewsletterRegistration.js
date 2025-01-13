@@ -17,6 +17,7 @@ import { ValidateTextInput } from "@/app/components/ValidateTextInput";
 import { IntroNewsletter } from "./IntroNewsletter";
 import { ButtonIcon } from "@/app/components/ButtonIcon";
 import { useRouter } from "next/navigation";
+import { toggleVisibleEventSpiner } from "@/store/features/eventSpiner/spinerSlice";
 
 export const NewsletterRegistration = () => {
 	const t = useI18n();
@@ -62,6 +63,7 @@ export const NewsletterRegistration = () => {
 	}, [state?.message]);
 
 	const handleGoToPolicy = () => {
+		dispatch(toggleVisibleEventSpiner(true));
 		dispatch(handleOpenModal(false));
 		router.push("/policy/newsletter");
 	};

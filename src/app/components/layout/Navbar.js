@@ -19,6 +19,7 @@ import { SelectDropDownSettingsMobile } from "../SelectDropDownSettingsMobile";
 import { BackButton } from "./BackButton";
 import { usePathname, useRouter } from "next/navigation";
 import { cn } from "@/lib/utils";
+import { toggleVisibleEventSpiner } from "@/store/features/eventSpiner/spinerSlice";
 
 const links = [
 	// { href: "/pricing", label: "Pricing" },
@@ -57,8 +58,14 @@ const DesktopNav = () => {
 		dispatch(handleOpenNotification(true));
 	};
 
-	const handleLogIn = () => signIn();
-	const handleLogOut = () => signOut();
+	const handleLogIn = () => {
+		dispatch(toggleVisibleEventSpiner(true));
+		signIn();
+	};
+	const handleLogOut = () => {
+		dispatch(toggleVisibleEventSpiner(true));
+		signOut();
+	};
 
 	return (
 		<nav className="relative hidden lg:flex items-center">
@@ -70,12 +77,18 @@ const DesktopNav = () => {
 };
 
 function MobileNavButton({ panel }) {
-	// const dispatch = useDispatch();
+	const dispatch = useDispatch();
 	// const { open, close } = panel;
 	const t = useI18n();
 	const { data: session, status } = useSession();
-	const handleLogIn = () => signIn();
-	const handleLogOut = () => signOut();
+	const handleLogIn = () => {
+		dispatch(toggleVisibleEventSpiner(true));
+		signIn();
+	};
+	const handleLogOut = () => {
+		dispatch(toggleVisibleEventSpiner(true));
+		signOut();
+	};
 	const pathnname = usePathname();
 	const router = useRouter();
 	// useEffect(() => {
@@ -108,6 +121,7 @@ function MobileNavButton({ panel }) {
 }
 
 function MobileNav() {
+	const dispatch = useDispatch();
 	return (
 		<DisclosurePanel visible={"hide"} className="transition ease-in-out  duration-300 lg:hidden relative z-20">
 			<motion.div
@@ -131,7 +145,13 @@ function MobileNav() {
 						className="cursor-pointer text-gray-800  hover:bg-amber-200/50 transition ease-in-out  duration-700  text-center w-full py-1.5"
 						key={href}
 					>
-						<Link href={href} className="text-base  font-semibold uppercase ">
+						<Link
+							onClick={() => {
+								dispatch(toggleVisibleEventSpiner(true));
+							}}
+							href={href}
+							className="text-base  font-semibold uppercase "
+						>
 							{label}
 						</Link>
 					</motion.div>
@@ -147,6 +167,7 @@ function MobileNav() {
 
 export function Navbar({ banner }) {
 	const { data: session, status } = useSession();
+	const dispatch = useDispatch();
 
 	useCallback(() => {}, [status]);
 
@@ -160,7 +181,12 @@ export function Navbar({ banner }) {
 								<PlusGridRow className="relative flex justify-between z-20">
 									<div className="relative flex gap-6">
 										<PlusGridItem className="py-3">
-											<Link href="/">
+											<Link
+												href="/"
+												onClick={() => {
+													dispatch(toggleVisibleEventSpiner(true));
+												}}
+											>
 												{/* <Logo className="h-9" /> */}
 												<div className="w-16 h-10">
 													<ThreeSquares vertical left size={"xs"} className="border-amber-800 text-amber-900 " />

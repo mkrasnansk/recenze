@@ -14,6 +14,7 @@ import { StaticSizeSpinner } from "../SpinnerDefault";
 import { ValidateTextInput } from "../ValidateTextInput";
 import { validationPreRegistration } from "./assets/validations";
 import Link from "next/link";
+import { toggleVisibleEventSpiner } from "@/store/features/eventSpiner/spinerSlice";
 
 export const PreRegistration = () => {
 	const t = useI18n();
@@ -104,7 +105,13 @@ export const PreRegistration = () => {
 										</div>
 									</div>
 									<fieldset>
-										<Link href="/competition/preregistration/policy" className=" text-base/7 font-semibold ">
+										<Link
+											onClick={() => {
+												dispatch(toggleVisibleEventSpiner(true));
+											}}
+											href="/competition/preregistration/policy"
+											className=" text-base/7 font-semibold "
+										>
 											<span className="underline hover:text-amber-800">{t("form.termsTitle")}</span>{" "}
 											<span className="text-xs uppercase font-thin">({t("create.required")})</span>
 										</Link>

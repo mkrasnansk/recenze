@@ -1,14 +1,18 @@
 "use client";
 import { useI18n } from "@/locales/client";
+import { toggleVisibleEventSpiner } from "@/store/features/eventSpiner/spinerSlice";
 import { BookmarkIcon } from "@heroicons/react/20/solid";
 import { ArrowTrendingUpIcon, PencilIcon, PhotoIcon } from "@heroicons/react/24/outline";
 import { useRouter } from "next/navigation";
+import { useDispatch } from "react-redux";
 
 export const CommingCompetition = () => {
 	const t = useI18n();
 	const router = useRouter();
+	const dispatch = useDispatch();
 
 	const handlePreRegistration = () => {
+		dispatch(toggleVisibleEventSpiner(true));
 		router.push("/competition/preregistration");
 	};
 

@@ -4,9 +4,12 @@ import { useRouter } from "next/navigation";
 import { useRef, useState, useCallback, useLayoutEffect } from "react";
 import { TextTruncate } from "../TextTruncate";
 import { CheckIcon } from "@heroicons/react/24/outline";
+import { useDispatch } from "react-redux";
+import { toggleVisibleEventSpiner } from "@/store/features/eventSpiner/spinerSlice";
 
 export const ReviewCard = ({ id, name, title, img, children, bounds, scrollX, date, desc, ...props }) => {
 	const router = useRouter();
+	const dispatch = useDispatch();
 
 	let ref = useRef(null);
 	const [srcState, setSrcState] = useState(!img ? "/image/image.png" : img);
@@ -43,13 +46,18 @@ export const ReviewCard = ({ id, name, title, img, children, bounds, scrollX, da
 		opacity.set(computeOpacity());
 	});
 
+	const handleChangePage = (href) => {
+		dispatch(toggleVisibleEventSpiner(true));
+		router.push(href);
+	};
+
 	return (
 		<motion.div
 			ref={ref}
 			style={{ opacity }}
 			{...props}
 			className="cursor-pointer relative flex aspect-[9/16] w-72 shrink-0 snap-start scroll-ml-[var(--scroll-padding)] flex-col justify-end overflow-hidden rounded-3xl sm:aspect-[3/4] sm:w-96"
-			onClick={() => router.push(`/product/${id}`)}
+			onClick={() => handleChangePage(`/product/${id}`)}
 		>
 			<Image
 				loading="lazy"

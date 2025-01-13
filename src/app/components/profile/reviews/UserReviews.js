@@ -7,6 +7,7 @@ import { useEffect, useState } from "react";
 import { useDispatch } from "react-redux";
 import { EditProductReview } from "./edit/EditProductReview";
 import { TableUserReviews } from "./TableUserReviews";
+import { toggleVisibleEventSpiner } from "@/store/features/eventSpiner/spinerSlice";
 
 export const UserReviews = () => {
 	const t = useI18n();
@@ -36,6 +37,7 @@ export const UserReviews = () => {
 	};
 
 	if (status === "unauthenticated") {
+		dispatch(toggleVisibleEventSpiner(true));
 		signIn();
 		return <div>Unauthenticated</div>;
 	}

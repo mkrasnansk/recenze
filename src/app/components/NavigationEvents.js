@@ -1,24 +1,23 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { toggleVisibleEventSpiner } from "@/store/features/eventSpiner/spinerSlice";
 import { usePathname, useSearchParams } from "next/navigation";
+import { useEffect } from "react";
+import { useDispatch, useSelector } from "react-redux";
 import Loading from "../[locale]/loading";
 
 export function NavigationEvents() {
 	const pathname = usePathname();
 	const searchParams = useSearchParams();
-	const [loading, setLoading] = useState(false);
 
+	const visible = useSelector((state) => state.spiner.visible);
+
+	const dispatch = useDispatch();
 	useEffect(() => {
-		setLoading(true);
-		const url = `${pathname}?${searchParams}`;
-		console.log(url);
 		setTimeout(() => {
-			setLoading(false);
+			dispatch(toggleVisibleEventSpiner(false));
 		}, 1000);
-		// You can now use the current URL
-		// ...
 	}, [pathname, searchParams]);
 
-	return loading && <Loading />;
+	return visible && <Loading />;
 }

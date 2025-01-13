@@ -7,11 +7,14 @@ import { signIn, useSession } from "next-auth/react";
 import useSWR from "swr";
 import FormEditProfil from "./FormEditProfil";
 import { useRouter } from "next/navigation";
+import { toggleVisibleEventSpiner } from "@/store/features/eventSpiner/spinerSlice";
+import { useDispatch } from "react-redux";
 
 export const MyProfileEdit = () => {
 	const t = useI18n();
 	const router = useRouter();
 	const { data: session, status } = useSession();
+	const dispatch = useDispatch();
 
 	// const { data, error, isLoading, mutate, isValidating } = useSWR(`/api/user/favorites`, fetcher, {
 	// 	revalidateIfStale: false,
@@ -20,7 +23,8 @@ export const MyProfileEdit = () => {
 	// });
 
 	if (status === "unauthenticated") {
-		signIn()
+		dispatch(toggleVisibleEventSpiner(true));
+		signIn();
 		return <div>Unauthenticated</div>;
 	}
 

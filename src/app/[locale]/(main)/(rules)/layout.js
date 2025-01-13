@@ -6,10 +6,13 @@ import { PlusGrid, PlusGridItem, PlusGridRow } from "@/app/components/layout/Plu
 import { SelectDropDownLocalization } from "@/app/components/SelectDropDownLocalization";
 import { ThreeSquares } from "@/app/components/ThreeSquares";
 import { useI18n } from "@/locales/client";
+import { toggleVisibleEventSpiner } from "@/store/features/eventSpiner/spinerSlice";
 import Link from "next/link";
+import { useDispatch } from "react-redux";
 
 const Layout = ({ children }) => {
 	const t = useI18n();
+	const dispatch = useDispatch();
 
 	return (
 		<div className="text-gray-950 antialiased">
@@ -23,7 +26,12 @@ const Layout = ({ children }) => {
 					<PlusGridRow className="relative flex z-20">
 						<div className="relative flex flex-row w-full px-4 justify-between inset-0 gap-6">
 							<PlusGridItem className="py-3">
-								<Link href="/">
+								<Link
+									href="/"
+									onClick={() => {
+										dispatch(toggleVisibleEventSpiner(true));
+									}}
+								>
 									<div className="w-16 h-10">
 										<ThreeSquares vertical left size={"xs"} className="border-amber-800 text-amber-900 " />
 									</div>

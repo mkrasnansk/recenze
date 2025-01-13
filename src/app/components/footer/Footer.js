@@ -15,6 +15,7 @@ import { Container } from "../layout/Container";
 import { PlusGrid, PlusGridItem, PlusGridRow } from "../layout/PlusGrid";
 import { HelpCenterModal } from "./modals/HelpCenterModal";
 import { NewsletterRegisteredModal } from "./modals/NewsletterRegisteredModal";
+import { toggleVisibleEventSpiner } from "@/store/features/eventSpiner/spinerSlice";
 
 function CallToAction() {
 	const t = useI18n();
@@ -65,9 +66,16 @@ function SitemapLinks({ children }) {
 }
 
 function SitemapLink(props) {
+	const dispatch = useDispatch();
 	return (
 		<li>
-			<Link {...props} className="font-medium text-amber-950 data-[hover]:text-amber-950/75" />
+			<Link
+				onClick={() => {
+					dispatch(toggleVisibleEventSpiner(true));
+				}}
+				{...props}
+				className="font-medium text-amber-950 data-[hover]:text-amber-950/75"
+			/>
 		</li>
 	);
 }
@@ -180,6 +188,7 @@ function Copyright() {
 }
 
 export function Footer() {
+	const dispatch = useDispatch();
 	return (
 		<footer>
 			<Gradient className="relative">
@@ -191,7 +200,12 @@ export function Footer() {
 							<div className="flex flex-row">
 								<div className="col-span-2 flex">
 									<PlusGridItem className="py-3">
-										<Link href="/">
+										<Link
+											href="/"
+											onClick={() => {
+												dispatch(toggleVisibleEventSpiner(true));
+											}}
+										>
 											{/* <Logo className="h-9" /> */}
 											<div className="w-16 h-10">
 												<ThreeSquares vertical left size={"xs"} className="border-amber-800 text-amber-900 " />
