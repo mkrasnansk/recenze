@@ -16,7 +16,7 @@ export async function middleware(request) {
 
 	if (request.url.includes("admin")) {
 		if (!token || token.email !== "miso.krasnansky@gmail.com") {
-			return NextResponse.next();
+			return NextResponse.redirect(new URL("/not-found", request.url));
 		}
 	}
 

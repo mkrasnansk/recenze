@@ -2,7 +2,7 @@
 import Loading from "@/app/[locale]/loading";
 import { fetcher } from "@/lib/utils";
 import { useI18n } from "@/locales/client";
-import { useSession } from "next-auth/react";
+import { signIn, useSession } from "next-auth/react";
 import useSWR from "swr";
 import { TableUserFavorites } from "./TableUserFavorites";
 
@@ -17,6 +17,7 @@ export const MyFavoritesReviews = () => {
 	});
 
 	if (status === "unauthenticated") {
+		signIn();
 		return <div>Unauthenticated</div>;
 	}
 

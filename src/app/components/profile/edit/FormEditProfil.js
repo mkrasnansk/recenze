@@ -1,0 +1,90 @@
+"use client";
+import { useI18n } from "@/locales/client";
+import React, { useState } from "react";
+
+const FormEditProfil = () => {
+	const t = useI18n();
+	const [formData, setFormData] = useState({
+		firstName: "",
+		lastName: "",
+		alias: "",
+		bio: "",
+	});
+
+	const handleChange = (e) => {
+		const { name, value } = e.target;
+		setFormData({
+			...formData,
+			[name]: value,
+		});
+	};
+
+	const handleSubmit = (e) => {
+		e.preventDefault();
+		console.log("Form data submitted:", formData);
+	};
+
+	return (
+		<form onSubmit={handleSubmit} className="max-w-md mx-auto p-6 bg-white rounded-lg shadow-md">
+			<div className="mb-4">
+				<label htmlFor="firstName" className="block text-neutral-700 font-bold mb-2">
+					{t("form.firstName")}
+				</label>
+				<input
+					type="text"
+					id="firstName"
+					name="firstName"
+					value={formData.firstName}
+					onChange={handleChange}
+					className="w-full px-3 py-2 border border-neutral-300 rounded-md   "
+				/>
+			</div>
+			<div className="mb-4">
+				<label htmlFor="lastName" className="block text-neutral-700 font-bold mb-2">
+					{t("form.lastName")}
+				</label>
+				<input
+					type="text"
+					id="lastName"
+					name="lastName"
+					value={formData.lastName}
+					onChange={handleChange}
+					className="w-full px-3 py-2 border border-neutral-300 rounded-md   "
+				/>
+			</div>
+			<div className="mb-4">
+				<label htmlFor="alias" className="block text-neutral-700 font-bold mb-2">
+					{t("form.alias")}
+				</label>
+				<input
+					type="text"
+					id="alias"
+					name="alias"
+					value={formData.alias}
+					onChange={handleChange}
+					className="w-full px-3 py-2 border border-neutral-300 rounded-md   "
+				/>
+			</div>
+			<div className="mb-4">
+				<label htmlFor="bio" className="block text-neutral-700 font-bold mb-2">
+					{t("form.bio")}
+				</label>
+				<textarea
+					id="bio"
+					name="bio"
+					value={formData.bio}
+					onChange={handleChange}
+					className="w-full px-3 py-2 border border-neutral-300 rounded-md   "
+				/>
+			</div>
+			<button
+				type="submit"
+				className="w-full bg-amber-500 text-white font-bold py-2 px-4 rounded-md hover:bg-amber-600   "
+			>
+				{t("form.saveChanges")}
+			</button>
+		</form>
+	);
+};
+
+export default FormEditProfil;

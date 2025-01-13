@@ -2,7 +2,7 @@
 import { useI18n } from "@/locales/client";
 import { Button } from "@headlessui/react";
 import { ArrowPathIcon } from "@heroicons/react/24/outline";
-import { useSession } from "next-auth/react";
+import { signIn, useSession } from "next-auth/react";
 import { Suspense, useEffect, useState } from "react";
 import { TableUserReviews } from "./TableUserReviews";
 import Loading from "@/app/[locale]/loading";
@@ -38,6 +38,7 @@ export const UserReviews = () => {
 	};
 
 	if (status === "unauthenticated") {
+		signIn();
 		return <div>Unauthenticated</div>;
 	}
 

@@ -12,6 +12,7 @@ import { PlusGridItem } from "./layout/PlusGrid";
 const localizations = [
 	{ id: 1, code: "myReviews", href: "/profile/reviews" },
 	{ id: 2, code: "ownFavorites", href: "/profile/favorites" },
+	{ id: 4, code: "ownProfile", href: "/profile/edit" },
 	{ id: 3, code: "logOut", href: null },
 ];
 

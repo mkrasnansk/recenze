@@ -17,14 +17,28 @@ const cz = {
 	created: "Vytvořeno",
 	ownRewiews: "Moje recenze",
 	ownFavorites: "Moje oblíbené",
+	ownProfile: "Můj profil",
 	visiblity: "Viditelnost",
 	allowedcomments: "Povolené komentáře",
+	notFound: {
+		title: "Stránka nenalezena",
+		text: "Omlouváme se, ale stránka, kterou hledáte, neexistuje.",
+		redirectingHome: "Přesměrování na domovskou stránku...",
+	},
+	login: {
+		button: "Přihlásit se",
+		title: "Přihlášení",
+		providerGoogle: "Přihlásit se přes Google",
+		providerFacebook: "Přihlásit se přes Facebook",
+		providerGithub: "Přihlásit se přes Github",
+	},
 	bread: {
 		"/competition/preregistration": "Předregistrace",
 		"/competition": "Soutěže",
 		"/competition/preregistration/policy": "Podmínky",
 		"/profile/reviews": "Moje recenze",
 		"/profile/favorites": "Oblíbené",
+		"/profile/edit": "Upravit profil",
 	},
 	err: {
 		invalid: "Formulář se nepodařilo odeslat.",
@@ -274,10 +288,15 @@ const cz = {
 		},
 	},
 	form: {
-		email: "E-mail",
+		alias: "Přezdívka",
+		firstName: "Jméno",
+		lastName: "Příjmení",
+		bio: "Bio",
+		email: "Email",
 		termsTitle: "Podmínky",
-		termsPolicy: "Přečetl jsem si a souhlasím s podmínkami",
+		termsPolicy: "Souhlasím s podmínkami",
 		registerButton: "Registrovat",
+		saveChanges: "Uložit změny",
 	},
 	preregistration: {
 		title: "Predregistrácia",
@@ -367,7 +386,6 @@ const cz = {
 		likeRating: "Líbí se nám",
 		disRating: "Nelíbí se nám",
 		rateUntilToDay: "Hodnocení do dnešního dne",
-
 	},
 };
 

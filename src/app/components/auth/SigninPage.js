@@ -13,6 +13,7 @@ import { signIn } from "next-auth/react";
 import { useI18n } from "@/locales/client";
 import z from "zod";
 import AuthFeedbackMessage from "./AuthFeedBackMessage";
+import { BackButton } from "../layout/BackButton";
 
 export const signInWithEmailSchema = z.object({
 	email: z.string().email(),
@@ -94,10 +95,11 @@ const SigninPage = () => {
 			{/* <MetaTags title="Sign in" description="Sign in to your account" /> */}
 			<div className="flex min-h-full items-center justify-center px-4 py-12 sm:px-6 lg:px-8">
 				<div className="w-full max-w-md space-y-8">
+					<BackButton href="/" />
 					<div>
 						<AuthFeedbackMessage message={error} />
 						<h1 className="mt-6 text-center text-2xl font-bold tracking-tight text-gray-900 dark:text-white sm:text-3xl">
-							Sign in to your account
+							{t("login.title")}
 						</h1>
 					</div>
 
@@ -107,21 +109,21 @@ const SigninPage = () => {
 							className="border-2 text-[#1976d2] rounded-md p-4 flex justify-center"
 						>
 							<FcGoogle size={20} />
-							Sign in with Google
+							{t("login.providerGoogle")}
 						</ButtonIcon>
 						<ButtonIcon
 							press={handleSignIn("facebook")}
 							className="bg-indigo-500 text-white border rounded-md p-4 flex justify-center"
 						>
 							<BsFacebook size={19} />
-							Sign in with Facebook
+							{t("login.providerFacebook")}
 						</ButtonIcon>
 						<ButtonIcon
 							press={handleSignIn("github")}
 							className="border bg-zinc-800/70 text-white rounded-md p-4 flex justify-center"
 						>
 							<BsGithub size={19} />
-							Sign in with Github
+							{t("login.providerGithub")}
 						</ButtonIcon>
 
 						{/* <div className="inline-flex w-full items-center justify-between">

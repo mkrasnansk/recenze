@@ -17,15 +17,30 @@ const sk = {
 	created: "Vytvorené",
 	ownRewiews: "Moje recenzie",
 	ownFavorites: "Moje obľúbené",
+	ownProfile: "Môj profil",
 	visiblity: "Viditeľnosť",
 	allowedcomments: "Povolené komentáre",
+	notFound: {
+		title: "Stránka nenájdená",
+		text: "Ospravedlňujeme sa, ale stránka, ktorú hľadáte, neexistuje.",
+		redirectingHome: "Presmerovávame vás na hlavnú stránku...",
+	},
+	login: {
+		button: "Prihlásiť sa",
+		title: "Prihlásenie",
+		providerGoogle: "Prihlásiť sa cez Google",
+		providerFacebook: "Prihlásiť sa cez Facebook",
+		providerGithub: "Prihlásiť sa cez Github",
+	},
 	bread: {
 		"/competition/preregistration": "Predregistrácia",
 		"/competition": "Súťaže",
 		"/competition/preregistration/policy": "Podmienky",
 		"/profile/reviews": "Moje recenzie",
 		"/profile/favorites": "Obľúbené",
+		"/profile/edit": "Upraviť profil",
 	},
+
 	err: {
 		invalid: "Formulár sa nepodarilo odoslať.",
 	},
@@ -275,10 +290,15 @@ const sk = {
 		},
 	},
 	form: {
+		alias: "Alias",
+		firstName: "Meno",
+		lastName: "Priezvisko",
+		bio: "Bio",
 		email: "Email",
 		termsTitle: "Podmienky",
 		termsPolicy: "Súhlasím s podmienkami",
 		registerButton: "Registrovať",
+		saveChanges: "Uložiť zmeny",
 	},
 	preregistration: {
 		title: "Predregistrácia",

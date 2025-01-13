@@ -64,7 +64,7 @@ const DesktopNav = () => {
 		<nav className="relative hidden lg:flex items-center">
 			<SelectDropDownLocalization />
 			{status === "authenticated" && <SelectDropDownSettings />}
-			{status === "unauthenticated" && <DesktopNavLink href="/login" label={t("login")} cb={handleLogIn} />}
+			{status === "unauthenticated" && <DesktopNavLink href="/login" label={t("login.button")} cb={handleLogIn} />}
 		</nav>
 	);
 };
@@ -94,7 +94,6 @@ function MobileNavButton({ panel }) {
 			{status === "authenticated" && <SelectDropDownSettingsMobile />}
 			{/* {status === "authenticated" && <ArrowLeftStartOnRectangleIcon className="size-6" onClick={handleLogOut} />} */}
 			{status === "unauthenticated" && <ArrowLeftEndOnRectangleIcon className="size-6" onClick={handleLogIn} />}
-		
 		</div>
 	);
 
