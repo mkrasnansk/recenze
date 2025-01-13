@@ -1,5 +1,4 @@
 import { getToken } from "next-auth/jwt";
-import { getSession } from "next-auth/react";
 import { createI18nMiddleware } from "next-international/middleware";
 import { NextResponse } from "next/server";
 
