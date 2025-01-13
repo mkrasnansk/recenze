@@ -15,13 +15,10 @@ import {
 	handleSetSearchSectionTitles,
 } from "@/store/features/searching/searchingSlice";
 import { Button, Input } from "@headlessui/react";
-import { ChevronRightIcon } from "@heroicons/react/24/outline";
-import { signIn, signOut, useSession } from "next-auth/react";
+import { useSession } from "next-auth/react";
 import Link from "next/link";
 import { useEffect } from "react";
 import { useDispatch, useSelector } from "react-redux";
-import { SuccessAddProduct } from "../notifications/SuccessAddProduct";
-import { handleOpenNotification, handleTemplateNotification } from "@/store/features/notification/notificationSlice";
 
 export const Hero = () => {
 	const { data: session, status } = useSession();

@@ -72,20 +72,22 @@ export const SearchingSection = () => {
 				])}
 			>
 				<AnimatePresence initial={false} mode={"sync"}>
-					{reviews.map(({ productId, title, firstname, lastname, subtitle, cover, created_at }, testimonialIndex) => (
-						<ReviewCard
-							key={`${created_at}${title}${testimonialIndex}`}
-							name={`${firstname} ${lastname}`}
-							title={title}
-							img={cover}
-							bounds={bounds}
-							scrollX={scrollX}
-							date={created_at}
-							id={productId}
-							onClick={() => scrollTo(`${created_at}${title}${testimonialIndex}`)}
-							desc={subtitle}
-						/>
-					))}
+					{reviews.map(
+						({ productId, title, firstname, lastname, subtitle, cover, alias, created_at }, testimonialIndex) => (
+							<ReviewCard
+								key={`${created_at}${title}${testimonialIndex}`}
+								name={!!alias ? alias : `${firstname} ${lastname.slice(0, 1)}.`}
+								title={title}
+								img={cover}
+								bounds={bounds}
+								scrollX={scrollX}
+								date={created_at}
+								id={productId}
+								onClick={() => scrollTo(`${created_at}${title}${testimonialIndex}`)}
+								desc={subtitle}
+							/>
+						)
+					)}
 				</AnimatePresence>
 				<div className="w-[42rem] shrink-0 sm:w-[54rem]" />
 			</div>

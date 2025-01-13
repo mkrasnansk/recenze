@@ -1,9 +1,6 @@
-import { getCompany } from "@/actions/db/getCompany";
 import { getProductDetail } from "@/actions/db/getProductDetail";
 import Loading from "@/app/[locale]/loading";
 import { Product } from "@/app/components/product/Product";
-import { redirect } from "next/navigation";
-import { Suspense } from "react";
 
 const fetchDetail = async (id) => {
 	try {
@@ -16,7 +13,10 @@ const fetchDetail = async (id) => {
 
 const page = async ({ params }) => {
 	const detailData = await fetchDetail(params.id);
+	if (!detailData) {
+		return <Loading />;
+	}
 
-	return <Suspense fallback={<Loading />}>{detailData && <Product data={detailData} />}</Suspense>;
+	return <Product data={detailData} />;
 };
 export default page;

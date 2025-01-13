@@ -1,14 +1,12 @@
 "use client";
-import { useI18n } from "@/locales/client";
-import { Button } from "@headlessui/react";
-import { ArrowPathIcon } from "@heroicons/react/24/outline";
-import { signIn, useSession } from "next-auth/react";
-import { Suspense, useEffect, useState } from "react";
-import { TableUserReviews } from "./TableUserReviews";
 import Loading from "@/app/[locale]/loading";
+import { useI18n } from "@/locales/client";
+import { handleOpenModal, handleTemplateModal } from "@/store/features/modal/modalSlice";
+import { signIn, useSession } from "next-auth/react";
+import { useEffect, useState } from "react";
 import { useDispatch } from "react-redux";
 import { EditProductReview } from "./edit/EditProductReview";
-import { handleOpenModal, handleTemplateModal } from "@/store/features/modal/modalSlice";
+import { TableUserReviews } from "./TableUserReviews";
 
 export const UserReviews = () => {
 	const t = useI18n();

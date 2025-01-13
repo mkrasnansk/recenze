@@ -10,13 +10,14 @@ export const addUser = async (user) => {
 	const img = user.image;
 
 	const db = await connectCall();
+	const randomPassword = Math.random().toString(36).slice(-8);
 	try {
 		const [result, fields] = await db.execute(
 			`
-            INSERT INTO users (firstname,lastname,alias,email,password,userrole,imageurl)
+            INSERT INTO users (firstname,lastname,email,password,userrole,imageurl)
             VALUES (?,?,?,?,?,?,?);
             `,
-			[first, last, first, email, first, "user", img]
+			[first, last, email, randomPassword, "user", img]
 		);
 
 		await db.end();

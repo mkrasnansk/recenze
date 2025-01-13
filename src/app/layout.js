@@ -2,6 +2,9 @@ import localFont from "next/font/local";
 import "./globals.css";
 import { getSession } from "./api/auth/auth";
 import { Providers } from "./[locale]/Providers";
+import { Suspense } from "react";
+import { NavigationEvents } from "./components/NavigationEvents";
+import Loading from "./[locale]/loading";
 
 const geistSans = localFont({
 	src: "./fonts/GeistVF.woff",
@@ -25,7 +28,12 @@ export default async function RootLayout({ children }) {
 	return (
 		<html lang="en" suppressHydrationWarning>
 			<body className={`${geistSans.variable} ${geistMono.variable} antialiased h-screen`}>
-				<Providers session={session}>{children}</Providers>
+				<Providers session={session}>
+					<Suspense fallback={null}>
+						<NavigationEvents />
+					</Suspense>
+					{children}
+				</Providers>
 			</body>
 		</html>
 	);
