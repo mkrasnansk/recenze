@@ -13,7 +13,7 @@ export const checkUser = async (email) => {
 	} catch (error) {
 		await db.end();
 
-		return { message: "Error", status: 500 };
+		return false;
 	}
 };
 // withoutVal

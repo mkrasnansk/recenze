@@ -2,13 +2,13 @@
 import { useI18n } from "@/locales/client";
 import React, { useState } from "react";
 
-const FormEditProfil = () => {
+const FormEditProfil = ({ user }) => {
 	const t = useI18n();
 	const [formData, setFormData] = useState({
-		firstName: "",
-		lastName: "",
-		alias: "",
-		bio: "",
+		firstName: user.firstname ?? "",
+		lastName: user.lastname ?? "",
+		alias: user.alias ?? "",
+		bio: user.bio ?? "",
 	});
 
 	const handleChange = (e) => {
@@ -21,7 +21,23 @@ const FormEditProfil = () => {
 
 	const handleSubmit = (e) => {
 		e.preventDefault();
-		console.log("Form data submitted:", formData);
+		fetch("/api/user/info", {
+			method: "POST",
+			body: JSON.stringify(formData),
+			aceept: "application/json",
+			next: {
+				revalidate: 0,
+			},
+		})
+			.then((res) => {
+				// console.log("Response", res);
+			})
+			.catch((error) => {
+				// console.error("Error", error);
+			})
+			.finally(() => {
+				// console.log("Finally");
+			});
 	};
 
 	return (

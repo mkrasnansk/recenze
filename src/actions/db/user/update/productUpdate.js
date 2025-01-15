@@ -40,6 +40,7 @@ export const productUpdate = async (params) => {
 				params.id,
 			]
 		);
+		await db.end();
 		return { message: "save", status: 200 };
 	} catch (error) {
 		await db.end();

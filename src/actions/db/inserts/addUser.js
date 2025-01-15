@@ -15,7 +15,7 @@ export const addUser = async (user) => {
 		const [result, fields] = await db.execute(
 			`
             INSERT INTO users (firstname,lastname,email,password,userrole,imageurl)
-            VALUES (?,?,?,?,?,?,?);
+            VALUES (?,?,?,?,?,?);
             `,
 			[first, last, email, randomPassword, "user", img]
 		);

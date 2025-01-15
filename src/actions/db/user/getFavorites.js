@@ -3,7 +3,7 @@
 import { getSession } from "@/app/api/auth/auth";
 import { connectCall } from "../connection";
 
-export const getUserFavoriteProducts = async () => {
+export const getUserInfo = async () => {
 	const session = await getSession();
 	if (!session) {
 		return { message: "Unautorized", status: 505 };
@@ -13,7 +13,7 @@ export const getUserFavoriteProducts = async () => {
 	try {
 		const [result, fields] = await db.execute(
 			`
-        call GetFavoriteProducts(?);
+       SELECT * FROM users WHERE id = ?;
         `,
 			[session.id]
 		);

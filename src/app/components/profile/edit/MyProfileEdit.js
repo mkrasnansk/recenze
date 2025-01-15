@@ -16,11 +16,11 @@ export const MyProfileEdit = () => {
 	const { data: session, status } = useSession();
 	const dispatch = useDispatch();
 
-	// const { data, error, isLoading, mutate, isValidating } = useSWR(`/api/user/favorites`, fetcher, {
-	// 	revalidateIfStale: false,
-	// 	revalidateOnFocus: false,
-	// 	revalidateOnReconnect: false,
-	// });
+	const { data, error, isLoading, mutate, isValidating } = useSWR(`/api/user/info`, fetcher, {
+		revalidateIfStale: false,
+		revalidateOnFocus: false,
+		revalidateOnReconnect: false,
+	});
 
 	if (status === "unauthenticated") {
 		dispatch(toggleVisibleEventSpiner(true));
@@ -28,15 +28,15 @@ export const MyProfileEdit = () => {
 		return <div>Unauthenticated</div>;
 	}
 
-	// if (isLoading) {
-	// 	return <Loading />;
-	// }
+	if (isLoading) {
+		return <Loading />;
+	}
 
 	return (
 		<div className="relative">
 			<h1 className="text-center text-3xl font-semibold text-amber-900 lg:my-4">{t("ownProfile")}</h1>
 
-			<FormEditProfil />
+			<FormEditProfil user={data} />
 		</div>
 	);
 };
