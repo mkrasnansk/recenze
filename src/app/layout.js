@@ -1,11 +1,11 @@
-import { Analytics } from '@vercel/analytics/next';
+import { Analytics } from "@vercel/analytics/next";
 import localFont from "next/font/local";
 import { Suspense } from "react";
 import { Providers } from "./[locale]/Providers";
 import { getSession } from "./api/auth/auth";
 import { NavigationEvents } from "./components/NavigationEvents";
 import "./globals.css";
-
+import { SpeedInsights } from "@vercel/speed-insights/next";
 
 const geistSans = localFont({
 	src: "./fonts/GeistVF.woff",
@@ -35,6 +35,7 @@ export default async function RootLayout({ children }) {
 					</Suspense>
 					{children}
 					<Analytics />
+					<SpeedInsights />
 				</Providers>
 			</body>
 		</html>
