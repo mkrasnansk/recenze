@@ -25,11 +25,8 @@ export const userInfoUpdate = async (params) => {
 			[params.firstName, params.lastName, params.alias, params.bio, session.id]
 		);
 		await db.end();
-
 		return { message: "save", status: 200 };
 	} catch (error) {
-		console.log(error, "------------error");
-
 		await db.end();
 		return { message: "error", status: 502 };
 	}

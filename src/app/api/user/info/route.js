@@ -12,7 +12,6 @@ export async function GET() {
 		const data = await getUserInfo();
 		return Response.json(data);
 	} catch (error) {
-		console.error(error);
 		return Response.json({ status: 500 });
 	}
 }
@@ -28,7 +27,6 @@ export async function POST(request) {
 		const data = await userInfoUpdate(body);
 		return Response.json(data);
 	} catch (error) {
-		console.error(error);
 		return Response.json({ status: 500 });
 	}
 }

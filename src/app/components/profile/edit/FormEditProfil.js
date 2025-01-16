@@ -1,9 +1,16 @@
 "use client";
 import { useI18n } from "@/locales/client";
-import React, { useState } from "react";
+import { handleOpenNotification, handleTemplateNotification } from "@/store/features/notification/notificationSlice";
+import { useState } from "react";
+import { useDispatch } from "react-redux";
+import { ErrEditUserInfo } from "../../notifications/ErrEditUserInfo";
+import { SuccessEditUserInfo } from "../../notifications/SuccessEditUserInfo";
+import { useRouter } from "next/navigation";
 
 const FormEditProfil = ({ user }) => {
 	const t = useI18n();
+	const dispatch = useDispatch();
+	const router = useRouter();
 	const [formData, setFormData] = useState({
 		firstName: user.firstname ?? "",
 		lastName: user.lastname ?? "",
@@ -19,25 +26,27 @@ const FormEditProfil = ({ user }) => {
 		});
 	};
 
-	const handleSubmit = (e) => {
+	const handleSubmit = async (e) => {
 		e.preventDefault();
-		fetch("/api/user/info", {
+		const res = await fetch("/api/user/info", {
 			method: "POST",
 			body: JSON.stringify(formData),
 			aceept: "application/json",
 			next: {
 				revalidate: 0,
 			},
-		})
-			.then((res) => {
-				// console.log("Response", res);
-			})
-			.catch((error) => {
-				// console.error("Error", error);
-			})
-			.finally(() => {
-				// console.log("Finally");
-			});
+		});
+
+		const info = await res.json();
+
+		if (info.message === "save") {
+			dispatch(handleTemplateNotification(() => <SuccessEditUserInfo />));
+			dispatch(handleOpenNotification(true));
+		} else {
+			dispatch(handleTemplateNotification(() => <ErrEditUserInfo />));
+			dispatch(handleOpenNotification(true));
+		}
+		router.push("/");
 	};
 
 	return (

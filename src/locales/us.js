@@ -152,6 +152,14 @@ const en = {
 			successTitle: "Success!",
 			successSubtitle: "Your product has been saved.",
 		},
+		editUser: {
+			successTitle: "Success!",
+			successSubtitle: "Your information has been successfully saved.",
+			unautorizedTitle: "Unauthorized",
+			unautorizedSubtitle: "You need to log in to change your information.",
+			errTitle: "Error",
+			errSubtitle: "Failed to save your information.",
+		},
 		comming: {
 			title: "We're working on it!",
 			subtitle: "This feature is still under development.",

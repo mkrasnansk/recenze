@@ -155,6 +155,14 @@ const sk = {
 			successTitle: "Úspech!",
 			successSubtitle: "Váš produkt sa podarilo uložiť.",
 		},
+		editUser: {
+			successTitle: "Úspech!",
+			successSubtitle: "Vaše údaje boli úspešne uložené.",
+			unautorizedTitle: "Neprihlásený",
+			unautorizedSubtitle: "Pre zmenu údajov sa musíte prihlásiť.",
+			errTitle: "Chyba",
+			errSubtitle: "Nepodarilo sa uložiť vaše údaje.",
+		},
 		comming: {
 			title: "Pracujeme na tom!",
 			subtitle: "Funkcia je ešte vo vývoji.",

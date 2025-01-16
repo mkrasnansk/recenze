@@ -1,0 +1,19 @@
+"use client";
+import { useI18n } from "@/locales/client";
+import { CheckIcon } from "@heroicons/react/24/outline";
+import { Fragment } from "react";
+
+export const SuccessEditUserInfo = () => {
+	const t = useI18n();
+	return (
+		<Fragment>
+			<div className="shrink-0 pt-0.5">
+				<CheckIcon className="size-10 rounded-full p-1 bg-green-100 text-green-500" />
+			</div>
+			<div className="ml-3 w-0 flex-1">
+				<p className="text-sm font-medium text-gray-900">{t("notifications.editUser.successTitle")}</p>
+				<p className="mt-1 text-sm text-gray-500">{t("notifications.editUser.successSubtitle")}</p>
+			</div>
+		</Fragment>
+	);
+};

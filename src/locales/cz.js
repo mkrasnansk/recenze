@@ -153,6 +153,14 @@ const cz = {
 			successTitle: "Úspěch!",
 			successSubtitle: "Váš produkt byl uložen.",
 		},
+		editUser: {
+			successTitle: "Úspěch!",
+			successSubtitle: "Vaše údaje byly úspěšně uloženy.",
+			unautorizedTitle: "Nepřihlášený",
+			unautorizedSubtitle: "Pro změnu údajů se musíte přihlásit.",
+			errTitle: "Chyba",
+			errSubtitle: "Nepodařilo se uložit vaše údaje.",
+		},
 		comming: {
 			title: "Pracujeme na tom!",
 			subtitle: "Tato funkce je stále ve vývoji.",
