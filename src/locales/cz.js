@@ -152,6 +152,8 @@ const cz = {
 		addProduct: {
 			successTitle: "Úspěch!",
 			successSubtitle: "Váš produkt byl uložen.",
+			unautorizedTitle: "Nepřihlášený",
+			unautorizedSubtitle: "Pro přidání produktu se musíte přihlásit.",
 		},
 		editUser: {
 			successTitle: "Úspěch!",

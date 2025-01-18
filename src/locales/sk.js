@@ -154,6 +154,8 @@ const sk = {
 		addProduct: {
 			successTitle: "Úspech!",
 			successSubtitle: "Váš produkt sa podarilo uložiť.",
+			unautorizedTitle: "Neprihlásený",
+			unautorizedSubtitle: "Pre pridanie produktu sa musíte prihlásiť.",
 		},
 		editUser: {
 			successTitle: "Úspech!",

@@ -24,6 +24,12 @@ export const getProductDetail = async (id) => {
 		const [result, fields] = await db.execute(`CALL GetProductById(?)`, [id]);
 
 		const data = result[0];
+
+		if (!data.length) {
+			await db.end();
+			return false;
+		}
+
 		const objdata = data[0];
 
 		const coverParsed = parseBinaryImage(objdata.cover);

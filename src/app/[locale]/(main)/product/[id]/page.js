@@ -1,6 +1,7 @@
 import { getProductDetail } from "@/actions/db/getProductDetail";
 import Loading from "@/app/[locale]/loading";
 import { Product } from "@/app/components/product/Product";
+import { redirect } from "next/navigation";
 
 const fetchDetail = async (id) => {
 	try {
@@ -14,7 +15,7 @@ const fetchDetail = async (id) => {
 const page = async ({ params }) => {
 	const detailData = await fetchDetail(params.id);
 	if (!detailData) {
-		return <Loading />;
+		redirect("/not-found");
 	}
 
 	return <Product data={detailData} />;

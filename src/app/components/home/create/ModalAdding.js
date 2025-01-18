@@ -24,9 +24,14 @@ import { validationAddReview } from "../assets/validations";
 import { customSelectStyles } from "../../assets/customStyles";
 import { Container } from "../../layout/Container";
 import { useRouter } from "next/navigation";
+import { UnautorizedAddProduct } from "../../notifications/UnautorizedAddProduct";
+import { signIn, useSession } from "next-auth/react";
+import { toggleVisibleEventSpiner } from "@/store/features/eventSpiner/spinerSlice";
 
 export const ModalAdding = () => {
 	const router = useRouter();
+	const { data: session, status } = useSession();
+
 	const t = useI18n();
 	const dispatch = useDispatch();
 
@@ -129,6 +134,11 @@ export const ModalAdding = () => {
 			dispatch(handleOpenNotification(true));
 			router.push("/");
 		}
+		if (state.message === "err.unautorized") {
+			dispatch(handleOpenModal(false));
+			dispatch(handleTemplateNotification(() => <UnautorizedAddProduct />));
+			dispatch(handleOpenNotification(true));
+		}
 
 		return state.message;
 	}, [state?.message]);
@@ -162,6 +172,12 @@ export const ModalAdding = () => {
 			)
 		);
 	}, []);
+
+	if (status === "unauthenticated") {
+		dispatch(toggleVisibleEventSpiner(true));
+		signIn();
+		return <div>Unauthenticated</div>;
+	}
 
 	return (
 		<Container className="relative m-8">

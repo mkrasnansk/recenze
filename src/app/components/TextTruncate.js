@@ -24,7 +24,7 @@ const getPosibleTooltip = (children, size) => {
 	}
 };
 
-export const TextTruncate = ({ className, children, size, tooltip, direction = "top" }) => {
+export const TextTruncate = ({ className, children, size = "md", tooltip, direction = "top" }) => {
 	const [posibleTooltip, setPosibleTooltip] = useState(getPosibleTooltip(children, size));
 	const [collapsed, setCollapsed] = useState(true);
 
@@ -46,7 +46,7 @@ export const TextTruncate = ({ className, children, size, tooltip, direction = "
 			: " max-w-[200px] ";
 	return (
 		<div
-			className={cn("inline-block  ", wSize, collapsed ? "truncate" : "xl:truncate xl:line-clamp-none", className)}
+			className={cn("inline-block  ", wSize, collapsed ? "truncate" : "", className)}
 			onClick={() => setCollapsed(!collapsed)}
 		>
 			{children}

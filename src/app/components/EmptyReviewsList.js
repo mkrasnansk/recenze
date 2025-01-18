@@ -10,9 +10,11 @@ import { handleOpenModal, handleTemplateModal } from "@/store/features/modal/mod
 import { signIn, useSession } from "next-auth/react";
 import { useI18n } from "@/locales/client";
 import { toggleVisibleEventSpiner } from "@/store/features/eventSpiner/spinerSlice";
+import { useRouter } from "next/navigation";
 export const EmptyReviewsList = () => {
 	const t = useI18n();
 	const dispatch = useDispatch();
+	const router = useRouter();
 	const { data: session, status } = useSession();
 
 	const openAddProduct = () => {
@@ -22,14 +24,7 @@ export const EmptyReviewsList = () => {
 			return;
 		}
 
-		dispatch(
-			handleTemplateModal(() => (
-				<div className="w-full md:w-[888px] p-4 ">
-					<ModalAdding />
-				</div>
-			))
-		);
-		dispatch(handleOpenModal(true));
+		router.push("/product/create");
 	};
 	return (
 		<div className=" flex flex-col mt-4 md:px-16 md:py-10 text-center ">

@@ -34,8 +34,12 @@ export default async function RootLayout({ children }) {
 						<NavigationEvents />
 					</Suspense>
 					{children}
-					<Analytics />
-					<SpeedInsights />
+					{!process.env.ENVIROMENT && (
+						<>
+							<Analytics />
+							<SpeedInsights />
+						</>
+					)}
 				</Providers>
 			</body>
 		</html>

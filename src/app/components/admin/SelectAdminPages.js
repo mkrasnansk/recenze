@@ -12,6 +12,7 @@ import { toggleVisibleEventSpiner } from "@/store/features/eventSpiner/spinerSli
 
 const localizations = [
 	{ id: 1, name: "Users", href: "/admin/users" },
+	{ id: 1, name: "Products", href: "/admin/products" },
 	{ id: 2, name: "Help center", href: "/admin/help" },
 	{ id: 3, name: "Pred registracia", href: "/admin/preregistration" },
 	{ id: 4, name: "Newsletter", href: "/admin/newsletter" },

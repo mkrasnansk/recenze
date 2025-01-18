@@ -151,6 +151,8 @@ const en = {
 		addProduct: {
 			successTitle: "Success!",
 			successSubtitle: "Your product has been saved.",
+			unautorizedTitle: "Unauthorized",
+			unautorizedSubtitle: "You must be logged in to add a product.",
 		},
 		editUser: {
 			successTitle: "Success!",
