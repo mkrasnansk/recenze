@@ -1,4 +1,4 @@
-import { getHelpMessagesDb } from "@/actions/db/helpCenter/getMessages";
+import { getHelpMessagesDb } from "@/actions/db/admin/getMessages";
 import Loading from "@/app/[locale]/loading";
 import { HelpMessageAdmin } from "@/app/components/admin/help/HelpMessageAdmin";
 

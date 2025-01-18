@@ -1,11 +1,14 @@
+import { deleteHelpMsgById } from "@/actions/db/admin/deleteHelpMsgById";
+import { TrashIcon } from "@heroicons/react/24/outline";
 import dayjs from "dayjs";
-
-const people = [
-	{ name: "Lindsay Walton", title: "Front-end Developer", email: "lindsay.walton@example.com", role: "Member" },
-	// More people...
-];
+import { TextTruncate } from "../../TextTruncate";
 
 export default function ListHelpMessages({ data }) {
+	const handleDelete = async (id) => {
+		const res = await deleteHelpMsgById(id);
+		console.log(res);
+	};
+
 	return (
 		<div className="px-4 sm:px-6 lg:px-8">
 			<div className="mt-8 flow-root">
@@ -33,22 +36,24 @@ export default function ListHelpMessages({ data }) {
 									</tr>
 								</thead>
 								<tbody className="divide-y divide-gray-200 bg-white">
-									{data.map((person) => (
-										<tr key={person.id} className="max-h-[100px]">
+									{data.map((item) => (
+										<tr key={item.id} className="max-h-[100px]">
 											<td className="whitespace-nowrap py-4 pl-4 pr-3 text-sm font-medium text-gray-900 sm:pl-6">
-												{person.email}
+												{item.email}
 											</td>
-											<td className="whitespace-nowrap px-3 py-4 text-sm text-gray-500">{person.subject}</td>
+											<td className="whitespace-nowrap px-3 py-4 text-sm text-gray-500">{item.subject}</td>
 											<td className="whitespace-nowrap px-3 py-4 text-sm text-gray-500 max-w-[300px]  text-wrap overflow-auto">
-												{person.message}
+												<TextTruncate tooltip>{item.message}</TextTruncate>
 											</td>
 											<td className="whitespace-nowrap px-3 py-4 text-sm text-gray-500">
-												{dayjs(person.created_at).format("DD. MM. YYYY HH:MM:ss")}
+												{dayjs(item.created_at).format("DD. MM. YYYY HH:MM:ss")}
 											</td>
 											<td className="relative whitespace-nowrap py-4 pl-3 pr-4 text-right text-sm font-medium sm:pr-6">
-												<a href="#" className="text-indigo-600 hover:text-indigo-900">
-													Edit<span className="sr-only">, {person.email}</span>
-												</a>
+												<div className="flex justify-end space-x-3">
+													<div className="text-amber-600 hover:text-amber-900">
+														<TrashIcon className="h-5 w-5" aria-hidden="true" onClick={() => handleDelete(item.id)} />
+													</div>
+												</div>
 											</td>
 										</tr>
 									))}

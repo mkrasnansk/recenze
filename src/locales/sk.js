@@ -189,6 +189,30 @@ const sk = {
 			unautorizedTitle: "Neprihlásený",
 			unautorizedSubtitle: "Pre pridanie hodnotenia sa musíte prihlásiť.",
 		},
+		addComment: {
+			delTitle: "Odstránené",
+			delSubtitle: "Komentár bol odstránený.",
+			okTitle: "Pridané",
+			okSubtitle: "Komentár bol pridaný.",
+			unautorizedTitle: "Neprihlásený",
+			unautorizedSubtitle: "Pre pridanie komentára sa musíte prihlásiť.",
+		},
+		addHelpMessage: {
+			okTitle: "Odoslané",
+			okSubtitle: "Správa bola úspešne odoslaná.",
+		},
+		addNewsletterRegistered: {
+			okTitle: "Podarilo sa",
+			okSubtitle: "Váš email bol úspešne zaregistrovaný.",
+			errTitle: "Chyba",
+			errSubtitle: "Nepodarilo sa zaregistrovať váš email.",
+		},
+		addPreRegistered: {
+			okTitle: "Podarilo sa",
+			okSubtitle: "Váš email bol úspešne zaregistrovaný.",
+			errTitle: "Chyba",
+			errSubtitle: "Nepodarilo sa zaregistrovať váš email.",
+		},
 	},
 	cta: {
 		joinUsTitle: "Ak chcete pridať produkt, musíte sa k nám prihlásiť.",

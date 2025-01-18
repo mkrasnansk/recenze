@@ -11,8 +11,8 @@ export const SuccessNewsletterRegistered = () => {
 				<CheckIcon className="size-10 rounded-full p-1 bg-green-100 text-green-500" />
 			</div>
 			<div className="ml-3 w-0 flex-1">
-				<p className="text-sm font-medium text-gray-900">{t("notifications.addProduct.successTitle")}</p>
-				<p className="mt-1 text-sm text-gray-500">{t("notifications.addProduct.successSubtitle")}</p>
+				<p className="text-sm font-medium text-gray-900">{t("notifications.addNewsletterRegistered.successTitle")}</p>
+				<p className="mt-1 text-sm text-gray-500">{t("notifications.addNewsletterRegistered.successSubtitle")}</p>
 			</div>
 		</Fragment>
 	);

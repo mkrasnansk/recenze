@@ -186,6 +186,30 @@ const en = {
 			unautorizedTitle: "Unauthorized",
 			unautorizedSubtitle: "You must be logged in to evaluate the product.",
 		},
+		addComment: {
+			delTitle: "Success",
+			delSubtitle: "The comment has been removed.",
+			okTitle: "Success",
+			okSubtitle: "The comment has been added.",
+			unautorizedTitle: "Unauthorized",
+			unautorizedSubtitle: "You must be logged in to add a comment.",
+		},
+		addHelpMessage: {
+			okTitle: "Success",
+			okSubtitle: "Your message has been sent.",
+		},
+		addNewsletterRegistered: {
+			okTitle: "Success",
+			okSubtitle: "You have been successfully registered for the newsletter.",
+			errTitle: "Error",
+			errSubtitle: "Failed to register for the newsletter.",
+		},
+		addPreRegistered: {
+			okTitle: "Success",
+			okSubtitle: "You have been successfully pre-registered for the competition.",
+			errTitle: "Error",
+			errSubtitle: "Failed to pre-register for the competition.",
+		},
 	},
 	cta: {
 		joinUsTitle: "If you want to add a product, you must log in.",

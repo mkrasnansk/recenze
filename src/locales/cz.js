@@ -23,7 +23,6 @@ const cz = {
 	404: {
 		noFavorites: "Nemáte žádné oblíbené recenze.",
 		noReviews: "Nemáte žádné recenze.",
-
 	},
 	notFound: {
 		title: "Stránka nenalezena",
@@ -187,6 +186,30 @@ const cz = {
 			okSubtitle: "Hodnocení bylo přidáno.",
 			unautorizedTitle: "Neprihlásený",
 			unautorizedSubtitle: "Pro přidání hodnocení musíte být přihlášený.",
+		},
+		addComment: {
+			delTitle: "Odstraněno",
+			delSubtitle: "Komentář byl odebrán.",
+			okTitle: "Přidáno",
+			okSubtitle: "Komentář byl přidán.",
+			unautorizedTitle: "Neprihlásený",
+			unautorizedSubtitle: "Pro přidání komentáře musíte být přihlášený.",
+		},
+		addHelpMessage: {
+			okTitle: "Odesláno",
+			okSubtitle: "Vaše zpráva byla odeslána.",
+		},
+		addNewsletterRegistered: {
+			okTitle: "Úspěch",
+			okSubtitle: "Váš e-mail byl úspěšně zaregistrován.",
+			errTitle: "Chyba",
+			errSubtitle: "Nepodařilo se zaregistrovat váš e-mail.",
+		},
+		addPreRegistered: {
+			okTitle: "Úspěch",
+			okSubtitle: "Váš e-mail byl úspěšně zaregistrován.",
+			errTitle: "Chyba",
+			errSubtitle: "Nepodařilo se zaregistrovat váš e-mail.",
 		},
 	},
 	cta: {

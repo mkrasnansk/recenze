@@ -13,8 +13,8 @@ export const AddCommentUnautorized = () => {
 				<XMarkIcon className="size-10 rounded-full p-1 bg-red-100 text-red-500" />
 			</div>
 			<div className="ml-3 w-0 flex-1">
-				<p className="text-sm font-medium text-gray-900">{t("notifications.addFavorite.unautorizedTitle")}</p>
-				<p className="mt-1 text-sm text-gray-500">{t("notifications.comments.unautorizedSubtitle")}</p>
+				<p className="text-sm font-medium text-gray-900">{t("notifications.addComment.unautorizedTitle")}</p>
+				<p className="mt-1 text-sm text-gray-500">{t("notifications.addComment.unautorizedSubtitle")}</p>
 			</div>
 		</Fragment>
 	);
@@ -27,8 +27,8 @@ export const AddCommentAutorized = () => {
 				<CheckBadgeIcon className="size-10 rounded-full p-1  text-green-500" />
 			</div>
 			<div className="ml-3 w-0 flex-1">
-				<p className="text-sm font-medium text-gray-900">{t("notifications.addFavorite.okTitle")}</p>
-				<p className="mt-1 text-sm text-gray-500">{t("notifications.coments.okSubtitle")}</p>
+				<p className="text-sm font-medium text-gray-900">{t("notifications.addComment.okTitle")}</p>
+				<p className="mt-1 text-sm text-gray-500">{t("notifications.addComment.okSubtitle")}</p>
 			</div>
 		</Fragment>
 	);
@@ -41,8 +41,8 @@ export const RemoveCommentAutorized = () => {
 				<TrashIcon className="size-10 rounded-full p-1  text-red-500" />
 			</div>
 			<div className="ml-3 w-0 flex-1">
-				<p className="text-sm font-medium text-gray-900">{t("notifications.addFavorite.delTitle")}</p>
-				<p className="mt-1 text-sm text-gray-500">{t("notifications.coments.delSubtitle")}</p>
+				<p className="text-sm font-medium text-gray-900">{t("notifications.addComment.delTitle")}</p>
+				<p className="mt-1 text-sm text-gray-500">{t("notifications.addComment.delSubtitle")}</p>
 			</div>
 		</Fragment>
 	);
