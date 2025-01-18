@@ -70,7 +70,7 @@ export const CommentItem = ({ comment, reactions, parent, setParent, subComments
 			)}
 			<div
 				className={cn(
-					" bg-neutral-600 z-10 p-2 rounded-full w-fit",
+					" bg-neutral-600 z-10 p-2 rounded-full w-fit w-10 h-10 flex items-center justify-center ",
 					parent?.commentId === comment.commentId ? "bg-amber-600" : ""
 				)}
 			>
@@ -85,35 +85,38 @@ export const CommentItem = ({ comment, reactions, parent, setParent, subComments
 				</div>
 			</div>
 			<div className="flex flex-col">
-				<div className="flex gap-1 items-center">
-					<div>{!!comment.alias? comment.alias : comment.firstname}</div>
+				<div className="flex flex-col md:flex-row gap-1 items-center">
+					<div>{!!comment.alias ? comment.alias : comment.firstname}</div>
 					<div className="text-xs/3 text-neutral-500 ">{dayjs(comment.created_at).format("DD. MM. YYYY HH:mm")}</div>
 					{!!session && (
-						<>
+						<div className="flex gap-1">
 							<ButtonIcon
 								icon="HandThumbUpIcon"
-								name={t("comments.like")}
 								type="button"
 								press={() => handleLikeToggler(reactionType === "like" ? null : "like")}
 								className={cn("bg-neutral-300 px-2 py-1 text-xs", reactionType === "like" ? "text-green-600" : "")}
 								iconType={reactionType === "like" ? "solid" : "outline"}
-							/>
+							>
+								<div className="hidden lg:block">{t("comments.like")}</div>
+							</ButtonIcon>
 							<ButtonIcon
 								icon="HandThumbDownIcon"
-								name={t("comments.dislike")}
 								type="button"
 								press={() => handleLikeToggler(reactionType === "dislike" ? null : "dislike")}
 								className={cn("bg-neutral-300 px-2 py-1 text-xs", reactionType === "dislike" ? "text-red-600" : "")}
 								iconType={reactionType === "dislike" ? "solid" : "outline"}
-							/>
+							>
+								<div className="hidden lg:block">{t("comments.dislike")}</div>
+							</ButtonIcon>
 							<ButtonIcon
 								icon="ArrowTurnDownRightIcon"
-								name={t("comments.replyButton")}
 								type="button"
 								press={() => setParent(comment)}
 								className="bg-neutral-300 px-2 py-1 text-xs"
-							/>
-						</>
+							>
+								<div className="hidden md:block">{t("comments.replyButton")}</div>
+							</ButtonIcon>
+						</div>
 					)}
 					{comment.userId === session?.id && (
 						<ButtonIcon
@@ -123,8 +126,8 @@ export const CommentItem = ({ comment, reactions, parent, setParent, subComments
 							className="bg-neutral-300 px-2 py-1 text-xs"
 						/>
 					)}
-					<div className="border-2 border-neutral-300 px-2 py-1.5 text-xs">
-						{t("comments.votesCount")}: {countVotes}
+					<div className="border border-neutral-300 text-neutral-500 px-2 py-1.5 text-xs">
+						{t("comments.votesCount")}: <span className="font-semibold"> {countVotes}</span>
 					</div>
 				</div>
 				<div className="flex gap-1  mb-2">

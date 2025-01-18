@@ -53,53 +53,61 @@ export const TableUserReviews = ({ data, editModal }) => {
 									</tr>
 								</thead>
 								<tbody className="divide-y divide-gray-200 bg-white">
-									{data.map((person) => (
-										<tr key={person.id} className="max-h-[100px] ">
-											<td className="whitespace-nowrap py-4 pl-4 pr-3 text-sm font-medium text-gray-900 sm:pl-6">
-												{person.title}
-											</td>
-											<td className="whitespace-nowrap px-3 py-4 text-sm text-gray-500">
-												{dayjs(person.created_at).format("DD. MM. YYYY HH:mm:ss")}
-											</td>
-											<td className="whitespace-nowrap py-4 text-center pl-4 pr-3 text-sm font-medium text-gray-900 sm:pl-6">
-												{!!person.rating ? person.rating : "N/A"}
-											</td>
-											<td className="whitespace-nowrap py-4 pl-4 pr-3 text-sm font-medium text-gray-900 sm:pl-6">
-												<div className="flex justify-center">
-													{!!person.visible ? (
-														<EyeIcon className="size-4 text-green-600" />
-													) : (
-														<EyeSlashIcon className="size-4 text-red-600" />
-													)}
-												</div>
-											</td>
-											<td className="whitespace-nowrap py-4 pl-4 pr-3 text-sm font-medium text-gray-900 sm:pl-6">
-												<div className="flex justify-center">
-													{!!person.allovComments ? (
-														<CheckIcon className="size-4 text-green-600" />
-													) : (
-														<XMarkIcon className="size-4 text-red-600" />
-													)}
-												</div>
-											</td>
-											<td className=" text-sm font-medium ">
-												<div className="flex justify-end items-end gap-3">
-													<ButtonIcon
-														press={() => handleOpenDetail(person.id)}
-														icon="EyeIcon"
-														iconType="solid"
-														className="text-teal-400 hover:text-teal-600"
-													/>
-													<div className="border-r border-gray-300 h-6"></div>
-													<ButtonIcon
-														press={() => handleOpenEditModal(person)}
-														icon="PencilIcon"
-														className="me-4 text-blue-700 hover:text-blue-900"
-													/>
-												</div>
+									{!!data.length ? (
+										data.map((person) => (
+											<tr key={person.id} className="max-h-[100px] ">
+												<td className="whitespace-nowrap py-4 pl-4 pr-3 text-sm font-medium text-gray-900 sm:pl-6">
+													{person.title}
+												</td>
+												<td className="whitespace-nowrap px-3 py-4 text-sm text-gray-500">
+													{dayjs(person.created_at).format("DD. MM. YYYY HH:mm:ss")}
+												</td>
+												<td className="whitespace-nowrap py-4 text-center pl-4 pr-3 text-sm font-medium text-gray-900 sm:pl-6">
+													{!!person.rating ? person.rating : "N/A"}
+												</td>
+												<td className="whitespace-nowrap py-4 pl-4 pr-3 text-sm font-medium text-gray-900 sm:pl-6">
+													<div className="flex justify-center">
+														{!!person.visible ? (
+															<EyeIcon className="size-4 text-green-600" />
+														) : (
+															<EyeSlashIcon className="size-4 text-red-600" />
+														)}
+													</div>
+												</td>
+												<td className="whitespace-nowrap py-4 pl-4 pr-3 text-sm font-medium text-gray-900 sm:pl-6">
+													<div className="flex justify-center">
+														{!!person.allovComments ? (
+															<CheckIcon className="size-4 text-green-600" />
+														) : (
+															<XMarkIcon className="size-4 text-red-600" />
+														)}
+													</div>
+												</td>
+												<td className=" text-sm font-medium ">
+													<div className="flex justify-end items-end gap-3">
+														<ButtonIcon
+															press={() => handleOpenDetail(person.id)}
+															icon="EyeIcon"
+															iconType="solid"
+															className="text-teal-400 hover:text-teal-600"
+														/>
+														<div className="border-r border-gray-300 h-6"></div>
+														<ButtonIcon
+															press={() => handleOpenEditModal(person)}
+															icon="PencilIcon"
+															className="me-4 text-blue-700 hover:text-blue-900"
+														/>
+													</div>
+												</td>
+											</tr>
+										))
+									) : (
+										<tr>
+											<td colSpan="6" className="text-center text-lg text-gray-500 py-4">
+												{t("404.noReviews")}
 											</td>
 										</tr>
-									))}
+									)}
 								</tbody>
 							</table>
 						</div>

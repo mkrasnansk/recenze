@@ -6,6 +6,7 @@ import { getSession } from "./api/auth/auth";
 import { NavigationEvents } from "./components/NavigationEvents";
 import "./globals.css";
 import { SpeedInsights } from "@vercel/speed-insights/next";
+import Loading from "./[locale]/loading";
 
 const geistSans = localFont({
 	src: "./fonts/GeistVF.woff",
@@ -30,7 +31,7 @@ export default async function RootLayout({ children }) {
 		<html lang="en" suppressHydrationWarning>
 			<body className={`${geistSans.variable} ${geistMono.variable} antialiased h-screen`}>
 				<Providers session={session}>
-					<Suspense fallback={null}>
+					<Suspense fallback={<Loading />}>
 						<NavigationEvents />
 					</Suspense>
 					{children}

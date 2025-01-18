@@ -165,7 +165,7 @@ function MobileNav() {
 	);
 }
 
-export function Navbar({ banner }) {
+export function Navbar({ banner, offSettings }) {
 	const { data: session, status } = useSession();
 	const dispatch = useDispatch();
 
@@ -196,7 +196,8 @@ export function Navbar({ banner }) {
 										{banner && <div className="relative  items-center py-3 flex">{banner}</div>}
 									</div>
 									<DesktopNav />
-									<MobileNavButton panel={panel} />
+
+									{!!offSettings ? <BackButton href="/" /> : <MobileNavButton panel={panel} />}
 								</PlusGridRow>
 							</PlusGrid>
 

@@ -43,27 +43,35 @@ export const TableUserFavorites = ({ data }) => {
 									</tr>
 								</thead>
 								<tbody className="divide-y divide-gray-200 bg-white">
-									{data.map((item) => (
-										<tr key={item.productId} className="max-h-[100px] ">
-											<td className="whitespace-nowrap py-4 pl-4 pr-3 text-sm font-medium text-gray-900 sm:pl-6">
-												{item.title}
-											</td>
-											<td className="whitespace-nowrap px-3 py-4 text-sm text-gray-500">
-												{dayjs(item.created_at).format("DD. MM. YYYY HH:mm:ss")}
-											</td>
+									{!!data.length ? (
+										data.map((item) => (
+											<tr key={item.productId} className="max-h-[100px] ">
+												<td className="whitespace-nowrap py-4 pl-4 pr-3 text-sm font-medium text-gray-900 sm:pl-6">
+													{item.title}
+												</td>
+												<td className="whitespace-nowrap px-3 py-4 text-sm text-gray-500">
+													{dayjs(item.created_at).format("DD. MM. YYYY HH:mm:ss")}
+												</td>
 
-											<td className=" text-sm font-medium ">
-												<div className="flex justify-end items-end gap-3 me-3">
-													<ButtonIcon
-														press={() => handleOpenDetail(item.productId)}
-														icon="EyeIcon"
-														iconType="solid"
-														className="text-teal-400 hover:text-teal-600"
-													/>
-												</div>
+												<td className=" text-sm font-medium ">
+													<div className="flex justify-end items-end gap-3 me-3">
+														<ButtonIcon
+															press={() => handleOpenDetail(item.productId)}
+															icon="EyeIcon"
+															iconType="solid"
+															className="text-teal-400 hover:text-teal-600"
+														/>
+													</div>
+												</td>
+											</tr>
+										))
+									) : (
+										<tr>
+											<td colSpan="3" className="text-center text-lg text-gray-500 py-4">
+												{t("404.noFavorites")}
 											</td>
 										</tr>
-									))}
+									)}
 								</tbody>
 							</table>
 						</div>

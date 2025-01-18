@@ -9,10 +9,7 @@ const layout = ({ children }) => {
 		<div className="text-gray-950 antialiased">
 			<div className="relative h-[200px] ">
 				<Gradient className="absolute inset-0 lg:inset-2 bottom-0 rounded-b-3xl lg:rounded-3xl ring-1 ring-inset ring-black/5 h-[200px]" />
-				<TiniTopBar />
-				<div className="absolute z-20 right-8 top-4">
-					<BackButton href="/" />
-				</div>
+				<TiniTopBar offSettings={true} />
 			</div>
 			<div className="p-4">{children}</div>
 		</div>

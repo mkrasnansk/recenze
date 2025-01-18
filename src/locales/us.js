@@ -18,6 +18,10 @@ const en = {
 	ownProfile: "My profile",
 	visiblity: "Visibility",
 	allowedcomments: "Allowed comments",
+	404: {
+		noFavorites: "You don't have any favorites yet.",
+		noReviews: "You don't have any reviews yet.",
+	},
 	notFound: {
 		title: "Page not found",
 		text: "The page you are looking for does not exist.",

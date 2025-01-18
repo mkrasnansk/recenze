@@ -12,6 +12,7 @@ import { useDispatch } from "react-redux";
 import { toggleVisibleEventSpiner } from "@/store/features/eventSpiner/spinerSlice";
 
 const localizations = [
+	{ id: 0, code: "home", href: "/" },
 	{ id: 1, code: "myReviews", href: "/profile/reviews" },
 	{ id: 2, code: "ownFavorites", href: "/profile/favorites" },
 	{ id: 4, code: "ownProfile", href: "/profile/edit" },
@@ -59,7 +60,7 @@ export const SelectDropDownSettingsMobile = () => {
 							className=" group relative rounded-lg cursor-default select-none py-2 pl-3 pr-9 text-neutral-100 data-[focus]:bg-amber-600/40 data-[focus]:text-white data-[focus]:outline-none"
 							onClick={() => handleChange(loc.href)}
 						>
-							<div className="flex items-center text-neutral-100 text-xs ">
+							<div className={cn("flex items-center text-neutral-100 text-xs ")}>
 								<div className="ml-3   font-normal ">{t(`${loc.code}`)}</div>
 							</div>
 						</ListboxOption>

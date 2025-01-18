@@ -46,7 +46,7 @@ export const UserReviews = () => {
 		<div className="relative">
 			<h1 className="text-center text-3xl font-semibold text-amber-900 lg:my-4">{t("ownRewiews")}</h1>
 
-			{!!dataState ? <TableUserReviews data={dataState} editModal={openEditModal} /> : <Loading />}
+			{!!dataState ? <TableUserReviews data={dataState} editModal={openEditModal} /> : null}
 		</div>
 	);
 };

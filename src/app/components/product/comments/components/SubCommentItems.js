@@ -43,10 +43,10 @@ export const SubCommentItems = ({ subComments, mutate }) => {
 							</div>
 						)}
 						<div className={cn("flex flex-col", "  border-l pl-4 -ml-4 border-amber-600")}>
-							<div className="flex gap-1 items-center">
+							<div className="flex flex-col md:flex-row gap-1 items-center">
 								<div className="size-4 bg-amber-600 rounded-full"></div>
 								<div className="text-amber-600">{sub.alias}</div>
-								<div className="text-xs/3 text-neutral-500 ">{dayjs(sub.created_at).format("DD. MM. YYYY HH:mm")}</div>
+								<div className="hidden md:block text-xs/3 text-neutral-500 ">{dayjs(sub.created_at).format("DD. MM. YYYY HH:mm")}</div>
 								{sub.userId === session?.id && (
 									<div className="bg-neutral-300/50 p-1">
 										<ButtonIcon

@@ -26,6 +26,7 @@ export const SelectDropDownSettings = () => {
 
 	const handleLogOut = () => {
 		dispatch(toggleVisibleEventSpiner(true));
+		router.replace("/");
 		signOut();
 	};
 

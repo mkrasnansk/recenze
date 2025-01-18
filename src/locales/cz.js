@@ -20,6 +20,11 @@ const cz = {
 	ownProfile: "Můj profil",
 	visiblity: "Viditelnost",
 	allowedcomments: "Povolené komentáře",
+	404: {
+		noFavorites: "Nemáte žádné oblíbené recenze.",
+		noReviews: "Nemáte žádné recenze.",
+
+	},
 	notFound: {
 		title: "Stránka nenalezena",
 		text: "Omlouváme se, ale stránka, kterou hledáte, neexistuje.",

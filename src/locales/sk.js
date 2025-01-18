@@ -20,6 +20,10 @@ const sk = {
 	ownProfile: "Môj profil",
 	visiblity: "Viditeľnosť",
 	allowedcomments: "Povolené komentáre",
+	404: {
+		noFavorites: "Nemáte žiadne obľúbené recenzie.",
+		noReviews: "Nemáte žiadne recenzie.",
+	},
 	notFound: {
 		title: "Stránka nenájdená",
 		text: "Ospravedlňujeme sa, ale stránka, ktorú hľadáte, neexistuje.",
