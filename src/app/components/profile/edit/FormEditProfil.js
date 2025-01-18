@@ -6,10 +6,13 @@ import { useDispatch } from "react-redux";
 import { ErrEditUserInfo } from "../../notifications/ErrEditUserInfo";
 import { SuccessEditUserInfo } from "../../notifications/SuccessEditUserInfo";
 import { useRouter } from "next/navigation";
+import { useSWRConfig } from "swr";
 
 const FormEditProfil = ({ user }) => {
 	const t = useI18n();
 	const dispatch = useDispatch();
+	const { mutate } = useSWRConfig();
+
 	const router = useRouter();
 	const [formData, setFormData] = useState({
 		firstName: user.firstname ?? "",
@@ -40,6 +43,7 @@ const FormEditProfil = ({ user }) => {
 		const info = await res.json();
 
 		if (info.message === "save") {
+			mutate(`/api/user/info`);
 			dispatch(handleTemplateNotification(() => <SuccessEditUserInfo />));
 			dispatch(handleOpenNotification(true));
 		} else {

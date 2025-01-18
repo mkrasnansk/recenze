@@ -36,7 +36,9 @@ const BrandContent = ({ data }) => {
 				{data.seller !== data.brand && <div className="pl-4 text-amber-600">{data.brand}</div>}
 			</div>
 			<ul className="flex gap-1 list-disc mt-4  ">
-				<li className="text-base font-semibold text-balance text-gray-950">{data.alias}</li>
+				<li className="text-base font-semibold text-balance text-gray-950">
+					{!!data.alias ? data.alias : data.firstname}
+				</li>
 				<span className="text-base  text-balance text-gray-950">{t("brand.wrote")}</span>
 			</ul>
 			<div className=" flex flex-row items-center gap-4">

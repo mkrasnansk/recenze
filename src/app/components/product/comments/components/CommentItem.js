@@ -80,13 +80,13 @@ export const CommentItem = ({ comment, reactions, parent, setParent, subComments
 					</div>
 				)}
 				<div className="uppercase text-neutral-50  ">
-					{comment.alias.slice(0, 1)}
-					{comment.alias.slice(-1)}
+					{!!comment.alias ? comment.alias?.slice(0, 1) : comment.firstname?.slice(0, 1)}
+					{!!comment.alias ? comment.alias?.slice(-1) : comment.firstname?.slice(-1)}
 				</div>
 			</div>
 			<div className="flex flex-col">
 				<div className="flex gap-1 items-center">
-					<div>{comment.alias}</div>
+					<div>{!!comment.alias? comment.alias : comment.firstname}</div>
 					<div className="text-xs/3 text-neutral-500 ">{dayjs(comment.created_at).format("DD. MM. YYYY HH:mm")}</div>
 					{!!session && (
 						<>

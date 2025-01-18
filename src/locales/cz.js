@@ -110,7 +110,7 @@ const cz = {
 			allovComments: "Povolené komentáře",
 			showReview: "Zobrazit recenzi",
 		},
-		add: "Přidat produkt / službu!",
+		add: "Přidat recenzi",
 		searchBtn: "Vyhledat!",
 		searchPlaceholder: "Hledat..",
 		addWarn:

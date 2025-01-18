@@ -10,7 +10,7 @@ import { WarnToBigImage } from "./CoverPhoroUploadImage";
 
 const CompresionRange = ({ showCompresion, compresion, setCompresion }) => {
 	return (
-		<div className="w-full text-white z-50">
+		<div className="max-w-[400px] text-white z-50">
 			<div className="flex justify-between gap-4 text-amber-900 text-xs pt-4">
 				<div>
 					{showCompresion && (
@@ -151,7 +151,7 @@ export const PhotoListUploadImages = ({ set, compresion, setCompresion }) => {
 
 	return (
 		<div className="flex flex-col h-full ">
-			<div className="h-full ">
+			<div className="h-full max-w-[500px] ">
 				<input
 					type="file"
 					ref={fileRef}

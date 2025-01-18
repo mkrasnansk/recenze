@@ -18,11 +18,13 @@ import {
 import { Button, Input } from "@headlessui/react";
 import { useSession } from "next-auth/react";
 import Link from "next/link";
+import { useRouter } from "next/navigation";
 import { useEffect } from "react";
 import { useDispatch, useSelector } from "react-redux";
 
 export const Hero = () => {
 	const { data: session, status } = useSession();
+	const router = useRouter();
 	const t = useI18n();
 	const dispatch = useDispatch();
 	const searchingValue = useSelector((state) => state.searching.searchingValue);
@@ -68,14 +70,15 @@ export const Hero = () => {
 	};
 
 	const handleOpenAddingModal = () => {
-		dispatch(
-			handleTemplateModal(() => (
-				<div className="w-full md:w-[888px] p-4">
-					<ModalAdding />
-				</div>
-			))
-		);
-		dispatch(handleOpenModal(true));
+		router.push("/product/create");
+		// dispatch(
+		// 	handleTemplateModal(() => (
+		// 		<div className="w-full md:w-[888px] p-4">
+		// 			<ModalAdding />
+		// 		</div>
+		// 	))
+		// );
+		// dispatch(handleOpenModal(true));
 	};
 
 	return (
@@ -185,9 +188,7 @@ export const Hero = () => {
 								</Button>
 							)}
 						</div>
-						<div className="">
-							<CategoryDropdown />
-						</div>
+						<div className="">{/* <CategoryDropdown /> */}</div>
 					</div>
 				</div>
 			</Container>

@@ -108,7 +108,7 @@ const en = {
 			allovComments: "Allow comments",
 			showReview: "Show review",
 		},
-		add: "Add product / service!",
+		add: "Add review",
 		searchBtn: "Search!",
 		searchPlaceholder: "Search..",
 		addWarn:

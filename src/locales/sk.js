@@ -111,7 +111,7 @@ const sk = {
 			allovComments: "Povolené komentáre",
 			showReview: "Zobrazená recenzia",
 		},
-		add: "Pridať produkt / službu!",
+		add: "Pridať recenziu",
 		searchBtn: "Vyhladať!",
 		searchPlaceholder: "Hladať..",
 
