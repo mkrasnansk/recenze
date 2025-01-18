@@ -26,7 +26,7 @@ import { useSession } from "next-auth/react";
 
 // const dis = [
 
-export const ProductEvaluation = ({ id }) => {
+export const ProductEvaluation = ({ id, allowed }) => {
 	const t = useI18n();
 	const dispatch = useDispatch();
 	const { data: session, status } = useSession();
@@ -165,26 +165,28 @@ export const ProductEvaluation = ({ id }) => {
 							<div className="text-neutral-500 text-sm">{t("evaluation.noPros")}</div>
 						)}
 					</div>
-					<div className="w-full flex flex-row mt-2 border rounded border-neutral-600">
-						<div className="w-4/5 relative">
-							<Input
-								className=" w-full  text-sm pr-12"
-								type="text"
-								value={prosState}
-								onChange={(e) => e.target.value.length < 255 && setProsState(e.target.value)}
-							/>
-							<div className="absolute right-1 bottom-2 text-xxs">{prosState.length} / 255</div>
+					{allowed && (
+						<div className="w-full flex flex-row mt-2 border rounded border-neutral-600">
+							<div className="w-4/5 relative">
+								<Input
+									className=" w-full  text-sm pr-12"
+									type="text"
+									value={prosState}
+									onChange={(e) => e.target.value.length < 255 && setProsState(e.target.value)}
+								/>
+								<div className="absolute right-1 bottom-2 text-xxs">{prosState.length} / 255</div>
+							</div>
+							<div className="w-1/5">
+								<Button
+									type="button"
+									onClick={handleAddPros}
+									className="w-full bg-neutral-600 border-2 border-neutral-600  text-green-100 h-full text-xs p-1 uppercase"
+								>
+									{t("evaluation.addButton")}
+								</Button>
+							</div>
 						</div>
-						<div className="w-1/5">
-							<Button
-								type="button"
-								onClick={handleAddPros}
-								className="w-full bg-neutral-600 border-2 border-neutral-600  text-green-100 h-full text-xs p-1 uppercase"
-							>
-								{t("evaluation.addButton")}
-							</Button>
-						</div>
-					</div>
+					)}
 				</div>
 				<div className="xl:hidden w-full border-b-2 border-neutral-50 my-4"></div>
 				<div className="xl:w-1/2">
@@ -230,26 +232,28 @@ export const ProductEvaluation = ({ id }) => {
 						)}
 					</div>
 
-					<div className="w-full flex flex-row mt-2 border rounded border-neutral-600">
-						<div className="w-4/5 relative ">
-							<Input
-								className="  w-full  text-sm pr-12"
-								type="text"
-								value={disState}
-								onChange={(e) => e.target.value.length < 255 && setDisState(e.target.value)}
-							/>
-							<div className="absolute right-1 bottom-2 text-xxs">{disState.length} / 255</div>
+					{allowed && (
+						<div className="w-full flex flex-row mt-2 border rounded border-neutral-600">
+							<div className="w-4/5 relative ">
+								<Input
+									className="  w-full  text-sm pr-12"
+									type="text"
+									value={disState}
+									onChange={(e) => e.target.value.length < 255 && setDisState(e.target.value)}
+								/>
+								<div className="absolute right-1 bottom-2 text-xxs">{disState.length} / 255</div>
+							</div>
+							<div className="w-1/5">
+								<Button
+									type="button"
+									onClick={handleAddDis}
+									className="w-full bg-neutral-600 border-2 border-neutral-600  text-red-50 h-full text-xs p-1 uppercase"
+								>
+									{t("evaluation.addButton")}
+								</Button>
+							</div>
 						</div>
-						<div className="w-1/5">
-							<Button
-								type="button"
-								onClick={handleAddDis}
-								className="w-full bg-neutral-600 border-2 border-neutral-600  text-red-50 h-full text-xs p-1 uppercase"
-							>
-								{t("evaluation.addButton")}
-							</Button>
-						</div>
-					</div>
+					)}
 				</div>
 			</div>
 		</div>

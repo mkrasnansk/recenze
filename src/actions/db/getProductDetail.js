@@ -57,6 +57,7 @@ export const getProductDetail = async (id) => {
 			city: objdata.city,
 			seller: objdata.seller,
 			country: objdata.country,
+			allovComments: objdata.allovComments,
 			images: {
 				cover: coverParsed,
 				list: imagesParsed,

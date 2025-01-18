@@ -13,7 +13,7 @@ import { useEffect, useState } from "react";
 import { addCommentReActions } from "@/actions/comments/addCommentReActions";
 import { CheckBadgeIcon } from "@heroicons/react/20/solid";
 
-export const CommentItem = ({ comment, reactions, parent, setParent, subComments, mutate }) => {
+export const CommentItem = ({ comment, reactions, parent, setParent, subComments, mutate, allowed }) => {
 	const dispatch = useDispatch();
 	const t = useI18n();
 	const { data: session, status } = useSession();
@@ -108,14 +108,16 @@ export const CommentItem = ({ comment, reactions, parent, setParent, subComments
 							>
 								<div className="hidden lg:block">{t("comments.dislike")}</div>
 							</ButtonIcon>
-							<ButtonIcon
-								icon="ArrowTurnDownRightIcon"
-								type="button"
-								press={() => setParent(comment)}
-								className="bg-neutral-300 px-2 py-1 text-xs"
-							>
-								<div className="hidden md:block">{t("comments.replyButton")}</div>
-							</ButtonIcon>
+							{allowed && (
+								<ButtonIcon
+									icon="ArrowTurnDownRightIcon"
+									type="button"
+									press={() => setParent(comment)}
+									className="bg-neutral-300 px-2 py-1 text-xs"
+								>
+									<div className="hidden md:block">{t("comments.replyButton")}</div>
+								</ButtonIcon>
+							)}
 						</div>
 					)}
 					{comment.userId === session?.id && (

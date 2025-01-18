@@ -10,6 +10,8 @@ import { ListProductImagesMobile } from "./ListProductImagesMobile";
 import { MainProductInfo } from "./mainInfo/MainProductInfo";
 
 export const Product = ({ data }) => {
+	console.log(data);
+
 	return (
 		<Container className="relative md:mt-8">
 			<div className="relative flex flex-col gap-4">
@@ -30,8 +32,8 @@ export const Product = ({ data }) => {
 					</div>
 				</div>
 				<div className=" flex flex-col gap-1 p-4 ">
-					<ProductEvaluation id={data.id} />
-					<ProductComments id={data.id} />
+					<ProductEvaluation id={data.id} allowed={!!data.allovComments} />
+					<ProductComments id={data.id} allowed={!!data.allovComments} />
 				</div>
 				{/* <div className=" hidden md:flex">
 					<div className="md:hidden grid grid-cols-1 w-full rounded-4xl ring-1 h-full ring-neutral-200/5  max-lg:w-lg max-lg:max-w-lg bg-neutral-300/5">

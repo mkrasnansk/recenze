@@ -24,7 +24,7 @@ const Sceleton = () => {
 	);
 };
 
-export const CommentsList = ({ data, loading, parent, setParent, mutate }) => {
+export const CommentsList = ({ data, loading, parent, setParent, mutate, allowed }) => {
 	const t = useI18n();
 
 	const [mainComments, setMainComments] = useState([]);
@@ -70,6 +70,7 @@ export const CommentsList = ({ data, loading, parent, setParent, mutate }) => {
 							className="odd:border-b odd:border-neutral-500/30 even:border-b even:border-neutral-300 px-3 py-2 rounded "
 						>
 							<CommentItem
+								allowed={allowed}
 								comment={comment}
 								parent={parent}
 								reactions={reactions.filter((e) => e.commentId === comment.commentId)}

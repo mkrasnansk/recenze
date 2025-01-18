@@ -12,7 +12,7 @@ import { AddCommentAutorized, AddCommentUnautorized } from "../../notifications/
 import { CommentsList } from "./components/CommentsList";
 import { Subheading } from "../../Text";
 
-export const ProductComments = ({ id }) => {
+export const ProductComments = ({ id, allowed }) => {
 	const t = useI18n();
 	const dispatch = useDispatch();
 	const [message, setMessage] = useState("");
@@ -59,43 +59,46 @@ export const ProductComments = ({ id }) => {
 						</div>
 					</Subheading>
 				</div>
-				<div className="relative flex flex-col gap-1">
-					<textarea
-						className="block w-full rounded py-1.5  shadow-sm  text-sm border border-neutral-500 bg-neutral-100/50 "
-						type="text"
-						name="message"
-						id="message"
-						rows="2"
-						placeholder={t("comments.placeholder")}
-						onChange={(e) => setMessage(e.target.value)}
-						value={message}
-					/>
-					<div className="flex justify-end items-center gap-4">
-						{parent && (
-							<div className="flex gap-2 items-center">
-								<XMarkIcon
-									className="size-4 cursor-pointer text-neutral-600 hover:text-amber-800"
-									onClick={() => setParent(null)}
-								/>
-								<div className="size-4 rounded-full bg-amber-600"></div>
-								<div>
-									{t("comments.reactionTo")} <span className="text-amber-800">{parent.alias}</span>
+				{allowed && (
+					<div className="relative flex flex-col gap-1">
+						<textarea
+							className="block w-full rounded py-1.5  shadow-sm  text-sm border border-neutral-500 bg-neutral-100/50 "
+							type="text"
+							name="message"
+							id="message"
+							rows="2"
+							placeholder={t("comments.placeholder")}
+							onChange={(e) => setMessage(e.target.value)}
+							value={message}
+						/>
+						<div className="flex justify-end items-center gap-4">
+							{parent && (
+								<div className="flex gap-2 items-center">
+									<XMarkIcon
+										className="size-4 cursor-pointer text-neutral-600 hover:text-amber-800"
+										onClick={() => setParent(null)}
+									/>
+									<div className="size-4 rounded-full bg-amber-600"></div>
+									<div>
+										{t("comments.reactionTo")} <span className="text-amber-800">{parent.alias}</span>
+									</div>
 								</div>
-							</div>
-						)}
-						<ButtonIcon
-							type="button"
-							press={handleAddComment}
-							icon="PaperAirplaneIcon"
-							name={t("comments.sendButton")}
-							rightSide
-							iconType="solid"
-							iconClass="size-4 "
-							className=" px-4 py-2 rounded-sm text-xs bg-neutral-600 text-neutral-50 uppercase"
-						></ButtonIcon>
+							)}
+							<ButtonIcon
+								type="button"
+								press={handleAddComment}
+								icon="PaperAirplaneIcon"
+								name={t("comments.sendButton")}
+								rightSide
+								iconType="solid"
+								iconClass="size-4 "
+								className=" px-4 py-2 rounded-sm text-xs bg-neutral-600 text-neutral-50 uppercase"
+							></ButtonIcon>
+						</div>
 					</div>
-				</div>
+				)}
 				<CommentsList
+					allowed={allowed}
 					data={data}
 					loading={isLoading || isValidating}
 					parent={parent}
