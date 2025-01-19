@@ -1,7 +1,4 @@
-import { Resend } from "resend";
 import nodemailer from "nodemailer";
-
-const resend = new Resend(process.env.RESEBD_API_KEY);
 
 export async function POST(request) {
 	const body = await request.json();
@@ -54,23 +51,6 @@ export async function POST(request) {
 
 		return Response.json({ message: "Success: email was sent" });
 
-		// const { data, error } = await resend.emails.send({
-		// 	// from: "onboarding@resend.dev",
-		// 	from: "noreply@recenze.sk",
-		// 	to: body.recipients,
-		// 	subject: body.subject,
-		// 	react: body.template,
-		// });
-
-		// if (error) {
-		// 	console.log(error, "error-----------------resend");
-
-		// 	return Response.json({ error }, { status: 500 });
-		// }
-
-		// console.log(data, "data-----------------resend");
-
-		// return Response.json(data);
 	} catch (error) {
 		console.log(error, "error-----------------catch");
 		return Response.json({ error }, { status: 500 });

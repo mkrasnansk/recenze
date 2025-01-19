@@ -1,6 +1,6 @@
-import { getUserInfo } from "@/actions/db/user/getFavorites";
 import { userInfoUpdate } from "@/actions/db/user/update/userInfoUpdate";
 import { getSession } from "../../auth/auth";
+import { getUserInfo } from "@/actions/db/user/getUserInfo";
 
 export async function GET() {
 	const session = await getSession();
