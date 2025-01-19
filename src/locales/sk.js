@@ -1,10 +1,10 @@
-import { OK } from "zod";
-
 const sk = {
 	cz: "Česky",
 	sk: "Slovensky",
 	en: "Anglicky",
 	us: "Anglicky",
+	mainPage: "Hlavná stránka",
+	registration: "Registrácia",
 	login: "Prihlásiť sa",
 	logOut: "Odhlásiť sa",
 	myReviews: "Moje recenzie",

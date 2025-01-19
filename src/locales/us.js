@@ -3,7 +3,9 @@ const en = {
 	sk: "Slovak",
 	en: "English",
 	us: "English", // Duplicate, consider removing one
+	mainPage: "Main page",
 	login: "Log in",
+	registration: "Sign up",
 	logOut: "Log out",
 	myReviews: "My reviews",
 	uploadImg: "Upload image",

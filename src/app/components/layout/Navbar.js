@@ -104,9 +104,7 @@ function MobileNavButton({ panel }) {
 
 	return (
 		<div className="relative flex  size-12 items-center justify-center self-center rounded-lg text-neutral-500 lg:hidden">
-			{status === "authenticated" && <SelectDropDownSettingsMobile />}
-			{/* {status === "authenticated" && <ArrowLeftStartOnRectangleIcon className="size-6" onClick={handleLogOut} />} */}
-			{status === "unauthenticated" && <ArrowLeftEndOnRectangleIcon className="size-6" onClick={handleLogIn} />}
+			<SelectDropDownSettingsMobile authenticated={status === "authenticated"} />
 		</div>
 	);
 

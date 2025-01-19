@@ -1,11 +1,12 @@
-import { rule } from "postcss";
 
 const cz = {
 	cz: "Čeština",
 	sk: "Slovenština",
 	en: "Angličtina",
 	us: "Angličtina", // Duplikát, zvažte odstranění jednoho
+	mainPage: "Hlavní stránka",
 	login: "Přihlásit se",
+	registration: "Registrace",
 	logOut: "Odhlásit se",
 	myReviews: "Moje recenze",
 	uploadImg: "Nahrát obrázek",
