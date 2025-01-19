@@ -241,6 +241,15 @@ const sk = {
 	admin: {
 		title: "Administrácia",
 		helpAdmin: "Admin",
+		templates: {
+			title: "Šablóny",
+			subject: "Predmet",
+			template: "Šablóna",
+			send: "Odoslať",
+			helpDeskTemplate: "HelpDesk šablóna",
+			subjectHelpDesk: "Potvrdenie prijatia správy",
+			choiceTemplate: "Vyberte šablónu",
+		},
 	},
 	rules: {
 		title: "Pravidlá",

@@ -1,4 +1,3 @@
-
 const cz = {
 	cz: "Čeština",
 	sk: "Slovenština",
@@ -240,6 +239,15 @@ const cz = {
 	admin: {
 		title: "Administrace",
 		helpAdmin: "Admin",
+		templates: {
+			title: "Šablony",
+			subject: "Předmět",
+			template: "Šablona",
+			send: "Odeslat",
+			helpDeskTemplate: "HelpDesk šablona",
+			subjectHelpDesk: "Potvrzení přijetí",
+			choiceTemplate: "Vyberte šablonu",
+		},
 	},
 	rules: {
 		title: "Pravidla",

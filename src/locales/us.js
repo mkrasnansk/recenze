@@ -240,6 +240,15 @@ const en = {
 	admin: {
 		title: "Administration",
 		helpAdmin: "Admin",
+		templates: {
+			title: "Templates",
+			subject: "Subject",
+			template: "Template",
+			send: "Send",
+			helpDeskTemplate: "HelpDesk template",
+			subjectHelpDesk: "HelpDesk",
+			choiceTemplate: "Choose a template",
+		},
 	},
 	rules: {
 		title: "Rules",
