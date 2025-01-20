@@ -233,6 +233,7 @@ const sk = {
 	},
 	help: {
 		addformTitle: "Pomoc",
+		email: "Email",
 		subtitle: "Napíšte nám svoj problém a my sa vám pokúsime pomôcť.",
 		subject: "Predmet",
 		message: "Správa",

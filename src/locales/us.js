@@ -232,6 +232,7 @@ const en = {
 	},
 	help: {
 		addformTitle: "Help",
+		email: "Email",
 		subtitle: "Write us your problem and we will try to help you.",
 		subject: "Subject",
 		message: "Message",

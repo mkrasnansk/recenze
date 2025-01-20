@@ -9,17 +9,22 @@ import { SuccessAddHelpMessage } from "../../notifications/SuccessAddHelpMessage
 import { handleOpenModal } from "@/store/features/modal/modalSlice";
 import { handleOpenNotification, handleTemplateNotification } from "@/store/features/notification/notificationSlice";
 import { useCallback, useState } from "react";
-import { useDispatch } from "react-redux";
+import { useDispatch, useSelector } from "react-redux";
 import { ValidateTextInput } from "../../ValidateTextInput";
 import { StaticSizeSpinner } from "../../SpinnerDefault";
 import { PaperAirplaneIcon } from "@heroicons/react/24/outline";
-import { useSession } from "next-auth/react";
+import { signIn, useSession } from "next-auth/react";
+import { templates } from "@/templates";
+import { addBlockedEmail } from "@/store/features/noreply/noreplySlice";
+import { toggleVisibleEventSpiner } from "@/store/features/eventSpiner/spinerSlice";
+import Loading from "@/app/[locale]/loading";
 
 export const HelpCenterModal = () => {
 	const t = useI18n();
 	const dispatch = useDispatch();
 	const [submitLoadingSubmit, setSubmitLoadingSubmit] = useState(false);
 	const { data: session, status } = useSession();
+	const noreply = useSelector((state) => state.noreply);
 
 	const {
 		values: TFieldValues,
@@ -44,6 +49,7 @@ export const HelpCenterModal = () => {
 			dispatch(handleOpenModal(false));
 			dispatch(handleTemplateNotification(() => <SuccessAddHelpMessage />));
 			dispatch(handleOpenNotification(true));
+			!!session?.user?.email && handleSend(session?.user?.email);
 		}
 
 		return state.message;
@@ -56,14 +62,48 @@ export const HelpCenterModal = () => {
 			setSubmitLoadingSubmit(false);
 		});
 	};
+
+	const handleSend = async (email) => {
+		const template = templates.find((t) => t.name === "helpDeskTemplate");
+		const hasBloecked = !!noreply.blockedEmails.length
+			? noreply.blockedEmails.find((e) => e.name === template.name)
+			: null;
+
+		if (!!hasBloecked) {
+			if (hasBloecked.exp > new Date()) {
+				return;
+			}
+		}
+
+		const res = await fetch("/api/send", {
+			method: "POST",
+			body: JSON.stringify({
+				recipients: email,
+				subject: t(`admin.templates.${template.subject}`),
+				template: template?.template,
+			}),
+		});
+
+		const expirationDate = new Date();
+		expirationDate.setDate(expirationDate.getDate() + 1);
+		dispatch(addBlockedEmail({ name: template.name, exp: expirationDate }));
+	};
+
+	if (status === "unauthenticated") {
+		dispatch(handleOpenModal(false));
+		dispatch(toggleVisibleEventSpiner(true));
+		signIn();
+		return;
+	}
+
 	return (
-		<form action={onSubmit} control={control} className="">
-			<div className="text-lg text-amber-600 ">{t(errorsCall())}</div>
+		<form action={onSubmit} control={control} className="text-neutral-900">
+			<div className="text-lg text-neutral-600 ">{t(errorsCall())}</div>
 			<div className="flex flex-col">
 				<div className="space-y-12">
 					<div>
 						<h2 className="text-2xl/7 font-semibold ">{t("help.addformTitle")}</h2>
-						<p className="mt-4 text-sm/6 font-semibold text-amber-900">{t("help.subtitle")}</p>
+						<p className="mt-4 text-sm/6 font-semibold text-neutral-900">{t("help.subtitle")}</p>
 					</div>
 					<div className="mt-10 grid grid-cols-1 gap-x-6 gap-y-8 md:grid-cols-6">
 						<div className="col-span-1 md:col-span-4">
@@ -81,9 +121,9 @@ export const HelpCenterModal = () => {
 													id="email"
 													name="email"
 													type="email"
-													className=" block flex-1  rounded-md outline-none  py-1.5 pl-1   text-sm md:text-lg border border-amber-700 "
+													className=" block flex-1  rounded outline-none  py-1.5 pl-1   text-sm md:text-lg border border-neutral-700 "
 													value={field.value}
-													onChange={field.onChange}
+													readOnly
 													autoFocus
 												/>
 											</div>
@@ -103,12 +143,12 @@ export const HelpCenterModal = () => {
 											<label htmlFor="subject" className="block text-sm/6 text-nowrap font-medium ">
 												{t("help.subject")}
 											</label>
-											<div className="flex rounded-md shadow-sm sm:max-w-md">
+											<div className="flex rounded shadow-sm sm:max-w-md">
 												<input
 													id="subject"
 													name="subject"
 													type="text"
-													className=" block flex-1  rounded-md outline-none  py-1.5 pl-1   text-sm md:text-lg border border-amber-700 "
+													className=" block flex-1  rounded outline-none  py-1.5 pl-1   text-sm md:text-lg border border-neutral-700 "
 													value={field.value}
 													onChange={field.onChange}
 													autoFocus
@@ -131,7 +171,7 @@ export const HelpCenterModal = () => {
 												{t("help.message")}
 											</label>
 											<textarea
-												className="block w-full rounded-md py-1.5  shadow-sm  text-sm md:text-lg border border-amber-700"
+												className="block w-full rounded-md py-1.5  shadow-sm  text-sm md:text-lg border border-neutral-700"
 												type="text"
 												name="message"
 												id="message"
@@ -142,12 +182,12 @@ export const HelpCenterModal = () => {
 												cols={5}
 											/>
 											<div className="absolute bottom-0 end-0 flex justify-between">
-												<div className="text-sm text-amber-800 w-full text-end">
+												<div className="text-sm text-neutral-800 w-full text-end">
 													<span>{field.value.length}</span>
 													<span> / {500}</span>
 												</div>
 											</div>
-											<p className=" text-sm/6 text-amber-800">{t("help.messageHelpText")}</p>
+											<p className=" text-sm/6 text-neutral-800">{t("help.messageHelpText")}</p>
 											<ValidateTextInput state={state} name="message" />
 										</div>
 									);
@@ -165,7 +205,7 @@ export const HelpCenterModal = () => {
 						</button>
 						<button
 							aria-label="btn"
-							className="flex gap-2 ps-6 rounded-md bg-amber-950 px-3.5 py-2.5 text-sm font-semibold text-amber-100 shadow-sm hover:text-amber-100/90 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"
+							className="flex gap-2 ps-6 rounded-md bg-amber-950 px-3.5 py-2.5 text-sm font-semibold text-neutral-100 shadow-sm hover:text-neutral-100/90 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"
 							name="submit"
 							type="submit"
 							value="button"

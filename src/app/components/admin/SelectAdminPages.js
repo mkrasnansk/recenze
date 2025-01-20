@@ -16,6 +16,7 @@ const localizations = [
 	{ id: 2, name: "Help center", href: "/admin/help" },
 	{ id: 3, name: "Pred registracia", href: "/admin/preregistration" },
 	{ id: 4, name: "Newsletter", href: "/admin/newsletter" },
+	{ id: 5, name: "Templates", href: "/admin/email" },
 ];
 export const SelectAdminPages = () => {
 	const t = useI18n();

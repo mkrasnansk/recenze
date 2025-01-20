@@ -231,6 +231,7 @@ const cz = {
 	},
 	help: {
 		addformTitle: "Pomoc",
+		email: "E-mail",
 		subtitle: "Napíšte nám svůj problém a my se vám pokusíme pomoci.",
 		subject: "Předmět",
 		message: "Zpráva",

@@ -1,7 +1,7 @@
 import { cn } from "@/lib/utils";
 import { useState } from "react";
 
-export const Tooltip = ({ message, children, direction = "right", className }) => {
+export const Tooltip = ({ message, children, direction = "right", className, classNameMsg = "" }) => {
 	const [show, setShow] = useState(false);
 
 	if (!message) {
@@ -24,11 +24,16 @@ export const Tooltip = ({ message, children, direction = "right", className }) =
 					flex: show,
 				})}
 			>
-				<span className="p-2 text-xs  rounded-md shadow-lg  text-neutral-50 bg-amber-800 text-balance min-w-[150px] lg:min-w-[300px] ">
+				<span
+					className={cn(
+						"p-2 text-xs  rounded-md shadow-lg  text-neutral-50 bg-amber-800 text-balance min-w-[150px] lg:min-w-[300px] ",
+						classNameMsg
+					)}
+				>
 					{message}
 				</span>
 				<div
-					className={cn("size-3 -mt-2 rotate-45 bg-amber-800", {
+					className={cn("size-3 -mt-2 rotate-45 bg-amber-800", classNameMsg, {
 						hidden: direction === "top",
 						hidden: direction === "bottom",
 						hidden: direction === "bottomright",

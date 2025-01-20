@@ -1,6 +1,5 @@
 "use client";
-import { Body, Column, Container, Head, Html, Link, Row, Section, Text } from "@react-email/components";
-
+import { Body, Column, Container, Head, Html, Img, Link, Row, Section, Text } from "@react-email/components";
 const NoReplyPreRegistration = () => {
 	return (
 		<Html>
@@ -9,39 +8,13 @@ const NoReplyPreRegistration = () => {
 				<Container style={container}>
 					<Row>
 						<Column align="center" style={logo}>
-							<svg
-								style={{ width: "25px", height: "25px", border: "1.5px solid #b45309" }}
-								xmlns="http://www.w3.org/2000/svg"
-								fill="none"
-								viewBox="0 0 24 24"
-								stroke="#b45309"
-								strokeWidth="1"
-							>
-								<path strokeLinecap="round" strokeLinejoin="round" d="m4.5 12.75 6 6 9-13.5" />
-							</svg>
-							<svg
-								style={{ width: "25px", height: "25px", border: "1.5px solid #b45309" }}
-								xmlns="http://www.w3.org/2000/svg"
-								fill="none"
-								viewBox="0 0 24 24"
-								stroke="#b45309"
-								strokeWidth="1"
-							></svg>
-							<svg
-								style={{ width: "25px", height: "25px", border: "1.5px solid #b45309" }}
-								xmlns="http://www.w3.org/2000/svg"
-								fill="none"
-								viewBox="0 0 24 24"
-								stroke="#b45309"
-								strokeWidth="1"
-							></svg>
+							<Img width={39} height="57" src="http://recenze.sk.d.r6.wbsprt.com/logo.png" alt="logo recenze" />
 						</Column>
 					</Row>
-
-					<Section style={content}>
+					<Section style={sectionsBorders}>
 						<Text style={paragraph}>Dobrý deň,</Text>
 						<Text style={paragraph}>
-							Potvrdzujeme prijatie vašej správy cez helpdesk na
+							Potvrdzujeme prijatie vašej správy cez helpdesk na{" "}
 							<Link href="www.recenze.sk" style={link}>
 								www.recenze.sk
 							</Link>
@@ -51,7 +24,7 @@ const NoReplyPreRegistration = () => {
 						</Text>
 
 						<Text style={paragraph}>
-							V prípade, že ste žiadosť neposlali Vy, ignorujte prosím tento e-mail, prípadne nám napíšte na
+							V prípade, že ste žiadosť neposlali Vy, ignorujte prosím tento e-mail, prípadne nám napíšte na{" "}
 							<Link href="[[HELP_LINK]]" style={link}>
 								support@recenze.sk
 							</Link>
@@ -71,15 +44,15 @@ const NoReplyPreRegistration = () => {
 export default NoReplyPreRegistration;
 
 const fontFamily = "HelveticaNeue,Helvetica,Arial,sans-serif";
-
 const main = {
-	backgroundColor: "#efeef1",
+	backgroundColor: "#f9f9f9",
 	fontFamily,
 };
 
 const paragraph = {
 	lineHeight: 1.5,
 	fontSize: 14,
+	color: "#444746",
 };
 
 const container = {
@@ -90,20 +63,20 @@ const container = {
 
 const content = {
 	padding: "5px 20px 10px 20px",
+	backgroundColor: "#f9f9f9",
 };
 
 const sectionsBorders = {
-	width: "100%",
-	display: "flex",
+	borderBottom: "1px solid #333",
 };
 
 const sectionBorder = {
-	borderBottom: "#b45309",
+	borderBottom: "1px solid #333",
 	width: "249px",
 };
 
 const sectionCenter = {
-	borderBottom: "1px solid #b45309",
+	borderBottom: "1px solid #333",
 	width: "102px",
 };
 
@@ -114,21 +87,18 @@ const link = {
 
 const buttonLink = {
 	color: "#ffffff",
-	backgroundColor: "#b45309",
+	backgroundColor: "#333",
 	padding: "15px 25px 15px 25px",
 	fontWeight: "600",
 	letterSpacing: "1px",
+	borderRadius: "5px",
 };
 
 const column = {
 	padding: "30px 0 30px 0",
+	textAlign: "center",
 };
-
 const logo = {
+	marginTop: "30px",
 	padding: "30px",
-	display: "flex",
-	flexDirection: "column",
-	gap: "5px",
-	justifyContent: "center",
-	alignItems: "center",
 };
