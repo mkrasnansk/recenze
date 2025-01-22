@@ -44,6 +44,7 @@ export const EditProductReview = ({ data, refresh }) => {
 	const citiesList = useRef([]);
 	const defaultSelectValues = useRef({});
 
+
 	const loadOptionsCity = (inputValue, callback) => {
 		let searchtimer;
 		clearTimeout(searchtimer); // <--- The solution is here

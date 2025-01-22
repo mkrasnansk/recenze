@@ -8,13 +8,14 @@ import { useDispatch } from "react-redux";
 import { EditProductReview } from "./edit/EditProductReview";
 import { TableUserReviews } from "./TableUserReviews";
 import { toggleVisibleEventSpiner } from "@/store/features/eventSpiner/spinerSlice";
+import { useRouter } from "next/navigation";
 
 export const UserReviews = () => {
 	const t = useI18n();
 	const { data: session, status } = useSession();
 	const [dataState, setDataState] = useState(null);
 	const dispatch = useDispatch();
-
+	const router = useRouter();
 	useEffect(() => {
 		refreshData();
 	}, []);
@@ -26,14 +27,16 @@ export const UserReviews = () => {
 	};
 
 	const openEditModal = (row) => {
-		dispatch(
-			handleTemplateModal(() => (
-				<div className="w-full md:w-[888px] p-4">
-					<EditProductReview data={row} refresh={() => refreshData()} />
-				</div>
-			))
-		);
-		dispatch(handleOpenModal(true));
+		dispatch(toggleVisibleEventSpiner(true));
+		router.push(`/profile/reviews/edit/${row.id}`);
+		// dispatch(
+		// 	handleTemplateModal(() => (
+		// 		<div className="w-full md:w-[888px] p-4">
+		// 			<EditProductReview data={row} refresh={() => refreshData()} />
+		// 		</div>
+		// 	))
+		// );
+		// dispatch(handleOpenModal(true));
 	};
 
 	if (status === "unauthenticated") {

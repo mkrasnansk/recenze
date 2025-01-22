@@ -6,23 +6,27 @@ import dayjs from "dayjs";
 import { useDispatch } from "react-redux";
 import { EditProductReview } from "../../profile/reviews/edit/EditProductReview";
 import { TextTruncate } from "../../TextTruncate";
+import { useRouter } from "next/navigation";
 
 export const TableProductsAdmin = ({ data }) => {
 	console.log(data);
 	const dispatch = useDispatch();
+	const router = useRouter();
 	const handleDelete = async (id) => {
 		const res = await deleteProductById(id);
 		console.log(res);
 	};
 	const handleEdit = async (row) => {
-		dispatch(
-			handleTemplateModal(() => (
-				<div className="w-full md:w-[888px] p-4">
-					<EditProductReview data={row} refresh={() => {}} />
-				</div>
-			))
-		);
-		dispatch(handleOpenModal(true));
+		router.push(`/profile/reviews/edit/${row.id}`);
+
+		// dispatch(
+		// 	handleTemplateModal(() => (
+		// 		<div className="w-full md:w-[888px] p-4">
+		// 			<EditProductReview data={row} refresh={() => {}} />
+		// 		</div>
+		// 	))
+		// );
+		// dispatch(handleOpenModal(true));
 	};
 
 	return (
