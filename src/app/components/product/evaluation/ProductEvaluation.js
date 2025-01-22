@@ -70,12 +70,14 @@ export const ProductEvaluation = ({ id, allowed }) => {
 		addVoteTitle({ productId: id, title: prosState, vote_type: 1 }).then((res) => {
 			resUnauthorized(res);
 			mutate();
+			setProsState("");
 		});
 	};
 	const handleAddDis = () => {
 		addVoteTitle({ productId: id, title: disState, vote_type: 0 }).then((res) => {
 			resUnauthorized(res);
 			mutate();
+			setDisState("");
 		});
 	};
 
