@@ -5,7 +5,6 @@ export async function GET(request) {
 	const id = searchParams.get("id");
 	try {
 		const data = await getProductId(id);
-		console.log(data, "data from edit product");
 
 		return Response.json(data);
 	} catch (error) {

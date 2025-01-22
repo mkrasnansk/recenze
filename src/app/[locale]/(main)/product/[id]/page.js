@@ -1,5 +1,4 @@
 import { getProductDetail } from "@/actions/db/getProductDetail";
-import Loading from "@/app/[locale]/loading";
 import { Product } from "@/app/components/product/Product";
 import { redirect } from "next/navigation";
 

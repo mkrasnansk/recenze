@@ -18,7 +18,7 @@ export const CommingCompetition = () => {
 
 	return (
 		<div className="relative ">
-			<div className="absolute w-full flex justify-end mt-6  z-50">
+			<div className="absolute w-full flex justify-end mt-6  z-30">
 				<div>
 					<span className="isolate inline-flex rounded-md shadow-sm">
 						<button

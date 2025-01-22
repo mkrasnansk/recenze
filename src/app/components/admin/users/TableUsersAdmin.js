@@ -1,16 +1,26 @@
 "use client";
 import { deleteUserById } from "@/actions/db/admin/deleteUserById";
+import { handleOpenModal, handleTemplateModal } from "@/store/features/modal/modalSlice";
 import { PencilIcon, TrashIcon } from "@heroicons/react/24/outline";
 import dayjs from "dayjs";
 import React from "react";
+import { useDispatch } from "react-redux";
+import { EditUserAdmin } from "./edit/EditUserAdmin";
 
 export const TableUsersAdmin = ({ data }) => {
+	const dispatch = useDispatch();
 	const handleDelete = async (id) => {
 		const res = await deleteUserById(id);
 		console.log(res);
 	};
 	const handleEdit = async (row) => {
-		dispatch(handleTemplateModal(() => <div className="w-full md:w-[888px] p-4">miesto pre editaciu usera</div>));
+		dispatch(
+			handleTemplateModal(() => (
+				<div className="w-full md:w-[888px] p-4">
+					<EditUserAdmin data={row} />
+				</div>
+			))
+		);
 		dispatch(handleOpenModal(true));
 	};
 

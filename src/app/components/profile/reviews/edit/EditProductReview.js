@@ -10,6 +10,7 @@ import { StaticSizeSpinner } from "@/app/components/SpinnerDefault";
 import { ValidateTextInput } from "@/app/components/ValidateTextInput";
 import { customSelectStyles } from "@/app/components/assets/customStyles";
 import { validationEditReview } from "@/app/components/home/assets/validations";
+import { Container } from "@/app/components/layout/Container";
 import { SuccessEditProduct } from "@/app/components/notifications/SuccessEditProduct";
 import { useI18n } from "@/locales/client";
 import { handleOpenModal } from "@/store/features/modal/modalSlice";
@@ -43,7 +44,6 @@ export const EditProductReview = ({ data, refresh }) => {
 	const address = useRef();
 	const citiesList = useRef([]);
 	const defaultSelectValues = useRef({});
-
 
 	const loadOptionsCity = (inputValue, callback) => {
 		let searchtimer;
@@ -187,105 +187,107 @@ export const EditProductReview = ({ data, refresh }) => {
 	}, []);
 
 	return (
-		<form action={onSubmit} control={control} className="">
-			<input type="hidden" name="id" value={data.id} />
-			<div className="text-lg text-amber-600 ">{t(errorsCall())}</div>
-			<div className="flex flex-col">
-				<div className="space-y-12">
-					<div>
-						<h2 className="text-2xl/7 font-semibold ">{t("create.edit.title")}</h2>
-					</div>
+		<Container className="relative m-8">
+			<div className="relative flex flex-col gap-4">
+				<form action={onSubmit} control={control} className="">
+					<input type="hidden" name="id" value={data.id} />
+					<div className="text-lg text-amber-600 ">{t(errorsCall())}</div>
+					<div className="flex flex-col">
+						<div className="space-y-12">
+							<div>
+								<h2 className="text-2xl/7 font-semibold ">{t("create.edit.title")}</h2>
+							</div>
 
-					<div className="mt-10 grid grid-cols-1 gap-x-6 gap-y-8 md:grid-cols-6">
-						<div className="col-span-1 md:col-span-4">
-							<Controller
-								control={control}
-								name="productTitle"
-								disabled={true}
-								render={({ field, fieldState }) => {
-									return (
-										<div className="relative flex flex-col gap-1">
-											<label htmlFor="productTitle" className="block text-sm/6 text-nowrap font-medium ">
-												{t("create.productTitle")}
-											</label>
-											<div className="flex rounded-md shadow-sm sm:max-w-md">
-												<input
-													disaaled={true}
-													id="productTitle"
-													name="productTitle"
-													type="text"
-													className=" block flex-1  rounded-md outline-none  py-1.5 pl-1   text-sm md:text-lg border border-neutral-400 text-neutral-400"
-													value={data.title}
-												/>
-											</div>
-										</div>
-									);
-								}}
-							/>
-						</div>
-						<div className="col-span-1 md:col-span-4">
-							<Controller
-								control={control}
-								name="category"
-								render={({ field, fieldState }) => {
-									return (
-										<div className="relative flex flex-col gap-1">
-											<label htmlFor="category" className="block text-sm/6 text-nowrap font-medium ">
-												{t("create.category")}
-											</label>
-											<AsyncSelect
-												cacheOptions
-												loadOptions={loadOptionsCategory}
-												styles={customSelectStyles}
-												name="category"
-												defaultOptions={categoryList}
-												value={defaultSelectValues.current.category}
-												onChange={(e) => {
-													defaultSelectValues.current.category = e;
-													field.onChange(e);
-												}}
-											/>
-										</div>
-									);
-								}}
-							/>
-						</div>
-
-						<div className="col-span-full">
-							<Controller
-								control={control}
-								name="subtitle"
-								render={({ field, fieldState }) => {
-									return (
-										<div className="relative flex flex-col gap-1">
-											<label htmlFor="subtitle" className="block text-sm/6 text-nowrap font-medium ">
-												{t("create.productDesc")}
-											</label>
-											<textarea
-												className="block w-full rounded-md py-1.5  shadow-sm  text-sm md:text-base border border-amber-700"
-												type="text"
-												name="subtitle"
-												id="subtitle"
-												rows="10"
-												onChange={field.onChange}
-												value={field.value}
-												maxLength={1200}
-												cols={5}
-												ref={subtitle}
-											/>
-											<div className="absolute -bottom-6 end-0 flex justify-between">
-												<div className="text-sm text-amber-800 w-full text-end">
-													<span>{field.value.length}</span>
-													<span> / {1200}</span>
+							<div className="mt-10 grid grid-cols-1 gap-x-6 gap-y-8 md:grid-cols-6">
+								<div className="col-span-1 md:col-span-4">
+									<Controller
+										control={control}
+										name="productTitle"
+										disabled={true}
+										render={({ field, fieldState }) => {
+											return (
+												<div className="relative flex flex-col gap-1">
+													<label htmlFor="productTitle" className="block text-sm/6 text-nowrap font-medium ">
+														{t("create.productTitle")}
+													</label>
+													<div className="flex rounded-md shadow-sm sm:max-w-md">
+														<input
+															disaaled={true}
+															id="productTitle"
+															name="productTitle"
+															type="text"
+															className=" block flex-1  rounded-md outline-none  py-1.5 pl-1   text-sm md:text-lg border border-neutral-400 text-neutral-400"
+															value={data.title}
+														/>
+													</div>
 												</div>
-											</div>
-											<ValidateTextInput state={state} name="subtitle" />
-										</div>
-									);
-								}}
-							/>
-						</div>
-						{/* 
+											);
+										}}
+									/>
+								</div>
+								<div className="col-span-1 md:col-span-4">
+									<Controller
+										control={control}
+										name="category"
+										render={({ field, fieldState }) => {
+											return (
+												<div className="relative flex flex-col gap-1">
+													<label htmlFor="category" className="block text-sm/6 text-nowrap font-medium ">
+														{t("create.category")}
+													</label>
+													<AsyncSelect
+														cacheOptions
+														loadOptions={loadOptionsCategory}
+														styles={customSelectStyles}
+														name="category"
+														defaultOptions={categoryList}
+														value={defaultSelectValues.current.category}
+														onChange={(e) => {
+															defaultSelectValues.current.category = e;
+															field.onChange(e);
+														}}
+													/>
+												</div>
+											);
+										}}
+									/>
+								</div>
+
+								<div className="col-span-full">
+									<Controller
+										control={control}
+										name="subtitle"
+										render={({ field, fieldState }) => {
+											return (
+												<div className="relative flex flex-col gap-1">
+													<label htmlFor="subtitle" className="block text-sm/6 text-nowrap font-medium ">
+														{t("create.productDesc")}
+													</label>
+													<textarea
+														className="block w-full rounded-md py-1.5  shadow-sm  text-sm md:text-base border border-amber-700"
+														type="text"
+														name="subtitle"
+														id="subtitle"
+														rows="10"
+														onChange={field.onChange}
+														value={field.value}
+														maxLength={1200}
+														cols={5}
+														ref={subtitle}
+													/>
+													<div className="absolute -bottom-6 end-0 flex justify-between">
+														<div className="text-sm text-amber-800 w-full text-end">
+															<span>{field.value.length}</span>
+															<span> / {1200}</span>
+														</div>
+													</div>
+													<ValidateTextInput state={state} name="subtitle" />
+												</div>
+											);
+										}}
+									/>
+								</div>
+								{/* 
 						<div className="flex flex-col justify-center md:justify-start md:flex-row gap-4 col-span-full">
 							<div className="w-full md:w-fit flex flex-col md:flex-none items-center md:items-start ">
 								<label htmlFor="cover-photo" className="block text-sm/6 font-medium ">
@@ -307,189 +309,189 @@ export const EditProductReview = ({ data, refresh }) => {
 								</div>
 							</div>
 						</div> */}
-					</div>
+							</div>
 
-					<h2 className="text-base/7 font-semibold ">{t("create.detailInfoSection")} </h2>
+							<h2 className="text-base/7 font-semibold ">{t("create.detailInfoSection")} </h2>
 
-					<div className="mt-4 grid grid-cols-1 gap-x-6 gap-y-8 sm:grid-cols-6 text-lg">
-						<Controller
-							control={control}
-							name="seller"
-							render={({ field, fieldState }) => {
-								return (
-									<div className="sm:col-span-3">
-										<label htmlFor="seller" className="block text-sm/6 text-nowrap font-medium ">
-											{t("create.seller")}
-										</label>
-										<AsyncCreatableSelect
-											cacheOptions
-											styles={customSelectStyles}
-											loadOptions={loadOptionsSellers}
-											isClearable
-											name="seller"
-											defaultOptions={sellersList}
-											value={defaultSelectValues.current.seller}
-											onChange={(e) => {
-												defaultSelectValues.current.seller = e;
-												field.onChange(e);
-											}}
-										/>
-									</div>
-								);
-							}}
-						/>
+							<div className="mt-4 grid grid-cols-1 gap-x-6 gap-y-8 sm:grid-cols-6 text-lg">
+								<Controller
+									control={control}
+									name="seller"
+									render={({ field, fieldState }) => {
+										return (
+											<div className="sm:col-span-3">
+												<label htmlFor="seller" className="block text-sm/6 text-nowrap font-medium ">
+													{t("create.seller")}
+												</label>
+												<AsyncCreatableSelect
+													cacheOptions
+													styles={customSelectStyles}
+													loadOptions={loadOptionsSellers}
+													isClearable
+													name="seller"
+													defaultOptions={sellersList}
+													value={defaultSelectValues.current.seller}
+													onChange={(e) => {
+														defaultSelectValues.current.seller = e;
+														field.onChange(e);
+													}}
+												/>
+											</div>
+										);
+									}}
+								/>
 
-						<Controller
-							control={control}
-							name="brand"
-							render={({ field, fieldState }) => {
-								return (
-									<div className="sm:col-span-3">
-										<label htmlFor="brand" className="block text-sm/6 text-nowrap font-medium ">
-											{t("create.brand")}
-										</label>
-										<AsyncCreatableSelect
-											cacheOptions
-											styles={customSelectStyles}
-											loadOptions={loadOptionsBrands}
-											isClearable
-											name="brand"
-											defaultOptions={brandsList}
-											value={defaultSelectValues.current.brand}
-											onChange={(e) => {
-												defaultSelectValues.current.brand = e;
-												field.onChange(e);
-											}}
-										/>
-									</div>
-								);
-							}}
-						/>
+								<Controller
+									control={control}
+									name="brand"
+									render={({ field, fieldState }) => {
+										return (
+											<div className="sm:col-span-3">
+												<label htmlFor="brand" className="block text-sm/6 text-nowrap font-medium ">
+													{t("create.brand")}
+												</label>
+												<AsyncCreatableSelect
+													cacheOptions
+													styles={customSelectStyles}
+													loadOptions={loadOptionsBrands}
+													isClearable
+													name="brand"
+													defaultOptions={brandsList}
+													value={defaultSelectValues.current.brand}
+													onChange={(e) => {
+														defaultSelectValues.current.brand = e;
+														field.onChange(e);
+													}}
+												/>
+											</div>
+										);
+									}}
+								/>
 
-						<Controller
-							control={control}
-							name="country"
-							render={({ field, fieldState }) => {
-								return (
-									<div className="sm:col-span-3">
-										<label htmlFor="country" className="block text-sm/6 text-nowrap font-medium ">
-											{t("create.country")}
-										</label>
-										<AsyncCreatableSelect
-											cacheOptions
-											styles={customSelectStyles}
-											loadOptions={loadOptionsCountry}
-											isClearable
-											name="country"
-											defaultOptions={countriesList}
-											value={defaultSelectValues.current.country}
-											onChange={(e) => {
-												defaultSelectValues.current.country = e;
-												field.onChange(e);
-											}}
-										/>
-									</div>
-								);
-							}}
-						/>
-						<Controller
-							control={control}
-							name="city"
-							render={({ field, fieldState }) => {
-								return (
-									<div className="sm:col-span-3">
-										<label htmlFor="city" className="block text-sm/6 text-nowrap font-medium ">
-											{t("create.city")}
-										</label>
+								<Controller
+									control={control}
+									name="country"
+									render={({ field, fieldState }) => {
+										return (
+											<div className="sm:col-span-3">
+												<label htmlFor="country" className="block text-sm/6 text-nowrap font-medium ">
+													{t("create.country")}
+												</label>
+												<AsyncCreatableSelect
+													cacheOptions
+													styles={customSelectStyles}
+													loadOptions={loadOptionsCountry}
+													isClearable
+													name="country"
+													defaultOptions={countriesList}
+													value={defaultSelectValues.current.country}
+													onChange={(e) => {
+														defaultSelectValues.current.country = e;
+														field.onChange(e);
+													}}
+												/>
+											</div>
+										);
+									}}
+								/>
+								<Controller
+									control={control}
+									name="city"
+									render={({ field, fieldState }) => {
+										return (
+											<div className="sm:col-span-3">
+												<label htmlFor="city" className="block text-sm/6 text-nowrap font-medium ">
+													{t("create.city")}
+												</label>
 
-										<AsyncCreatableSelect
-											className="bg-transparent"
-											styles={customSelectStyles}
-											cacheOptions
-											loadOptions={loadOptionsCity}
-											isClearable
-											name="city"
-											defaultOptions={citiesList.current}
-											value={defaultSelectValues.current.city}
-											onChange={(e) => {
-												defaultSelectValues.current.city = e;
-												field.onChange(e);
-											}}
-										/>
-									</div>
-								);
-							}}
-						/>
-						<Controller
-							control={control}
-							name="address"
-							render={({ field, fieldState }) => {
-								return (
-									<div className="col-span-full">
-										<label htmlFor="address" className="block text-sm/6 text-nowrap font-medium ">
-											{t("create.address")}
-										</label>
-										<input
-											onChange={field.onChange}
-											value={field.value}
-											ref={address}
-											id="address"
-											name="address"
-											type="text"
-											className="block w-full flex-1 rounded-md outline-none  py-1.5 pl-1  text-sm md:text-lg border border-amber-700"
-										/>
-										<ValidateTextInput state={state} name="address" />
-									</div>
-								);
-							}}
-						/>
-					</div>
+												<AsyncCreatableSelect
+													className="bg-transparent"
+													styles={customSelectStyles}
+													cacheOptions
+													loadOptions={loadOptionsCity}
+													isClearable
+													name="city"
+													defaultOptions={citiesList.current}
+													value={defaultSelectValues.current.city}
+													onChange={(e) => {
+														defaultSelectValues.current.city = e;
+														field.onChange(e);
+													}}
+												/>
+											</div>
+										);
+									}}
+								/>
+								<Controller
+									control={control}
+									name="address"
+									render={({ field, fieldState }) => {
+										return (
+											<div className="col-span-full">
+												<label htmlFor="address" className="block text-sm/6 text-nowrap font-medium ">
+													{t("create.address")}
+												</label>
+												<input
+													onChange={field.onChange}
+													value={field.value}
+													ref={address}
+													id="address"
+													name="address"
+													type="text"
+													className="block w-full flex-1 rounded-md outline-none  py-1.5 pl-1  text-sm md:text-lg border border-amber-700"
+												/>
+												<ValidateTextInput state={state} name="address" />
+											</div>
+										);
+									}}
+								/>
+							</div>
 
-					<div className="mt-4 ">
-						<fieldset>
-							<h2 className="text-base/7 font-semibold ">{t("create.permissions")}</h2>
-							<div className="flex flex-col gap-3 mt-4 ">
-								<Field className="relative flex gap-x-3">
-									<Checkbox
-										checked={enabledComments}
-										onChange={setEnabledComments}
-										id="comments"
-										name="comments"
-										className="group block size-5 rounded bg-amber-50  text-sm md:text-lg border border-amber-700 data-[disabled]:bg-neutral-200 data-[disabled]:border-neutral-400 data-[checked]:border-amber-900  data-[checked]:bg-amber-700"
-									>
-										<svg
-											className="stroke-white opacity-0 group-data-[disabled]:stroke-neutral-900 group-data-[checked]:opacity-100"
-											viewBox="0 0 14 14"
-											fill="none"
-										>
-											<path d="M3 8L6 11L11 3.5" strokeWidth={2} strokeLinecap="round" strokeLinejoin="round" />
-										</svg>
-									</Checkbox>
-									<Label htmlFor="comments" className="text-sm font-medium text-neutral-500 ">
-										{t("create.edit.allovComments")}
-									</Label>
-								</Field>
-								<Field className="relative flex gap-x-3">
-									<Checkbox
-										checked={enabledVisiblity}
-										onChange={setEnabledVisiblity}
-										id="visiblity"
-										name="visiblity"
-										className="group block size-5 rounded bg-amber-50  text-sm md:text-lg border border-amber-700 data-[disabled]:bg-neutral-200 data-[disabled]:border-neutral-400 data-[checked]:border-amber-900  data-[checked]:bg-amber-700"
-									>
-										<svg
-											className="stroke-white opacity-0 group-data-[disabled]:stroke-neutral-900 group-data-[checked]:opacity-100"
-											viewBox="0 0 14 14"
-											fill="none"
-										>
-											<path d="M3 8L6 11L11 3.5" strokeWidth={2} strokeLinecap="round" strokeLinejoin="round" />
-										</svg>
-									</Checkbox>
-									<Label htmlFor="visiblity" className="text-sm font-medium text-neutral-500 ">
-										{t("create.edit.showReview")}
-									</Label>
-								</Field>
-								{/* 
+							<div className="mt-4 ">
+								<fieldset>
+									<h2 className="text-base/7 font-semibold ">{t("create.permissions")}</h2>
+									<div className="flex flex-col gap-3 mt-4 ">
+										<Field className="relative flex gap-x-3">
+											<Checkbox
+												checked={enabledComments}
+												onChange={setEnabledComments}
+												id="comments"
+												name="comments"
+												className="group block size-5 rounded bg-amber-50  text-sm md:text-lg border border-amber-700 data-[disabled]:bg-neutral-200 data-[disabled]:border-neutral-400 data-[checked]:border-amber-900  data-[checked]:bg-amber-700"
+											>
+												<svg
+													className="stroke-white opacity-0 group-data-[disabled]:stroke-neutral-900 group-data-[checked]:opacity-100"
+													viewBox="0 0 14 14"
+													fill="none"
+												>
+													<path d="M3 8L6 11L11 3.5" strokeWidth={2} strokeLinecap="round" strokeLinejoin="round" />
+												</svg>
+											</Checkbox>
+											<Label htmlFor="comments" className="text-sm font-medium text-neutral-500 ">
+												{t("create.edit.allovComments")}
+											</Label>
+										</Field>
+										<Field className="relative flex gap-x-3">
+											<Checkbox
+												checked={enabledVisiblity}
+												onChange={setEnabledVisiblity}
+												id="visiblity"
+												name="visiblity"
+												className="group block size-5 rounded bg-amber-50  text-sm md:text-lg border border-amber-700 data-[disabled]:bg-neutral-200 data-[disabled]:border-neutral-400 data-[checked]:border-amber-900  data-[checked]:bg-amber-700"
+											>
+												<svg
+													className="stroke-white opacity-0 group-data-[disabled]:stroke-neutral-900 group-data-[checked]:opacity-100"
+													viewBox="0 0 14 14"
+													fill="none"
+												>
+													<path d="M3 8L6 11L11 3.5" strokeWidth={2} strokeLinecap="round" strokeLinejoin="round" />
+												</svg>
+											</Checkbox>
+											<Label htmlFor="visiblity" className="text-sm font-medium text-neutral-500 ">
+												{t("create.edit.showReview")}
+											</Label>
+										</Field>
+										{/* 
 									<Field className="relative flex gap-x-3">
 										<Checkbox
 											id="anonim"
@@ -532,36 +534,38 @@ export const EditProductReview = ({ data, refresh }) => {
 											Kazdy uzivatel kory bude mat minimalne skore moze editovat recenziu.
 										</p>
 									</Field> */}
+									</div>
+								</fieldset>
 							</div>
-						</fieldset>
-					</div>
-				</div>
+						</div>
 
-				<div className="mt-6 flex flex-col sm:flex-row items-center justify-end gap-x-6">
-					<button
-						type="button"
-						className=" rounded-md  px-3.5 py-2.5 text-sm font-semibold   hover:text-amber-900 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"
-						onClick={() => dispatch(handleOpenModal(false))}
-					>
-						{t("cancel")}
-					</button>
-					<button
-						aria-label="btn"
-						className="flex gap-2 ps-6 rounded-md bg-amber-950 px-3.5 py-2.5 text-sm font-semibold text-amber-100 shadow-sm hover:text-amber-100/90 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"
-						name="submit"
-						type="submit"
-						value="button"
-						onClick={() => setSubmitLoadingSubmit(true)}
-					>
-						{t("submit")}
-						{submitLoadingSubmit ? (
-							<StaticSizeSpinner size="w-4 h-4 border-2 " className="text-amber-50" />
-						) : (
-							<PaperAirplaneIcon className="size-4 text-amber-50" />
-						)}
-					</button>
-				</div>
+						<div className="mt-6 flex flex-col sm:flex-row items-center justify-end gap-x-6">
+							<button
+								type="button"
+								className=" rounded-md  px-3.5 py-2.5 text-sm font-semibold   hover:text-amber-900 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"
+								onClick={() => dispatch(handleOpenModal(false))}
+							>
+								{t("cancel")}
+							</button>
+							<button
+								aria-label="btn"
+								className="flex gap-2 ps-6 rounded-md bg-amber-950 px-3.5 py-2.5 text-sm font-semibold text-amber-100 shadow-sm hover:text-amber-100/90 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"
+								name="submit"
+								type="submit"
+								value="button"
+								onClick={() => setSubmitLoadingSubmit(true)}
+							>
+								{t("submit")}
+								{submitLoadingSubmit ? (
+									<StaticSizeSpinner size="w-4 h-4 border-2 " className="text-amber-50" />
+								) : (
+									<PaperAirplaneIcon className="size-4 text-amber-50" />
+								)}
+							</button>
+						</div>
+					</div>
+				</form>
 			</div>
-		</form>
+		</Container>
 	);
 };

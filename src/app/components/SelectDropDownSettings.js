@@ -54,7 +54,7 @@ export const SelectDropDownSettings = () => {
 						className={cn(
 							"w-[var(--button-width)] rounded-xl border border-white/5 bg-amber-900/80 p-1 [--anchor-gap:var(--spacing-1)] focus:outline-none",
 							"transition duration-100 ease-in data-[leave]:data-[closed]:opacity-0",
-							"w-[200px] mt-2"
+							"w-[200px] mt-2 z-40"
 						)}
 					>
 						{localizations.map((loc) => (
