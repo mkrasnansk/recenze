@@ -43,6 +43,10 @@ const cz = {
 		"/profile/reviews": "Moje recenze",
 		"/profile/favorites": "Oblíbené",
 		"/profile/edit": "Upravit profil",
+		"/profile/reviews/edit": "Upravit recenzi",
+		"/terms": "Obchodní podmínky",
+		"/policy": "Zásady ochrany osobních údajů",
+		"/profile/reviews/detail": "Detail recenze",
 	},
 	err: {
 		invalid: "Formulář se nepodařilo odeslat.",
@@ -145,6 +149,13 @@ const cz = {
 		city: "Město",
 		address: "Adresa prodejního místa nebo URL adresa (e-shop)",
 		policy: "Zásady ochrany osobních údajů pro webové stránky",
+		warnTryChangeQuality: "Zkuste změnit kvalitu obrázku.",
+		imageQuality: "Kvalita obrázku",
+		toBig: "Obrázek je příliš velký.",
+		cityPlaceholder: "Vyberte město",
+		countryPlaceholder: "Vyberte zemi",
+		brandPlaceholder: "Vyberte značku",
+		sellerPlaceholder: "Vyberte prodejce",
 	},
 	messages: {
 		policy: "Zásady ochrany osobních údajů pro webové stránky jsou povinné",
@@ -158,6 +169,12 @@ const cz = {
 			successSubtitle: "Váš produkt byl uložen.",
 			unautorizedTitle: "Nepřihlášený",
 			unautorizedSubtitle: "Pro přidání produktu se musíte přihlásit.",
+		},
+		editProduct: {
+			successTitle: "Úspěch!",
+			successSubtitle: "Vaše změny byly uloženy.",
+			unautorizedTitle: "Nepřihlášený",
+			unautorizedSubtitle: "Pro změnu produktu se musíte přihlásit.",
 		},
 		editUser: {
 			successTitle: "Úspěch!",
@@ -289,7 +306,7 @@ const cz = {
 				},
 				section9: {
 					title: "9. Kontaktní informace",
-					text: "Pokud máte otázky nebo obavy týkající se ochrany osobních údajů, kontaktujte nás: E-mail: support@recenze.sk © 2024 Recenze.sk. Všechna práva vyhrazena.",
+					text: "Pokud máte otázky nebo obavy týkající se ochrany osobních údajů, kontaktujte nás: E-mail: support@recenze.sk © 2025 Recenze.sk. Všechna práva vyhrazena.",
 				},
 			},
 		},

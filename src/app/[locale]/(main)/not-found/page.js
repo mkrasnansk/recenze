@@ -8,7 +8,7 @@ export default function NotFound() {
 	useEffect(() => {
 		setTimeout(() => {
 			router.replace("/");
-		}, 3000);
+		}, 1000);
 	}, []);
 
 	return <Not404Found />;

@@ -1,5 +1,6 @@
 "use client";
 
+import { useState } from "react";
 import { Container } from "../layout/Container";
 import { ProductComments } from "./comments/ProductComments";
 import { ProductTitle } from "./components/ProductTitle";
@@ -10,7 +11,7 @@ import { ListProductImagesMobile } from "./ListProductImagesMobile";
 import { MainProductInfo } from "./mainInfo/MainProductInfo";
 
 export const Product = ({ data }) => {
-	console.log(data);
+	const [imageArray, setImageArray] = useState([...data.images.list.filter((e) => !!e), ...data.images.cover]);
 
 	return (
 		<Container className="relative md:mt-8">
@@ -35,24 +36,6 @@ export const Product = ({ data }) => {
 					<ProductEvaluation id={data.id} allowed={!!data.allovComments} />
 					<ProductComments id={data.id} allowed={!!data.allovComments} />
 				</div>
-				{/* <div className=" hidden md:flex">
-					<div className="md:hidden grid grid-cols-1 w-full rounded-4xl ring-1 h-full ring-neutral-200/5  max-lg:w-lg max-lg:max-w-lg bg-neutral-300/5">
-						<div className="grid grid-cols-1 rounded-4xl p-2 shadow shadow-black/5">
-							<div className="relative rounded-3xl bg-neutral-100/5 p-10 pb-9 shadow-md  ">
-								<div className="absolute">
-									<Subheading>images</Subheading>
-								</div>
-								<ListProductImagesMobile images={data.images.list} />
-							</div>
-						</div>
-					</div>
-				</div> */}
-				{/* <div className="relative">
-					<ProductData data={data} properties />
-				</div>
-				<div className="relative">
-					<ProductData data={data} comments />
-				</div> */}
 			</div>
 		</Container>
 	);

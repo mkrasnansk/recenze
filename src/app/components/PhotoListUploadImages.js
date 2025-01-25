@@ -9,18 +9,18 @@ import Resizer from "react-image-file-resizer";
 import { WarnToBigImage } from "./CoverPhoroUploadImage";
 
 const CompresionRange = ({ showCompresion, compresion, setCompresion }) => {
+	const t = useI18n();
 	return (
-		<div className="max-w-[400px] text-white z-50">
-			<div className="flex justify-between gap-4 text-amber-900 text-xs pt-4">
+		<div className="max-w-[400px] text-white z-30">
+			<div className="flex justify-between items-end gap-4 text-amber-900 text-xs pt-4">
 				<div>
 					{showCompresion && (
 						<div className="flex gap-1">
-							<span>Skuste znizit kvalitu obrazku alebo nahrajte iny obrazok </span>
-							<ExclamationTriangleIcon className="size-4" />
+							<span className="text-nowrap">{t("create.warnTryChangeQuality")}</span>
 						</div>
 					)}
 				</div>
-				<div className="text-end">Kvalita obrazku</div>
+				<div className=" text-wrap max-w-[50px] text-center">{t("create.imageQuality")}</div>
 			</div>
 			<div className="relative flex flex-col space-y-2 p-2 w-full  ">
 				<input

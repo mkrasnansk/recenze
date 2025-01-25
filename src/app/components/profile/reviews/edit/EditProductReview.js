@@ -13,11 +13,13 @@ import { validationEditReview } from "@/app/components/home/assets/validations";
 import { Container } from "@/app/components/layout/Container";
 import { SuccessEditProduct } from "@/app/components/notifications/SuccessEditProduct";
 import { useI18n } from "@/locales/client";
+import { toggleVisibleEventSpiner } from "@/store/features/eventSpiner/spinerSlice";
 import { handleOpenModal } from "@/store/features/modal/modalSlice";
 import { handleOpenNotification, handleTemplateNotification } from "@/store/features/notification/notificationSlice";
 import { Checkbox, Field, Label } from "@headlessui/react";
 import { PaperAirplaneIcon } from "@heroicons/react/24/outline";
 import { zodResolver } from "@hookform/resolvers/zod";
+import { useRouter } from "next/navigation";
 import { useCallback, useEffect, useRef, useState } from "react";
 import { useFormState } from "react-dom";
 import { Controller, useForm } from "react-hook-form";
@@ -25,9 +27,10 @@ import { useDispatch } from "react-redux";
 import AsyncSelect from "react-select/async";
 import AsyncCreatableSelect from "react-select/async-creatable";
 
-export const EditProductReview = ({ data, refresh }) => {
+export const EditProductReview = ({ data, mutate }) => {
 	const t = useI18n();
 	const dispatch = useDispatch();
+	const router = useRouter();
 
 	const [enabledComments, setEnabledComments] = useState(!!data.allovComments);
 	const [enabledVisiblity, setEnabledVisiblity] = useState(!!data.visible);
@@ -128,7 +131,8 @@ export const EditProductReview = ({ data, refresh }) => {
 			dispatch(handleOpenModal(false));
 			dispatch(handleTemplateNotification(() => <SuccessEditProduct />));
 			dispatch(handleOpenNotification(true));
-			refresh();
+			mutate();
+			handleCloseEdit();
 		}
 
 		return state.message;
@@ -185,6 +189,11 @@ export const EditProductReview = ({ data, refresh }) => {
 			);
 		});
 	}, []);
+
+	const handleCloseEdit = () => {
+		dispatch(toggleVisibleEventSpiner(true));
+		router.push("/profile/reviews");
+	};
 
 	return (
 		<Container className="relative m-8">
@@ -330,6 +339,7 @@ export const EditProductReview = ({ data, refresh }) => {
 													isClearable
 													name="seller"
 													defaultOptions={sellersList}
+													placeholder={t("create.sellerPlaceholder")}
 													value={defaultSelectValues.current.seller}
 													onChange={(e) => {
 														defaultSelectValues.current.seller = e;
@@ -358,6 +368,7 @@ export const EditProductReview = ({ data, refresh }) => {
 													name="brand"
 													defaultOptions={brandsList}
 													value={defaultSelectValues.current.brand}
+													placeholder={t("create.brandPlaceholder")}
 													onChange={(e) => {
 														defaultSelectValues.current.brand = e;
 														field.onChange(e);
@@ -385,6 +396,7 @@ export const EditProductReview = ({ data, refresh }) => {
 													name="country"
 													defaultOptions={countriesList}
 													value={defaultSelectValues.current.country}
+													placeholder={t("create.countryPlaceholder")}
 													onChange={(e) => {
 														defaultSelectValues.current.country = e;
 														field.onChange(e);
@@ -413,6 +425,7 @@ export const EditProductReview = ({ data, refresh }) => {
 													name="city"
 													defaultOptions={citiesList.current}
 													value={defaultSelectValues.current.city}
+													placeholder={t("create.cityPlaceholder")}
 													onChange={(e) => {
 														defaultSelectValues.current.city = e;
 														field.onChange(e);
@@ -543,7 +556,7 @@ export const EditProductReview = ({ data, refresh }) => {
 							<button
 								type="button"
 								className=" rounded-md  px-3.5 py-2.5 text-sm font-semibold   hover:text-amber-900 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"
-								onClick={() => dispatch(handleOpenModal(false))}
+								onClick={() => handleCloseEdit()}
 							>
 								{t("cancel")}
 							</button>
@@ -555,7 +568,7 @@ export const EditProductReview = ({ data, refresh }) => {
 								value="button"
 								onClick={() => setSubmitLoadingSubmit(true)}
 							>
-								{t("submit")}
+								{t("form.saveChanges")}
 								{submitLoadingSubmit ? (
 									<StaticSizeSpinner size="w-4 h-4 border-2 " className="text-amber-50" />
 								) : (

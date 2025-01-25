@@ -1,7 +1,7 @@
 "use client";
 import { deleteProductById } from "@/actions/db/admin/deleteProductById";
 import { handleOpenModal, handleTemplateModal } from "@/store/features/modal/modalSlice";
-import { PencilIcon, TrashIcon } from "@heroicons/react/24/outline";
+import { EyeIcon, PencilIcon, TrashIcon } from "@heroicons/react/24/outline";
 import dayjs from "dayjs";
 import { useDispatch } from "react-redux";
 import { EditProductReview } from "../../profile/reviews/edit/EditProductReview";
@@ -18,15 +18,9 @@ export const TableProductsAdmin = ({ data }) => {
 	};
 	const handleEdit = async (row) => {
 		router.push(`/profile/reviews/edit/${row.id}`);
-
-		// dispatch(
-		// 	handleTemplateModal(() => (
-		// 		<div className="w-full md:w-[888px] p-4">
-		// 			<EditProductReview data={row} refresh={() => {}} />
-		// 		</div>
-		// 	))
-		// );
-		// dispatch(handleOpenModal(true));
+	};
+	const handleDetail = async (row) => {
+		router.push(`/profile/reviews/detail/${row.id}`);
 	};
 
 	return (
@@ -97,6 +91,9 @@ export const TableProductsAdmin = ({ data }) => {
 											</td>
 											<td className="relative whitespace-nowrap py-4 pl-3 pr-4 text-right text-sm font-medium sm:pr-6">
 												<div className="flex justify-end space-x-3">
+													<div className="text-amber-600 hover:text-amber-900">
+														<EyeIcon className="h-5 w-5" aria-hidden="true" onClick={() => handleDetail(item)} />
+													</div>
 													<div className="text-amber-600 hover:text-amber-900">
 														<PencilIcon className="h-5 w-5" aria-hidden="true" onClick={() => handleEdit(item)} />
 													</div>

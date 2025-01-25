@@ -43,6 +43,10 @@ const en = {
 		"/profile/reviews": "My reviews",
 		"/profile/favorites": "Favorites",
 		"/profile/edit": "Edit profile",
+		"/profile/reviews/edit": "Edit review",
+		"/terms": "Terms and conditions",
+		"/policy": "Privacy policy",
+		"/profile/reviews/detail": "Review detail",
 	},
 	err: {
 		invalid: "Failed to submit the form.",
@@ -118,7 +122,7 @@ const en = {
 		searchBtn: "Search!",
 		searchPlaceholder: "Search..",
 		addWarn:
-			"If you haven't found the product or service, here is where you can enter this product into our database. After saving, you will have access to the product details where you can add your own rating.",
+			"If you did not find the product or service, here is the place where you can add this product to our database. After saving, the product details will be accessible to you, where you can add your own review.",
 		addPlaceholder: "Add / search review",
 		productTitle: "Product / service name",
 		productDesc: "Product / service description",
@@ -146,6 +150,13 @@ const en = {
 		city: "City",
 		address: "Address of the point of sale or Url address (e-shop)",
 		policy: "Website privacy policy",
+		warnTryChangeQuality: "Try changing the image quality",
+		imageQuality: "Image quality",
+		toBig: "The image is too large",
+		cityPlaceholder: "Select city",
+		countryPlaceholder: "Select country",
+		brandPlaceholder: "Select brand",
+		sellerPlaceholder: "Select seller",
 	},
 	messages: {
 		policy: "Website privacy policy is required",
@@ -159,6 +170,12 @@ const en = {
 			successSubtitle: "Your product has been saved.",
 			unautorizedTitle: "Unauthorized",
 			unautorizedSubtitle: "You must be logged in to add a product.",
+		},
+		editProduct: {
+			successTitle: "Success!",
+			successSubtitle: "Your product has been successfully saved.",
+			unautorizedTitle: "Unauthorized",
+			unautorizedSubtitle: "You must be logged in to change the product.",
 		},
 		editUser: {
 			successTitle: "Success!",
@@ -290,7 +307,7 @@ const en = {
 				},
 				section9: {
 					title: "9. Contact information",
-					text: "If you have any questions or concerns regarding privacy, contact us: Email: support@recenze.sk © 2024 Recenze.sk. All rights reserved.",
+					text: "If you have any questions or concerns regarding privacy, contact us: Email: support@recenze.sk © 2025 Recenze.sk. All rights reserved.",
 				},
 			},
 		},

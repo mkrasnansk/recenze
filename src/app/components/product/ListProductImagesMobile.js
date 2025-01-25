@@ -7,14 +7,14 @@ import { ModalImageView } from "../ModalImageView";
 
 export const ListProductImagesMobile = ({ images, size = 100 }) => {
 	const dispatch = useDispatch();
-	const handleOpenImageModal = (src) => {
+	const handleOpenImageModal = (src, index) => {
 		if (!src) {
 			return;
 		}
 		dispatch(
 			handleTemplateModal(() => (
 				<div className=" lg:w-[500px]">
-					<ModalImageView src={src} />
+					<ModalImageView src={src} index={index} allImages={images} />
 				</div>
 			))
 		);
@@ -33,7 +33,7 @@ export const ListProductImagesMobile = ({ images, size = 100 }) => {
 						className=" grid grid-cols-1 rounded-4xl ring-1 ring-neutral-300/20 max-lg:mx-auto max-lg:w-full max-lg:max-w-md"
 					>
 						<div className="grid grid-cols-1 rounded-4xl p-1 bg-white/10 shadow-md shadow-neutral-300/20">
-							<div className=" cursor-pointer" onClick={() => handleOpenImageModal(img)}>
+							<div className=" cursor-pointer" onClick={() => handleOpenImageModal(img, index)}>
 								<ImageWrapper
 									src={img}
 									alt={`image${index}`}

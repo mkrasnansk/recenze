@@ -1,8 +1,12 @@
 import { cn } from "@/lib/utils";
 import Image from "next/image";
-import { useState } from "react";
+import { useEffect, useState } from "react";
 export const ImageWrapper = ({ src, alt, w = 150, h = 150, className }) => {
 	const [srcState, setSrcState] = useState(!src ? "/image/image.png" : src);
+
+	useEffect(() => {
+		setSrcState(src);
+	}, [src]);
 
 	return (
 		<Image

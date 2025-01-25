@@ -10,6 +10,7 @@ import Resizer from "react-image-file-resizer";
 import { isBase64GreaterThan64KB } from "@/lib/base64";
 
 export const WarnToBigImage = ({ size = "md" }) => {
+	const t = useI18n();
 	return (
 		<div
 			className={cn(
@@ -20,10 +21,10 @@ export const WarnToBigImage = ({ size = "md" }) => {
 		>
 			<div>
 				<ExclamationTriangleIcon
-					className={cn(" text-amber-600 size-7 ", size === "lg" ? "size-10" : "", size === "sm" ? "size-5" : "")}
+					className={cn(" text-amber-600 size-7 ", size === "lg" ? "size-10 text-xs/3" : "", size === "sm" ? "size-5 " : "")}
 				/>
 			</div>
-			<div className="text-amber-600">Image to big</div>
+			<div className="text-amber-600 max-w-[60px] text-wrap text-center ">{t("create.toBig")}</div>
 		</div>
 	);
 };

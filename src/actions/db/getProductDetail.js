@@ -52,7 +52,6 @@ export const getProductDetail = async (id) => {
 			rating: objdata.rating,
 			alias: objdata.alias,
 			firstname: objdata.firstname,
-			userrole: objdata.userrole,
 			brand: objdata.brand,
 			city: objdata.city,
 			seller: objdata.seller,

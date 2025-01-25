@@ -221,18 +221,18 @@ export const ModalAdding = () => {
 									/>
 								</div>
 
-								<div className="col-span-full">
+								<div className="col-span-1 md:col-span-4">
 									<Controller
 										control={control}
 										name="subtitle"
 										render={({ field, fieldState }) => {
 											return (
-												<div className="relative flex flex-col gap-1">
+												<div className="relative flex flex-col gap-1 max-w-[750px]">
 													<label htmlFor="subtitle" className="block text-sm/6 text-nowrap font-medium ">
 														{t("create.productDesc")}
 													</label>
 													<textarea
-														className="block lg:w-1/2 rounded-md py-1.5  shadow-sm  text-sm md:text-lg border border-amber-700"
+														className="block  rounded-md py-2.5  shadow-sm  text-sm md:text-lg border border-amber-700"
 														type="text"
 														name="subtitle"
 														id="subtitle"
@@ -243,13 +243,15 @@ export const ModalAdding = () => {
 														cols={5}
 														ref={subtitle}
 													/>
-													<div className="absolute bottom-0 end-0 flex justify-between">
-														<div className="text-sm text-amber-800 w-full text-end">
-															<span>{field.value.length}</span>
-															<span> / {1200}</span>
+													<div className="flex justify-between">
+														<p className=" text-sm/6 text-amber-800">{t("create.aboutHelpText")}</p>
+														<div className=" flex justify-between">
+															<div className="text-sm text-amber-800  text-end">
+																<span>{field.value.length}</span>
+																<span> / {1200}</span>
+															</div>
 														</div>
 													</div>
-													<p className=" text-sm/6 text-amber-800">{t("create.aboutHelpText")}</p>
 													<ValidateTextInput state={state} name="subtitle" />
 												</div>
 											);
@@ -279,9 +281,9 @@ export const ModalAdding = () => {
 									</div>
 								</div>
 							</div>
-							<div className="border-b border-amber-900/10 "></div>
+							<div className="border-b border-amber-900/10 max-w-[750px]"></div>
 
-							<div className="border-b border-amber-950/10 pb-12">
+							<div className="border-b border-amber-950/10 pb-12 max-w-[750px]">
 								<h2 className="text-base/7 font-semibold ">
 									{t("create.detailInfoSection")}{" "}
 									<span className="text-xs uppercase font-thin">({t("create.optional")})</span>
@@ -305,6 +307,7 @@ export const ModalAdding = () => {
 														isClearable
 														name="seller"
 														defaultOptions={sellersList}
+														placeholder={t("create.sellerPlaceholder")}
 													/>
 												</div>
 											);
@@ -327,6 +330,7 @@ export const ModalAdding = () => {
 														isClearable
 														name="brand"
 														defaultOptions={brandsList}
+														placeholder={t("create.brandPlaceholder")}
 													/>
 												</div>
 											);
@@ -348,6 +352,7 @@ export const ModalAdding = () => {
 														loadOptions={loadOptionsCountry}
 														isClearable
 														name="country"
+														placeholder={t("create.countryPlaceholder")}
 														defaultOptions={countriesList}
 													/>
 												</div>
@@ -372,6 +377,7 @@ export const ModalAdding = () => {
 														isClearable
 														name="city"
 														defaultOptions={citiesList.current}
+														placeholder={t("create.cityPlaceholder")}
 													/>
 												</div>
 											);
@@ -427,7 +433,7 @@ export const ModalAdding = () => {
 								</div>
 							</div>
 
-							<div className="border-b border-amber-950/10 pb-12">
+							<div className="border-b border-amber-950/10 pb-12 max-w-[750px]">
 								{/* <h2 className="text-base/7 font-semibold ">{t("create.improvingSection")}</h2>
 								<p className="mt-1 text-sm/6 ">{t("create.improvingSectionMsg")}</p> */}
 

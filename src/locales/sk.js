@@ -43,6 +43,10 @@ const sk = {
 		"/profile/reviews": "Moje recenzie",
 		"/profile/favorites": "Obľúbené",
 		"/profile/edit": "Upraviť profil",
+		"/profile/reviews/edit": "Upraviť recenziu",
+		"/terms": "Podmienky",
+		"/policy": "Zásady ochrany osobných údajov",
+		"/profile/reviews/detail": "Detail recenzie",
 	},
 
 	err: {
@@ -120,7 +124,7 @@ const sk = {
 		searchPlaceholder: "Hladať..",
 
 		addWarn:
-			"Ak ste nenašli produkt alebo službu, tu je miesto, kde tento produkt viete zapísať do našej databázy. Po uložení sa vám sprístupní detail produktu, kde môžete pridať vlastné hodnotenie.",
+			"Budete mať možnosť upravovať detaily produktu a pridávať komentáre, aby ste mohli zdieľať svoje skúsenosti a názory s ostatnými užívateľmi.",
 		addPlaceholder: "Pridať / hladať recenziu",
 		productTitle: "Názov produktu / služby",
 		productDesc: "Opis produktu / služby",
@@ -147,6 +151,13 @@ const sk = {
 		city: "Mesto",
 		address: "Adresa predajného miesta alebo Url adresa (e-shop)",
 		policy: "Zásady ochrany osobných údajov pre webovú stránku",
+		warnTryChangeQuality: "Skúste znížiť kvalitu obrázku alebo nahrať iný obrázok",
+		imageQuality: "Kvalita obrázku",
+		toBig: "Obrázok je príliš veľký",
+		cityPlaceholder: "Vyberte mesto",
+		countryPlaceholder: "Vyberte krajinu",
+		brandPlaceholder: "Vyberte značku",
+		sellerPlaceholder: "Vyberte predajcu",
 	},
 	messages: {
 		policy: "Zásady ochrany osobných údajov pre webovú stránku su povinne",
@@ -160,6 +171,12 @@ const sk = {
 			successSubtitle: "Váš produkt sa podarilo uložiť.",
 			unautorizedTitle: "Neprihlásený",
 			unautorizedSubtitle: "Pre pridanie produktu sa musíte prihlásiť.",
+		},
+		editProduct: {
+			successTitle: "Úspech!",
+			successSubtitle: "Vaše zmeny boli úspešne uložené.",
+			unautorizedTitle: "Neprihlásený",
+			unautorizedSubtitle: "Pre zmenu produktu sa musíte prihlásiť.",
 		},
 		editUser: {
 			successTitle: "Úspech!",
@@ -291,7 +308,7 @@ const sk = {
 				},
 				section9: {
 					title: "9. Kontaktné informácie",
-					text: "Ak máte otázky alebo obavy týkajúce sa ochrany osobných údajov, kontaktujte nás: E-mail: support@recenze.sk © 2024 Recenze.sk. Všetky práva vyhradené.",
+					text: "Ak máte otázky alebo obavy týkajúce sa ochrany osobných údajov, kontaktujte nás: E-mail: support@recenze.sk © 2025 Recenze.sk. Všetky práva vyhradené.",
 				},
 			},
 		},
