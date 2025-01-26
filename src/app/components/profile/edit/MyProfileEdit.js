@@ -34,7 +34,7 @@ export const MyProfileEdit = () => {
 
 	return (
 		<div className="relative">
-			<h1 className="text-center text-3xl font-semibold text-amber-900 lg:my-4">{t("ownProfile")}</h1>
+			<h1 className="text-center text-3xl font-semibold text-primary-900 lg:my-4">{t("ownProfile")}</h1>
 
 			<FormEditProfil user={data} />
 		</div>

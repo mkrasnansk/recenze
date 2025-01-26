@@ -20,7 +20,7 @@ export const BackButton = ({ href, className, classIcon }) => {
 			type="button"
 			iconClass={classIcon}
 			className={cn(
-				"flex-none rounded-md   text-sm font-semibold text-amber-950 shadow-2xl  hover:text-amber-800 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white",
+				"flex-none rounded-md   text-sm font-semibold text-primary-950 shadow-2xl  hover:text-primary-800 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white",
 				className
 			)}
 			press={() => (!!href ? handleChangePage(href) : router.back())}

@@ -92,9 +92,9 @@ export const Hero = () => {
 								dispatch(toggleVisibleEventSpiner(true));
 							}}
 							href="/competition"
-							className="group -my-2   items-center gap-2 rounded-full bg-amber-500/25 px-3 py-2 text-xs text-slate-900 ring-1 ring-black/[0.08] ring-inset hover:bg-amber-500/50 hover:ring-black/[0.13] flex md:ml-8 "
+							className="group -my-2   items-center gap-2 rounded-full bg-brand-400/50 px-3 py-2 text-xs  ring-1 ring-black/[0.08] ring-inset hover:bg-brand-400/45 hover:ring-black/[0.13] flex md:ml-8 "
 						>
-							<svg className="size-4 fill-amber-500" viewBox="0 0 24 24">
+							<svg className="size-4 fill-brand-500" viewBox="0 0 24 24">
 								<path
 									fillRule="evenodd"
 									d="M9 4.5a.75.75 0 01.721.544l.813 2.846a3.75 3.75 0 002.576 2.576l2.846.813a.75.75 0 010 1.442l-2.846.813a3.75 3.75 0 00-2.576 2.576l-.813 2.846a.75.75 0 01-1.442 0l-.813-2.846a3.75 3.75 0 00-2.576-2.576l-2.846-.813a.75.75 0 010-1.442l2.846-.813A3.75 3.75 0 007.466 7.89l.813-2.846A.75.75 0 019 4.5zM18 1.5a.75.75 0 01.728.568l.258 1.036c.236.94.97 1.674 1.91 1.91l1.036.258a.75.75 0 010 1.456l-1.036.258c-.94.236-1.674.97-1.91 1.91l-.258 1.036a.75.75 0 01-1.456 0l-.258-1.036a2.625 2.625 0 00-1.91-1.91l-1.036-.258a.75.75 0 010-1.456l1.036-.258a2.625 2.625 0 001.91-1.91l.258-1.036A.75.75 0 0118 1.5zM16.5 15a.75.75 0 01.712.513l.394 1.183c.15.447.5.799.948.948l1.183.395a.75.75 0 010 1.422l-1.183.395c-.447.15-.799.5-.948.948l-.395 1.183a.75.75 0 01-1.422 0l-.395-1.183a1.5 1.5 0 00-.948-.948l-1.183-.395a.75.75 0 010-1.422l1.183-.395c.447-.15.799-.5.948-.948l.395-1.183A.75.75 0 0116.5 15z"
@@ -103,7 +103,7 @@ export const Hero = () => {
 							</svg>
 							<span className="font-semibold sm:hidden">{t("home.smallText")}</span>
 							<span className="font-semibold hidden sm:block">{t("home.bannerText")}</span>
-							<svg width="2" height="2" aria-hidden="true" className="fill-slate-900">
+							<svg width="2" height="2" aria-hidden="true" className="fill-brand-900">
 								<circle cx="1" cy="1" r="1"></circle>
 							</svg>
 							<span className=" hidden lg:block font-medium">
@@ -111,7 +111,7 @@ export const Hero = () => {
 							</span>
 							<svg
 								viewBox="0 0 5 8"
-								className="h-2 w-[5px] fill-black/30 group-hover:fill-black/60"
+								className="h-2 w-[5px] fill-brand-500/30 group-hover:fill-brand-500/60"
 								fillRule="evenodd"
 								clipRule="evenodd"
 								aria-hidden="true"
@@ -122,10 +122,10 @@ export const Hero = () => {
 					}
 				/>
 				<div className="pb-4 pt-6 sm:pb-8 sm:pt-10 md:pb-20 md:pt-24">
-					<h1 className="font-display text-balance text-4xl/[0.9] font-medium tracking-tight text-gray-950 sm:text-7xl/[0.8] lg:text-9xl/[0.8]">
+					<h1 className="font-display text-balance text-4xl/[0.9] font-medium tracking-tight text-secondary-950 sm:text-7xl/[0.8] lg:text-9xl/[0.8]">
 						{t("home.displaytitle")}
 					</h1>
-					<p className="mt-8 max-w-lg text-lg/7 font-medium text-gray-950/75  sm:text-xl/8 lg:text-2xl/8">
+					<p className="mt-8 max-w-lg text-lg/7 font-medium text-secondary-950/75  sm:text-xl/8 lg:text-2xl/8">
 						{t("home.topSubTitle")}
 					</p>
 					<div className="flex flex-col md:flex-row md:justify-between md:items-end gap-4">
@@ -138,8 +138,8 @@ export const Hero = () => {
 									<div className="relative">
 										<Input
 											type="text"
-											// className="caret-amber-600 placeholder:text-neutral-400 border border-amber-950 rounded-md"
-											className="text-sm md:text-2xl caret-black  border border-amber-950 w-full bg-transparent  text-slate-700   rounded-md pr-3 pl-12 py-2 transition duration-300 ease focus:outline-none focus:border-amber-800 hover:border-amber-900 shadow-sm focus:shadow"
+											// className="caret-primary-600 placeholder:text-secondary-400 border border-primary-950 rounded-md"
+											className="text-sm md:text-2xl caret-black  border border-brand-950 w-full bg-transparent  text-slate-700   rounded-md pr-3 pl-12 py-2 transition duration-300 ease focus:outline-none focus:border-primary-800 hover:border-primary-900 shadow-sm focus:shadow"
 											id="search"
 											name="search"
 											value={searchingValue}
@@ -152,7 +152,7 @@ export const Hero = () => {
 										/>
 										<Button
 											type="submit"
-											className="absolute left-1 top-1 rounded bg-amber-950 p-1.5 border border-transparent text-center text-amber-100 transition-all shadow-sm hover:shadow focus:bg-slate-700 focus:shadow-none active:bg-slate-700 hover:bg-slate-700 active:shadow-none disabled:pointer-events-none disabled:opacity-50 disabled:shadow-none"
+											className="absolute left-1 top-1 rounded bg-brand-600 p-1.5 border border-transparent text-center text-brand-100 transition-all shadow-sm hover:shadow focus:bg-slate-700 focus:shadow-none active:bg-slate-700 hover:bg-slate-700 active:shadow-none disabled:pointer-events-none disabled:opacity-50 disabled:shadow-none"
 										>
 											<svg
 												xmlns="http://www.w3.org/2000/svg"
@@ -171,7 +171,7 @@ export const Hero = () => {
 
 									<Button
 										type="submit"
-										className="flex-none rounded-md bg-amber-950 px-3.5 py-2.5 text-sm md:text-xl font-medium uppercase text-amber-100 shadow-sm hover:text-amber-200 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white min-w-[105px]"
+										className="flex-none rounded-md bg-brand-600 px-3.5 py-2.5 text-sm md:text-xl font-medium uppercase text-brand-100 shadow-sm hover:text-primary-200 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white min-w-[105px]"
 									>
 										{t("create.searchBtn")}
 									</Button>
@@ -181,7 +181,7 @@ export const Hero = () => {
 							{status === "authenticated" && (
 								<Button
 									type="button"
-									className=" md:w-full  rounded-md bg-green-600 px-3.5 py-2.5  text-sm  md:text-xl font-medium uppercase text-amber-100 shadow-sm hover:text-amber-200 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"
+									className=" md:w-full  rounded-md bg-brand-600 px-3.5 py-2.5  text-sm  md:text-xl font-medium uppercase text-brand-100 shadow-sm hover:text-primary-200 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"
 									onClick={handleOpenAddingModal}
 								>
 									{t("create.add")}

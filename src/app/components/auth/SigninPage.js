@@ -98,7 +98,7 @@ const SigninPage = () => {
 					<BackButton href="/" />
 					<div>
 						<AuthFeedbackMessage message={error} />
-						<h1 className="mt-6 text-center text-2xl font-bold tracking-tight text-gray-900 dark:text-white sm:text-3xl">
+						<h1 className="mt-6 text-center text-2xl font-bold tracking-tight text-secondary-900 dark:text-white sm:text-3xl">
 							{t("login.title")}
 						</h1>
 					</div>
@@ -127,26 +127,26 @@ const SigninPage = () => {
 						</ButtonIcon>
 
 						{/* <div className="inline-flex w-full items-center justify-between">
-							<hr className="my-8 h-1 w-[42%] rounded border-0 bg-gray-200 dark:bg-neutral-700" />
+							<hr className="my-8 h-1 w-[42%] rounded border-0 bg-secondary-200 dark:bg-secondary-700" />
 							<div className="absolute left-1/2 -translate-x-1/2 px-4">
-								<p className="text-sm font-bold text-gray-400">or</p>
+								<p className="text-sm font-bold text-secondary-400">or</p>
 							</div>
-							<hr className="my-8 h-1 w-[42%] rounded border-0 bg-gray-200 dark:bg-neutral-700" />
+							<hr className="my-8 h-1 w-[42%] rounded border-0 bg-secondary-200 dark:bg-secondary-700" />
 						</div> */}
 
 						<div>
 							{/* <form onSubmit={handleSubmit(onEmailSubmit)} className="flex flex-col gap-4">
 								<Field>
-									<Label className="text-sm/6 font-medium text-amber-800/70">E-mail</Label>
+									<Label className="text-sm/6 font-medium text-primary-800/70">E-mail</Label>
 									<Input
 										type="text"
-										className="text-sm md:text-lg   border border-amber-500 w-full bg-transparent   rounded-md py-2"
+										className="text-sm md:text-lg   border border-primary-500 w-full bg-transparent   rounded-md py-2"
 										id="search"
 										name="email"
 									/>
 								</Field>
 
-								<Button type="submit" className="border bg-amber-800/70 text-white rounded-md p-4 flex justify-center">
+								<Button type="submit" className="border bg-primary-800/70 text-white rounded-md p-4 flex justify-center">
 									{t("login")}
 								</Button>
 							</form> */}

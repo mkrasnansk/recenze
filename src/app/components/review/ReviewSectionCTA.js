@@ -20,12 +20,12 @@ export const ReviewSectionCTA = () => {
 
 	return (
 		<div>
-			<p className="max-w-sm text-sm/6 text-gray-600">Ak chces pridat produkt musis sa k nam pridat.</p>
+			<p className="max-w-sm text-sm/6 text-secondary-500">Ak chces pridat produkt musis sa k nam pridat.</p>
 			<div className="mt-2">
 				<Button
 					onClick={handleLogIn}
 					type="button"
-					className="inline-flex items-center gap-2 text-sm/6 font-medium text-pink-600"
+					className="inline-flex items-center gap-2 text-sm/6 bg-primary-500 font-medium text-pink-600"
 				>
 					Join us
 					<ArrowLongRightIcon className="size-5" />

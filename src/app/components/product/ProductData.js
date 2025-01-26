@@ -10,7 +10,7 @@ import { getTopVotes } from "@/actions/db/votes/getTopVotes";
 
 const Caps = ({ children, className }) => {
 	return (
-		<div className={cn("text-xs px-3 py-1 rounded-3xl bg-neutral-300 text-neutral-950", className)}>{children}</div>
+		<div className={cn("text-xs px-3 py-1 rounded-3xl bg-brand-500/80 text-secondary-950", className)}>{children}</div>
 	);
 };
 
@@ -28,18 +28,18 @@ const BrandContent = ({ data }) => {
 
 	return (
 		<div className=" flex flex-col gap-2">
-			<div className=" lg:hidden flex-row items-center gap-4 divide-x divide-dotted divide-neutral-400">
-				<div className="text-xl font-bold uppercase  text-gray-950 bg-gradient-to-r from-amber-950 to-amber-600 bg-clip-text text-transparent">
+			<div className=" lg:hidden flex-row items-center gap-4 divide-x divide-dotted divide-secondary-400">
+				<div className="text-xl font-bold uppercase  text-secondary-950 bg-gradient-to-r from-brand-300 via-brand-500 to-brand-300 bg-clip-text text-transparent">
 					{data.title}
 				</div>
-				<div className="pl-4 text-amber-600">{data.seller}</div>
-				{data.seller !== data.brand && <div className="pl-4 text-amber-600">{data.brand}</div>}
+				<div className="pl-4 text-primary-600">{data.seller}</div>
+				{data.seller !== data.brand && <div className="pl-4 text-primary-600">{data.brand}</div>}
 			</div>
 			<ul className="flex gap-1 list-disc mt-4  ">
-				<li className="text-base font-semibold text-balance text-gray-950">
+				<li className="text-base font-semibold text-balance text-secondary-950">
 					{!!data.alias ? data.alias : data.firstname}
 				</li>
-				<span className="text-base  text-balance text-gray-950">{t("brand.wrote")}</span>
+				<span className="text-base  text-balance text-secondary-950">{t("brand.wrote")}</span>
 			</ul>
 			<div className=" flex flex-row items-center gap-4">
 				{data.brand && <Caps>{data.brand}</Caps>}
@@ -47,10 +47,10 @@ const BrandContent = ({ data }) => {
 				{data.country && <Caps>{data.country}</Caps>}
 				{data.city && <Caps>{data.city}</Caps>}
 			</div>
-			<div className="text-base text-balance text-gray-950">{data.subtitle}</div>
+			<div className="text-base text-balance text-secondary-950">{data.subtitle}</div>
 			<div className=" flex flex-row items-center gap-4">
 				{data.address && (
-					<Caps className="text-amber-900 hover:text-amber-700 ">
+					<Caps className="text-primary-50 hover:text-primary-700 ">
 						<a target="_blank" href={data.address} rel="noopener noreferrer">
 							{data.address}
 						</a>
@@ -59,7 +59,7 @@ const BrandContent = ({ data }) => {
 			</div>
 
 			<ul className="flex gap-1 list-disc mt-4  ">
-				<li className="text-base font-semibold text-balance text-gray-950">{t("brand.frequentRatin")}</li>
+				<li className="text-base font-semibold text-balance text-secondary-950">{t("brand.frequentRatin")}</li>
 			</ul>
 			<div className="flex flex-col gap-1 w-full">
 				<div className="flex flex-col lg:flex-row mt-1 jusbify-between gap-4 w-full">

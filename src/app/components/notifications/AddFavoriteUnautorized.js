@@ -13,8 +13,8 @@ export const AddFavoriteUnautorized = () => {
 				<XMarkIcon className="size-10 rounded-full p-1 bg-red-100 text-red-500" />
 			</div>
 			<div className="ml-3 w-0 flex-1">
-				<p className="text-sm font-medium text-gray-900">{t("notifications.addFavorite.unautorizedTitle")}</p>
-				<p className="mt-1 text-sm text-gray-500">{t("notifications.addFavorite.unautorizedSubtitle")}</p>
+				<p className="text-sm font-medium text-secondary-900">{t("notifications.addFavorite.unautorizedTitle")}</p>
+				<p className="mt-1 text-sm text-secondary-500">{t("notifications.addFavorite.unautorizedSubtitle")}</p>
 			</div>
 		</Fragment>
 	);
@@ -27,8 +27,8 @@ export const AddFavoriteAutorized = () => {
 				<HeartIcon className="size-10 rounded-full p-1  text-red-500" />
 			</div>
 			<div className="ml-3 w-0 flex-1">
-				<p className="text-sm font-medium text-gray-900">{t("notifications.addFavorite.okTitle")}</p>
-				<p className="mt-1 text-sm text-gray-500">{t("notifications.addFavorite.okSubtitle")}</p>
+				<p className="text-sm font-medium text-secondary-900">{t("notifications.addFavorite.okTitle")}</p>
+				<p className="mt-1 text-sm text-secondary-500">{t("notifications.addFavorite.okSubtitle")}</p>
 			</div>
 		</Fragment>
 	);
@@ -41,8 +41,8 @@ export const RemoveFavoriteAutorized = () => {
 				<MdHeartBroken className="size-10 rounded-full p-1  text-red-500" />
 			</div>
 			<div className="ml-3 w-0 flex-1">
-				<p className="text-sm font-medium text-gray-900">{t("notifications.addFavorite.delTitle")}</p>
-				<p className="mt-1 text-sm text-gray-500">{t("notifications.addFavorite.delSubtitle")}</p>
+				<p className="text-sm font-medium text-secondary-900">{t("notifications.addFavorite.delTitle")}</p>
+				<p className="mt-1 text-sm text-secondary-500">{t("notifications.addFavorite.delSubtitle")}</p>
 			</div>
 		</Fragment>
 	);

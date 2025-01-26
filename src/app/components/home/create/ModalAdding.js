@@ -183,12 +183,12 @@ export const ModalAdding = () => {
 		<Container className="relative m-8">
 			<div className="relative flex flex-col gap-4">
 				<form action={onSubmit} control={control} className="">
-					<div className="text-lg text-amber-600 ">{t(errorsCall())}</div>
+					<div className="text-lg text-primary-600 ">{t(errorsCall())}</div>
 					<div className="flex flex-col">
 						<div className="space-y-12">
 							<div>
 								<h2 className="text-2xl/7 font-semibold ">{t("create.add")}</h2>
-								<p className="mt-4 text-sm/6 font-semibold text-amber-900 max-w-[500px] ">{t("create.addWarn")}</p>
+								<p className="mt-4 text-sm/6 font-semibold text-primary-900 max-w-[500px] ">{t("create.addWarn")}</p>
 							</div>
 
 							<div className="mt-10 grid grid-cols-1 gap-x-6 gap-y-8 md:grid-cols-6">
@@ -207,7 +207,7 @@ export const ModalAdding = () => {
 															id="productTitle"
 															name="productTitle"
 															type="text"
-															className=" block flex-1  rounded-md outline-none  py-1.5 pl-1   text-sm md:text-lg border border-amber-700 "
+															className=" block flex-1  rounded-md outline-none  py-1.5 pl-1   text-sm md:text-lg border border-primary-700 "
 															value={field.value}
 															ref={productTitle}
 															onChange={field.onChange}
@@ -232,7 +232,7 @@ export const ModalAdding = () => {
 														{t("create.productDesc")}
 													</label>
 													<textarea
-														className="block  rounded-md py-2.5  shadow-sm  text-sm md:text-lg border border-amber-700"
+														className="block  rounded-md py-2.5  shadow-sm  text-sm md:text-lg border border-primary-700"
 														type="text"
 														name="subtitle"
 														id="subtitle"
@@ -244,9 +244,9 @@ export const ModalAdding = () => {
 														ref={subtitle}
 													/>
 													<div className="flex justify-between">
-														<p className=" text-sm/6 text-amber-800">{t("create.aboutHelpText")}</p>
+														<p className=" text-sm/6 text-primary-800">{t("create.aboutHelpText")}</p>
 														<div className=" flex justify-between">
-															<div className="text-sm text-amber-800  text-end">
+															<div className="text-sm text-primary-800  text-end">
 																<span>{field.value.length}</span>
 																<span> / {1200}</span>
 															</div>
@@ -281,9 +281,9 @@ export const ModalAdding = () => {
 									</div>
 								</div>
 							</div>
-							<div className="border-b border-amber-900/10 max-w-[750px]"></div>
+							<div className="border-b border-primary-900/10 max-w-[750px]"></div>
 
-							<div className="border-b border-amber-950/10 pb-12 max-w-[750px]">
+							<div className="border-b border-primary-950/10 pb-12 max-w-[750px]">
 								<h2 className="text-base/7 font-semibold ">
 									{t("create.detailInfoSection")}{" "}
 									<span className="text-xs uppercase font-thin">({t("create.optional")})</span>
@@ -399,7 +399,7 @@ export const ModalAdding = () => {
 												id="city"
 												name="city"
 												type="text"
-												className="block  w-full flex-1 border rounded-md outline-none  py-1.5 pl-1  placeholder:text-amber-800  sm:text-sm/6"
+												className="block  w-full flex-1 border rounded-md outline-none  py-1.5 pl-1  placeholder:text-primary-800  sm:text-sm/6"
 											/>
 											<ValidateTextInput state={state} name="city" />
 										</div>
@@ -423,7 +423,7 @@ export const ModalAdding = () => {
 														id="address"
 														name="address"
 														type="text"
-														className="block w-full flex-1 rounded-md outline-none  py-1.5 pl-1  text-sm md:text-lg border border-amber-700"
+														className="block w-full flex-1 rounded-md outline-none  py-1.5 pl-1  text-sm md:text-lg border border-primary-700"
 													/>
 													<ValidateTextInput state={state} name="address" />
 												</div>
@@ -433,7 +433,7 @@ export const ModalAdding = () => {
 								</div>
 							</div>
 
-							<div className="border-b border-amber-950/10 pb-12 max-w-[750px]">
+							<div className="border-b border-primary-950/10 pb-12 max-w-[750px]">
 								{/* <h2 className="text-base/7 font-semibold ">{t("create.improvingSection")}</h2>
 								<p className="mt-1 text-sm/6 ">{t("create.improvingSectionMsg")}</p> */}
 
@@ -447,20 +447,20 @@ export const ModalAdding = () => {
 													disabled={true}
 													id="comments"
 													name="comments"
-													className="group block size-5 rounded  text-sm md:text-lg border border-amber-700 data-[disabled]:bg-neutral-200 data-[disabled]:border-neutral-400 data-[checked]:border-amber-700 bg-white data-[checked]:bg-neutral-300"
+													className="group block size-5 rounded  text-sm md:text-lg border border-primary-700 data-[disabled]:bg-secondary-200 data-[disabled]:border-secondary-400 data-[checked]:border-primary-700 bg-white data-[checked]:bg-secondary-300"
 												>
 													<svg
-														className="stroke-white opacity-0 group-data-[disabled]:stroke-neutral-900 group-data-[checked]:opacity-100"
+														className="stroke-white opacity-0 group-data-[disabled]:stroke-secondary-900 group-data-[checked]:opacity-100"
 														viewBox="0 0 14 14"
 														fill="none"
 													>
 														<path d="M3 8L6 11L11 3.5" strokeWidth={2} strokeLinecap="round" strokeLinejoin="round" />
 													</svg>
 												</Checkbox>
-												<Label htmlFor="comments" className="text-sm font-medium text-neutral-500 ">
+												<Label htmlFor="comments" className="text-sm font-medium text-secondary-500 ">
 													{t("create.comments")}
 												</Label>
-												<p className="absolute -bottom-8 xs:-bottom-5 text-xs text-amber-600 font-light">
+												<p className="absolute -bottom-8 xs:-bottom-5 text-xs text-primary-600 font-light">
 													{t("create.commentsInfo")}
 												</p>
 											</Field>
@@ -471,10 +471,10 @@ export const ModalAdding = () => {
 										<Checkbox
 											id="anonim"
 											name="anonim"
-											className="group block size-5 rounded  border border-neutral-600 data-[disabled]:bg-amber-300 data-[disabled]:border-amber-400 data-[checked]:border-amber-600 bg-white data-[checked]:bg-amber-500"
+											className="group block size-5 rounded  border border-secondary-600 data-[disabled]:bg-primary-300 data-[disabled]:border-primary-400 data-[checked]:border-primary-600 bg-white data-[checked]:bg-primary-500"
 										>
 											<svg
-												className="stroke-white opacity-0 group-data-[disabled]:stroke-amber-950 group-data-[checked]:opacity-100"
+												className="stroke-white opacity-0 group-data-[disabled]:stroke-primary-950 group-data-[checked]:opacity-100"
 												viewBox="0 0 14 14"
 												fill="none"
 											>
@@ -484,7 +484,7 @@ export const ModalAdding = () => {
 										<Label htmlFor="anonim" className="text-sm font-medium ">
 											Anonimne
 										</Label>
-										<p className="absolute -bottom-5 text-xs text-amber-600 font-light">
+										<p className="absolute -bottom-5 text-xs text-primary-600 font-light">
 											Recenzia a jej autor ostane v anonimite.
 										</p>
 									</Field>
@@ -492,10 +492,10 @@ export const ModalAdding = () => {
 										<Checkbox
 											id="edited"
 											name="edited"
-											className="group block size-5 rounded  border border-neutral-600 data-[disabled]:bg-amber-300 data-[disabled]:border-amber-400 data-[checked]:border-amber-600 bg-white data-[checked]:bg-amber-500"
+											className="group block size-5 rounded  border border-secondary-600 data-[disabled]:bg-primary-300 data-[disabled]:border-primary-400 data-[checked]:border-primary-600 bg-white data-[checked]:bg-primary-500"
 										>
 											<svg
-												className="stroke-white opacity-0 group-data-[disabled]:stroke-amber-950 group-data-[checked]:opacity-100"
+												className="stroke-white opacity-0 group-data-[disabled]:stroke-primary-950 group-data-[checked]:opacity-100"
 												viewBox="0 0 14 14"
 												fill="none"
 											>
@@ -505,7 +505,7 @@ export const ModalAdding = () => {
 										<Label htmlFor="edited" className="text-sm font-medium ">
 											Editovatelne
 										</Label>
-										<p className="absolute -bottom-8 xs:-bottom-5 text-xs text-amber-600 font-light">
+										<p className="absolute -bottom-8 xs:-bottom-5 text-xs text-primary-600 font-light">
 											Kazdy uzivatel kory bude mat minimalne skore moze editovat recenziu.
 										</p>
 									</Field> */}
@@ -528,7 +528,7 @@ export const ModalAdding = () => {
 																	checked={field.value}
 																	id="policy"
 																	onChange={field.onChange}
-																	className="group block size-5 rounded bg-amber-50  text-sm md:text-lg border border-amber-700 data-[disabled]:bg-neutral-200 data-[disabled]:border-neutral-400 data-[checked]:border-amber-900  data-[checked]:bg-amber-700"
+																	className="group block size-5 rounded bg-primary-50  text-sm md:text-lg border border-primary-700 data-[disabled]:bg-secondary-200 data-[disabled]:border-secondary-400 data-[checked]:border-primary-900  data-[checked]:bg-primary-700"
 																>
 																	<svg
 																		className="stroke-white opacity-0 group-data-[checked]:opacity-100"
@@ -561,14 +561,14 @@ export const ModalAdding = () => {
 						<div className="my-6 flex flex-col sm:flex-row items-center  gap-x-6">
 							<button
 								type="button"
-								className=" rounded-md  px-3.5 py-2.5 text-sm font-semibold   hover:text-amber-900 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"
+								className=" rounded-md  px-3.5 py-2.5 text-sm font-semibold   hover:text-primary-900 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"
 								onClick={() => dispatch(handleOpenModal(false))}
 							>
 								{t("cancel")}
 							</button>
 							<button
 								aria-label="btn"
-								className="flex gap-2 ps-6 rounded-md bg-amber-950 px-3.5 py-2.5 text-sm font-semibold text-amber-100 shadow-sm hover:text-amber-100/90 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"
+								className="flex gap-2 ps-6 rounded-md bg-primary-950 px-3.5 py-2.5 text-sm font-semibold text-primary-100 shadow-sm hover:text-primary-100/90 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"
 								name="submit"
 								type="submit"
 								value="button"
@@ -576,9 +576,9 @@ export const ModalAdding = () => {
 							>
 								{t("submit")}
 								{submitLoadingSubmit ? (
-									<StaticSizeSpinner size="w-4 h-4 border-2 " className="text-amber-50" />
+									<StaticSizeSpinner size="w-4 h-4 border-2 " className="text-primary-50" />
 								) : (
-									<PaperAirplaneIcon className="size-4 text-amber-50" />
+									<PaperAirplaneIcon className="size-4 text-primary-50" />
 								)}
 							</button>
 						</div>

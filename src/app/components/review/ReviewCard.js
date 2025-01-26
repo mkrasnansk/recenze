@@ -72,13 +72,13 @@ export const ReviewCard = ({ id, name, title, img, children, bounds, scrollX, da
 
 			<div
 				aria-hidden="true"
-				className="absolute inset-0 rounded-3xl bg-gradient-to-t from-black from-[calc(7/16*100%)] ring-1 ring-inset ring-gray-950/10 sm:from-25%"
+				className="absolute inset-0 rounded-3xl bg-gradient-to-t from-black from-[calc(7/16*100%)] ring-1 ring-inset ring-secondary-950/10 sm:from-25%"
 			/>
 			<figure className="relative p-10">
 				<blockquote>
 					<div className="relative text-xl/7 text-white">
-						<span aria-hidden="true" className="absolute -top-4 text-green-600 border border-green-600">
-							<CheckIcon className="size-2 fill-green-600 " />
+						<span aria-hidden="true" className="absolute -top-4 text-brand-600 border border-brand-600">
+							<CheckIcon className="size-2 fill-brand-500 " />
 						</span>
 						<TextTruncate size="lg" className="text-wrap line-clamp-4">
 							{desc}
@@ -88,7 +88,7 @@ export const ReviewCard = ({ id, name, title, img, children, bounds, scrollX, da
 				<figcaption className="mt-6 border-t border-white/20 pt-6">
 					<p className="text-sm/6 font-medium text-white">{name}</p>
 					<div className="text-sm/6 font-medium">
-						<span className="bg-gradient-to-r from-[#fff1be] from-[28%] via-[#fdc065] via-[70%] to-[#d64b0b] bg-clip-text text-transparent">
+						<span className="bg-gradient-to-r from-brand-300 from-[28%] via-brand-500 via-[70%] to-brand-300 bg-clip-text text-transparent">
 							{title}
 						</span>
 					</div>

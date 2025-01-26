@@ -31,14 +31,14 @@ export const ThreeSquares = ({ horizontal, vertical, left, right, className, siz
 						"left-4": !!left && !!vertical,
 					},
 					className,
-					status === "authenticated" ? " border-green-700" : "border-red-700"
+					status === "authenticated" ? " border-brand-500" : "border-red-700"
 				)}
 			>
-				{status === "authenticated" ? <CheckIcon className="text-green-700" /> : <XMarkIcon className="text-red-700" />}
+				{status === "authenticated" ? <CheckIcon className="text-brand-500" /> : <XMarkIcon className="text-red-700" />}
 			</div>
 			<div
 				className={cn(
-					"absolute size-6  border border-neutral-300 bg-inherit  bottom-4",
+					"absolute size-6  border border-secondary-300 bg-inherit  bottom-4",
 					{
 						"size-8": size === "xl",
 						"size-4": size === "xs",
@@ -63,7 +63,7 @@ export const ThreeSquares = ({ horizontal, vertical, left, right, className, siz
 			></div>
 			<div
 				className={cn(
-					"absolute size-6 border border-neutral-300 z-50  bg-inherit bottom-4 flex justify-center items-center",
+					"absolute size-6 border border-secondary-300 z-50  bg-inherit bottom-4 flex justify-center items-center",
 					{
 						"size-8": size === "xl",
 						"size-4": size === "xs",

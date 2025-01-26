@@ -34,7 +34,7 @@ export const DesktopNavLink = ({ href, label, cb = () => {} }) => {
 		<PlusGridItem key={href} className="relative flex">
 			<Button
 				type="button"
-				className="flex items-center px-4 py-3 text-base font-medium text-amber-950  "
+				className="flex items-center px-4 py-3 text-base font-medium text-primary-950  "
 				onClick={() => cb()}
 			>
 				{label}
@@ -70,7 +70,7 @@ const DesktopNav = () => {
 	return (
 		<nav className="relative hidden lg:flex items-center">
 			<SelectDropDownLocalization />
-			{status === "authenticated" && <SelectDropDownSettings />}
+			{status === "authenticated" && <SelectDropDownSettings authenticated={status === "authenticated"} />}
 			{status === "unauthenticated" && <DesktopNavLink href="/login" label={t("login.button")} cb={handleLogIn} />}
 		</nav>
 	);
@@ -103,18 +103,9 @@ function MobileNavButton({ panel }) {
 	// }, [open]);
 
 	return (
-		<div className="relative flex  size-12 items-center justify-center self-center rounded-lg text-neutral-500 lg:hidden">
+		<div className="relative flex  size-12 items-center justify-center self-center rounded-lg text-secondary-500 lg:hidden">
 			<SelectDropDownSettingsMobile authenticated={status === "authenticated"} />
 		</div>
-	);
-
-	return (
-		<DisclosureButton
-			className="flex  size-12 items-center justify-center self-center rounded-lg data-[hover]:bg-amber-200/20 lg:hidden"
-			aria-label="Open main menu"
-		>
-			<Bars2Icon className="size-6" />
-		</DisclosureButton>
 	);
 }
 
@@ -129,7 +120,7 @@ function MobileNav() {
 					duration: 0.4,
 					ease: "easeInOut",
 				}}
-				className="absolute    w-full flex flex-col  overflow-hidden bg-amber-50/90 rounded-md items-center"
+				className="absolute    w-full flex flex-col  overflow-hidden bg-primary-50/90 rounded-md items-center"
 			>
 				{links.map(({ href, label }, linkIndex) => (
 					<motion.div
@@ -140,7 +131,7 @@ function MobileNav() {
 							ease: "easeInOut",
 							delay: (linkIndex + 1) * 0.3,
 						}}
-						className="cursor-pointer text-gray-800  hover:bg-amber-200/50 transition ease-in-out  duration-700  text-center w-full py-1.5"
+						className="cursor-pointer text-gray-800  hover:bg-primary-200/50 transition ease-in-out  duration-700  text-center w-full py-1.5"
 						key={href}
 					>
 						<Link
@@ -187,7 +178,7 @@ export function Navbar({ banner, offSettings }) {
 											>
 												{/* <Logo className="h-9" /> */}
 												<div className="w-16 h-10">
-													<ThreeSquares vertical left size={"xs"} className="border-amber-800 text-amber-900 " />
+													<ThreeSquares vertical left size={"xs"} className="border-primary-800 text-primary-900 " />
 												</div>
 											</Link>
 										</PlusGridItem>

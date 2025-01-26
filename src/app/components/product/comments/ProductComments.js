@@ -48,13 +48,13 @@ export const ProductComments = ({ id, allowed }) => {
 	};
 
 	return (
-		<div className="bg-neutral-200 p-4 rounded-md ">
+		<div className="bg-secondary-200 p-4 rounded-md ">
 			<div className="py-4 px-2 flex flex-col">
 				<div className="mb-4">
 					<Subheading className="flex gap-2 items-center">
 						{t("comments.title")}
 
-						<div className="bg-neutral-600 py-0.5 px-2 rounded  text-xs font-thin text-neutral-50">
+						<div className="bg-secondary-600 py-0.5 px-2 rounded  text-xs font-thin text-secondary-50">
 							{!!data?.comments?.length ? data.comments.filter((e) => !e.parentCommentId).length : 0}
 						</div>
 					</Subheading>
@@ -62,7 +62,7 @@ export const ProductComments = ({ id, allowed }) => {
 				{allowed && (
 					<div className="relative flex flex-col gap-1">
 						<textarea
-							className="block w-full rounded py-1.5  shadow-sm  text-sm border border-neutral-500 bg-neutral-100/50 "
+							className="block w-full rounded py-1.5  shadow-sm  text-sm border border-secondary-500 bg-secondary-100/50 "
 							type="text"
 							name="message"
 							id="message"
@@ -75,12 +75,12 @@ export const ProductComments = ({ id, allowed }) => {
 							{parent && (
 								<div className="flex gap-2 items-center">
 									<XMarkIcon
-										className="size-4 cursor-pointer text-neutral-600 hover:text-amber-800"
+										className="size-4 cursor-pointer text-secondary-600 hover:text-primary-800"
 										onClick={() => setParent(null)}
 									/>
-									<div className="size-4 rounded-full bg-amber-600"></div>
+									<div className="size-4 rounded-full bg-primary-600"></div>
 									<div>
-										{t("comments.reactionTo")} <span className="text-amber-800">{parent.alias}</span>
+										{t("comments.reactionTo")} <span className="text-primary-800">{parent.alias}</span>
 									</div>
 								</div>
 							)}
@@ -92,7 +92,7 @@ export const ProductComments = ({ id, allowed }) => {
 								rightSide
 								iconType="solid"
 								iconClass="size-4 "
-								className=" px-4 py-2 rounded-sm text-xs bg-neutral-600 text-neutral-50 uppercase"
+								className=" px-4 py-2 rounded-sm text-xs bg-secondary-600 text-secondary-50 uppercase"
 							></ButtonIcon>
 						</div>
 					</div>

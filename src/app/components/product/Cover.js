@@ -29,8 +29,8 @@ export const Cover = ({ cover, data, rating }) => {
 						<ImageWrapper src={cover} alt={"cover image"} h={500} w={500} className="rounded-md   max-h-[500px]" />
 					</div>
 				) : (
-					<div className=" min-h-[200px]   md:w-[500px] md:h-[500px] rounded-md  bg-neutral-200  flex items-center justify-center ">
-						<PhotoIcon className="size-14 text-neutral-300 " />
+					<div className=" min-h-[200px]   md:w-[500px] md:h-[500px] rounded-md  bg-secondary-200  flex items-center justify-center ">
+						<PhotoIcon className="size-14 text-secondary-300 " />
 					</div>
 				)}
 			</div>

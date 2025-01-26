@@ -77,7 +77,7 @@ export const Moucha = () => {
 					pointerEvents: "none",
 				}}
 			>
-				<GiFly className="text-amber-700 w-3 h-3" />
+				<GiFly className="text-primary-700 w-3 h-3" />
 			</div>
 		</div>
 	);

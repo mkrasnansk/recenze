@@ -25,7 +25,7 @@ export function Modal({ open, set, children, cb = () => null }) {
   if (isDesktop) {
     return (
       <Dialog open={open} onOpenChange={set}>
-        <DialogContent className='bg-amber-50 text-amber-950'>
+        <DialogContent className='bg-primary-50 text-primary-950'>
           <VisuallyHidden>
             <DialogTitle />
             <DialogDescription />
@@ -37,7 +37,7 @@ export function Modal({ open, set, children, cb = () => null }) {
   }
   return (
     <Drawer open={open} onOpenChange={set}>
-      <DrawerContent className='bg-amber-50 text-amber-950'>
+      <DrawerContent className='bg-primary-50 text-primary-950'>
         <VisuallyHidden>
           <DrawerTitle />
           <DrawerDescription />

@@ -8,7 +8,7 @@ export default function MainLayout({ session, params: { locale }, children }) {
 	return (
 		<I18nProviderClient locale={locale}>
 			<ModalWraper>
-				<div className=" relative text-neutral-700 antialiased min-h-screen">
+				<div className=" relative text-secondary-700 antialiased min-h-screen">
 					{/* <Moucha /> */}
 					{children}
 				</div>

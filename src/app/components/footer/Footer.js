@@ -40,15 +40,15 @@ function CallToAction() {
 		<div className="relative pb-16 pt-20 text-center sm:py-24">
 			<hgroup>
 				<Subheading>{t("footer.cta.titleHeading")}</Subheading>
-				<div className="mt-6 text-3xl font-medium tracking-tight text-amber-950 sm:text-5xl">
+				<div className="mt-6 text-3xl font-medium tracking-tight text-primary-950 sm:text-5xl">
 					{t("footer.cta.title")}
 				</div>
 			</hgroup>
-			<p className="mx-auto mt-6 max-w-xs text-sm/6 text-amber-800">{t("footer.cta.subtitle")}</p>
+			<p className="mx-auto mt-6 max-w-xs text-sm/6 text-primary-800">{t("footer.cta.subtitle")}</p>
 			<div className="mt-6">
 				<Button
 					onClick={handleModalRegisteredNewsletter}
-					className="flex-none rounded-md bg-amber-950 px-3.5 py-2.5 text-sm font-semibold text-amber-100 shadow-sm hover:text-amber-200 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"
+					className="flex-none rounded-md bg-brand-500 px-3.5 py-2.5 text-sm font-semibold text-primary-100 shadow-sm hover:text-primary-200 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"
 				>
 					{t("footer.cta.button")}
 				</Button>
@@ -58,7 +58,7 @@ function CallToAction() {
 }
 
 function SitemapHeading({ children }) {
-	return <h3 className="text-sm/3 font-medium text-amber-950/50">{children}</h3>;
+	return <h3 className="text-sm/3 font-medium text-primary-950/50">{children}</h3>;
 }
 
 function SitemapLinks({ children }) {
@@ -74,7 +74,7 @@ function SitemapLink(props) {
 					dispatch(toggleVisibleEventSpiner(true));
 				}}
 				{...props}
-				className="font-medium text-amber-950 data-[hover]:text-amber-950/75"
+				className="font-medium text-primary-950 data-[hover]:text-primary-950/75"
 			/>
 		</li>
 	);
@@ -103,7 +103,7 @@ function Sitemap() {
 				<SitemapLinks>
 					<Button
 						onClick={handleHelpModal}
-						className="font-medium text-amber-950 data-[hover]:text-amber-950/90"
+						className="font-medium text-primary-950 data-[hover]:text-primary-950/90"
 						type="button"
 					>
 						{t("footer.helpCenter")}
@@ -159,7 +159,7 @@ function SocialLinks() {
 				href="https://facebook.com"
 				target="_blank"
 				aria-label="Visit us on Facebook"
-				className="text-amber-800 data-[hover]:text-amber-800/75"
+				className="text-primary-800 data-[hover]:text-primary-800/75"
 			>
 				<SocialIconFacebook className="size-4" />
 			</Link>
@@ -167,7 +167,7 @@ function SocialLinks() {
 				href="https://x.com"
 				target="_blank"
 				aria-label="Visit us on X"
-				className="text-amber-800 data-[hover]:text-amber-800/75"
+				className="text-primary-800 data-[hover]:text-primary-800/75"
 			>
 				<SocialIconX className="size-4" />
 			</Link>
@@ -175,7 +175,7 @@ function SocialLinks() {
 				href="https://linkedin.com"
 				target="_blank"
 				aria-label="Visit us on LinkedIn"
-				className="text-amber-800 data-[hover]:text-amber-800/75"
+				className="text-primary-800 data-[hover]:text-primary-800/75"
 			>
 				<SocialIconLinkedIn className="size-4" />
 			</Link>
@@ -184,7 +184,7 @@ function SocialLinks() {
 }
 
 function Copyright() {
-	return <div className="text-sm/6 text-amber-800 uppercase">&copy; {new Date().getFullYear()} recenze</div>;
+	return <div className="text-sm/6 text-primary-800 uppercase">&copy; {new Date().getFullYear()} recenze</div>;
 }
 
 export function Footer() {
@@ -192,7 +192,7 @@ export function Footer() {
 	return (
 		<footer>
 			<Gradient className="relative">
-				<div className="absolute inset-2 rounded-4xl bg-amber-100/80" />
+				<div className="absolute inset-2 rounded-4xl bg-primary-100/80" />
 				<Container>
 					<CallToAction />
 					<PlusGrid className="pb-16">
@@ -208,7 +208,7 @@ export function Footer() {
 										>
 											{/* <Logo className="h-9" /> */}
 											<div className="w-16 h-10">
-												<ThreeSquares vertical left size={"xs"} className="border-amber-800 text-amber-900 " />
+												<ThreeSquares vertical left size={"xs"} className="border-primary-800 text-primary-900 " />
 											</div>
 										</Link>
 									</PlusGridItem>

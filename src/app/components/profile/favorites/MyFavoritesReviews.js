@@ -31,7 +31,7 @@ export const MyFavoritesReviews = () => {
 
 	return (
 		<div className="relative">
-			<h1 className="text-center text-3xl font-semibold text-amber-900 lg:my-4">{t("ownFavorites")}</h1>
+			<h1 className="text-center text-3xl font-semibold text-primary-900 lg:my-4">{t("ownFavorites")}</h1>
 
 			<TableUserFavorites data={data} />
 		</div>

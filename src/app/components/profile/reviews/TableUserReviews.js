@@ -26,25 +26,25 @@ export const TableUserReviews = ({ data, editModal }) => {
 				<div className="-mx-4 -my-2 overflow-x-auto sm:-mx-6 lg:-mx-8">
 					<div className="inline-block min-w-full py-2 align-middle sm:px-6 lg:px-8">
 						<div className="overflow-hidden shadow ring-1 ring-black/5 sm:rounded-lg">
-							<table className="min-w-full divide-y divide-gray-300">
-								<thead className="bg-gray-50">
+							<table className="min-w-full divide-y divide-secondary-300">
+								<thead className="bg-secondary-50">
 									<tr>
-										<th scope="col" className="py-3.5 pl-4 pr-3 text-left text-sm font-semibold text-gray-900 sm:pl-6">
+										<th scope="col" className="py-3.5 pl-4 pr-3 text-left text-sm font-semibold text-secondary-900 sm:pl-6">
 											{t("create.productTitle")}
 										</th>
-										<th scope="col" className="px-3 py-3.5 text-left text-sm font-semibold text-gray-900">
+										<th scope="col" className="px-3 py-3.5 text-left text-sm font-semibold text-secondary-900">
 											{t("created")}
 										</th>
 										<th
 											scope="col"
-											className="py-3.5 pl-4 pr-3 text-center text-sm font-semibold text-gray-900 sm:pl-6"
+											className="py-3.5 pl-4 pr-3 text-center text-sm font-semibold text-secondary-900 sm:pl-6"
 										>
 											{t("rating")}
 										</th>
-										<th scope="col" className="px-3 py-3.5 text-left text-sm font-semibold text-gray-900">
+										<th scope="col" className="px-3 py-3.5 text-left text-sm font-semibold text-secondary-900">
 											<div className="flex justify-center">{t("visiblity")}</div>
 										</th>
-										<th scope="col" className="px-3 py-3.5 text-left text-sm font-semibold text-gray-900">
+										<th scope="col" className="px-3 py-3.5 text-left text-sm font-semibold text-secondary-900">
 											<div className="flex justify-center">{t("allowedcomments")}</div>
 										</th>
 										<th scope="col" className="relative py-3.5 pl-3 pr-4 sm:pr-6">
@@ -52,20 +52,20 @@ export const TableUserReviews = ({ data, editModal }) => {
 										</th>
 									</tr>
 								</thead>
-								<tbody className="divide-y divide-gray-200 bg-white">
+								<tbody className="divide-y divide-secondary-200 bg-white">
 									{!!data.length ? (
 										data.map((person) => (
 											<tr key={person.id} className="max-h-[100px] ">
-												<td className="whitespace-nowrap py-4 pl-4 pr-3 text-sm font-medium text-gray-900 sm:pl-6">
+												<td className="whitespace-nowrap py-4 pl-4 pr-3 text-sm font-medium text-secondary-900 sm:pl-6">
 													{person.title}
 												</td>
-												<td className="whitespace-nowrap px-3 py-4 text-sm text-gray-500">
+												<td className="whitespace-nowrap px-3 py-4 text-sm text-secondary-500">
 													{dayjs(person.created_at).format("DD. MM. YYYY HH:mm:ss")}
 												</td>
-												<td className="whitespace-nowrap py-4 text-center pl-4 pr-3 text-sm font-medium text-gray-900 sm:pl-6">
+												<td className="whitespace-nowrap py-4 text-center pl-4 pr-3 text-sm font-medium text-secondary-900 sm:pl-6">
 													{!!person.rating ? person.rating : "N/A"}
 												</td>
-												<td className="whitespace-nowrap py-4 pl-4 pr-3 text-sm font-medium text-gray-900 sm:pl-6">
+												<td className="whitespace-nowrap py-4 pl-4 pr-3 text-sm font-medium text-secondary-900 sm:pl-6">
 													<div className="flex justify-center">
 														{!!person.visible ? (
 															<EyeIcon className="size-4 text-green-600" />
@@ -74,7 +74,7 @@ export const TableUserReviews = ({ data, editModal }) => {
 														)}
 													</div>
 												</td>
-												<td className="whitespace-nowrap py-4 pl-4 pr-3 text-sm font-medium text-gray-900 sm:pl-6">
+												<td className="whitespace-nowrap py-4 pl-4 pr-3 text-sm font-medium text-secondary-900 sm:pl-6">
 													<div className="flex justify-center">
 														{!!person.allovComments ? (
 															<CheckIcon className="size-4 text-green-600" />
@@ -91,7 +91,7 @@ export const TableUserReviews = ({ data, editModal }) => {
 															iconType="solid"
 															className="text-teal-400 hover:text-teal-600"
 														/>
-														<div className="border-r border-gray-300 h-6"></div>
+														<div className="border-r border-secondary-300 h-6"></div>
 														<ButtonIcon
 															press={() => handleOpenEditModal(person)}
 															icon="PencilIcon"
@@ -103,7 +103,7 @@ export const TableUserReviews = ({ data, editModal }) => {
 										))
 									) : (
 										<tr>
-											<td colSpan="6" className="text-center text-lg text-gray-500 py-4">
+											<td colSpan="6" className="text-center text-lg text-secondary-500 py-4">
 												{t("404.noReviews")}
 											</td>
 										</tr>

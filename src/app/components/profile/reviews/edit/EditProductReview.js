@@ -200,7 +200,7 @@ export const EditProductReview = ({ data, mutate }) => {
 			<div className="relative flex flex-col gap-4">
 				<form action={onSubmit} control={control} className="">
 					<input type="hidden" name="id" value={data.id} />
-					<div className="text-lg text-amber-600 ">{t(errorsCall())}</div>
+					<div className="text-lg text-primary-600 ">{t(errorsCall())}</div>
 					<div className="flex flex-col">
 						<div className="space-y-12">
 							<div>
@@ -225,7 +225,7 @@ export const EditProductReview = ({ data, mutate }) => {
 															id="productTitle"
 															name="productTitle"
 															type="text"
-															className=" block flex-1  rounded-md outline-none  py-1.5 pl-1   text-sm md:text-lg border border-neutral-400 text-neutral-400"
+															className=" block flex-1  rounded-md outline-none  py-1.5 pl-1   text-sm md:text-lg border border-secondary-400 text-secondary-400"
 															value={data.title}
 														/>
 													</div>
@@ -273,7 +273,7 @@ export const EditProductReview = ({ data, mutate }) => {
 														{t("create.productDesc")}
 													</label>
 													<textarea
-														className="block w-full rounded-md py-1.5  shadow-sm  text-sm md:text-base border border-amber-700"
+														className="block w-full rounded-md py-1.5  shadow-sm  text-sm md:text-base border border-primary-700"
 														type="text"
 														name="subtitle"
 														id="subtitle"
@@ -285,7 +285,7 @@ export const EditProductReview = ({ data, mutate }) => {
 														ref={subtitle}
 													/>
 													<div className="absolute -bottom-6 end-0 flex justify-between">
-														<div className="text-sm text-amber-800 w-full text-end">
+														<div className="text-sm text-primary-800 w-full text-end">
 															<span>{field.value.length}</span>
 															<span> / {1200}</span>
 														</div>
@@ -451,7 +451,7 @@ export const EditProductReview = ({ data, mutate }) => {
 													id="address"
 													name="address"
 													type="text"
-													className="block w-full flex-1 rounded-md outline-none  py-1.5 pl-1  text-sm md:text-lg border border-amber-700"
+													className="block w-full flex-1 rounded-md outline-none  py-1.5 pl-1  text-sm md:text-lg border border-primary-700"
 												/>
 												<ValidateTextInput state={state} name="address" />
 											</div>
@@ -470,17 +470,17 @@ export const EditProductReview = ({ data, mutate }) => {
 												onChange={setEnabledComments}
 												id="comments"
 												name="comments"
-												className="group block size-5 rounded bg-amber-50  text-sm md:text-lg border border-amber-700 data-[disabled]:bg-neutral-200 data-[disabled]:border-neutral-400 data-[checked]:border-amber-900  data-[checked]:bg-amber-700"
+												className="group block size-5 rounded bg-primary-50  text-sm md:text-lg border border-primary-700 data-[disabled]:bg-secondary-200 data-[disabled]:border-secondary-400 data-[checked]:border-primary-900  data-[checked]:bg-primary-700"
 											>
 												<svg
-													className="stroke-white opacity-0 group-data-[disabled]:stroke-neutral-900 group-data-[checked]:opacity-100"
+													className="stroke-white opacity-0 group-data-[disabled]:stroke-secondary-900 group-data-[checked]:opacity-100"
 													viewBox="0 0 14 14"
 													fill="none"
 												>
 													<path d="M3 8L6 11L11 3.5" strokeWidth={2} strokeLinecap="round" strokeLinejoin="round" />
 												</svg>
 											</Checkbox>
-											<Label htmlFor="comments" className="text-sm font-medium text-neutral-500 ">
+											<Label htmlFor="comments" className="text-sm font-medium text-secondary-500 ">
 												{t("create.edit.allovComments")}
 											</Label>
 										</Field>
@@ -490,17 +490,17 @@ export const EditProductReview = ({ data, mutate }) => {
 												onChange={setEnabledVisiblity}
 												id="visiblity"
 												name="visiblity"
-												className="group block size-5 rounded bg-amber-50  text-sm md:text-lg border border-amber-700 data-[disabled]:bg-neutral-200 data-[disabled]:border-neutral-400 data-[checked]:border-amber-900  data-[checked]:bg-amber-700"
+												className="group block size-5 rounded bg-primary-50  text-sm md:text-lg border border-primary-700 data-[disabled]:bg-secondary-200 data-[disabled]:border-secondary-400 data-[checked]:border-primary-900  data-[checked]:bg-primary-700"
 											>
 												<svg
-													className="stroke-white opacity-0 group-data-[disabled]:stroke-neutral-900 group-data-[checked]:opacity-100"
+													className="stroke-white opacity-0 group-data-[disabled]:stroke-secondary-900 group-data-[checked]:opacity-100"
 													viewBox="0 0 14 14"
 													fill="none"
 												>
 													<path d="M3 8L6 11L11 3.5" strokeWidth={2} strokeLinecap="round" strokeLinejoin="round" />
 												</svg>
 											</Checkbox>
-											<Label htmlFor="visiblity" className="text-sm font-medium text-neutral-500 ">
+											<Label htmlFor="visiblity" className="text-sm font-medium text-secondary-500 ">
 												{t("create.edit.showReview")}
 											</Label>
 										</Field>
@@ -509,10 +509,10 @@ export const EditProductReview = ({ data, mutate }) => {
 										<Checkbox
 											id="anonim"
 											name="anonim"
-											className="group block size-5 rounded  border border-neutral-600 data-[disabled]:bg-amber-300 data-[disabled]:border-amber-400 data-[checked]:border-amber-600 bg-white data-[checked]:bg-amber-500"
+											className="group block size-5 rounded  border border-secondary-600 data-[disabled]:bg-primary-300 data-[disabled]:border-primary-400 data-[checked]:border-primary-600 bg-white data-[checked]:bg-primary-500"
 										>
 											<svg
-												className="stroke-white opacity-0 group-data-[disabled]:stroke-amber-950 group-data-[checked]:opacity-100"
+												className="stroke-white opacity-0 group-data-[disabled]:stroke-primary-950 group-data-[checked]:opacity-100"
 												viewBox="0 0 14 14"
 												fill="none"
 											>
@@ -522,7 +522,7 @@ export const EditProductReview = ({ data, mutate }) => {
 										<Label htmlFor="anonim" className="text-sm font-medium ">
 											Anonimne
 										</Label>
-										<p className="absolute -bottom-5 text-xs text-amber-600 font-light">
+										<p className="absolute -bottom-5 text-xs text-primary-600 font-light">
 											Recenzia a jej autor ostane v anonimite.
 										</p>
 									</Field>
@@ -530,10 +530,10 @@ export const EditProductReview = ({ data, mutate }) => {
 										<Checkbox
 											id="edited"
 											name="edited"
-											className="group block size-5 rounded  border border-neutral-600 data-[disabled]:bg-amber-300 data-[disabled]:border-amber-400 data-[checked]:border-amber-600 bg-white data-[checked]:bg-amber-500"
+											className="group block size-5 rounded  border border-secondary-600 data-[disabled]:bg-primary-300 data-[disabled]:border-primary-400 data-[checked]:border-primary-600 bg-white data-[checked]:bg-primary-500"
 										>
 											<svg
-												className="stroke-white opacity-0 group-data-[disabled]:stroke-amber-950 group-data-[checked]:opacity-100"
+												className="stroke-white opacity-0 group-data-[disabled]:stroke-primary-950 group-data-[checked]:opacity-100"
 												viewBox="0 0 14 14"
 												fill="none"
 											>
@@ -543,7 +543,7 @@ export const EditProductReview = ({ data, mutate }) => {
 										<Label htmlFor="edited" className="text-sm font-medium ">
 											Editovatelne
 										</Label>
-										<p className="absolute -bottom-8 xs:-bottom-5 text-xs text-amber-600 font-light">
+										<p className="absolute -bottom-8 xs:-bottom-5 text-xs text-primary-600 font-light">
 											Kazdy uzivatel kory bude mat minimalne skore moze editovat recenziu.
 										</p>
 									</Field> */}
@@ -555,14 +555,14 @@ export const EditProductReview = ({ data, mutate }) => {
 						<div className="mt-6 flex flex-col sm:flex-row items-center justify-end gap-x-6">
 							<button
 								type="button"
-								className=" rounded-md  px-3.5 py-2.5 text-sm font-semibold   hover:text-amber-900 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"
+								className=" rounded-md  px-3.5 py-2.5 text-sm font-semibold   hover:text-primary-900 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"
 								onClick={() => handleCloseEdit()}
 							>
 								{t("cancel")}
 							</button>
 							<button
 								aria-label="btn"
-								className="flex gap-2 ps-6 rounded-md bg-amber-950 px-3.5 py-2.5 text-sm font-semibold text-amber-100 shadow-sm hover:text-amber-100/90 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"
+								className="flex gap-2 ps-6 rounded-md bg-primary-950 px-3.5 py-2.5 text-sm font-semibold text-primary-100 shadow-sm hover:text-primary-100/90 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"
 								name="submit"
 								type="submit"
 								value="button"
@@ -570,9 +570,9 @@ export const EditProductReview = ({ data, mutate }) => {
 							>
 								{t("form.saveChanges")}
 								{submitLoadingSubmit ? (
-									<StaticSizeSpinner size="w-4 h-4 border-2 " className="text-amber-50" />
+									<StaticSizeSpinner size="w-4 h-4 border-2 " className="text-primary-50" />
 								) : (
-									<PaperAirplaneIcon className="size-4 text-amber-50" />
+									<PaperAirplaneIcon className="size-4 text-primary-50" />
 								)}
 							</button>
 						</div>

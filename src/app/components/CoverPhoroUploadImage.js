@@ -14,17 +14,17 @@ export const WarnToBigImage = ({ size = "md" }) => {
 	return (
 		<div
 			className={cn(
-				"text-xs/5  text-amber-600 flex flex-col justify-center items-center mt-6 mx-2 p-2 rounded bg-amber-100",
+				"text-xs/5  text-primary-600 flex flex-col justify-center items-center mt-6 mx-2 p-2 rounded bg-primary-100",
 				size === "lg" ? "text-base/5 p-3 mx-3 mt-8" : "",
 				size === "sm" ? "text-xxs/3 p-1 mx-1 mt-2 " : ""
 			)}
 		>
 			<div>
 				<ExclamationTriangleIcon
-					className={cn(" text-amber-600 size-7 ", size === "lg" ? "size-10 text-xs/3" : "", size === "sm" ? "size-5 " : "")}
+					className={cn(" text-primary-600 size-7 ", size === "lg" ? "size-10 text-xs/3" : "", size === "sm" ? "size-5 " : "")}
 				/>
 			</div>
-			<div className="text-amber-600 max-w-[60px] text-wrap text-center ">{t("create.toBig")}</div>
+			<div className="text-primary-600 max-w-[60px] text-wrap text-center ">{t("create.toBig")}</div>
 		</div>
 	);
 };
@@ -87,8 +87,8 @@ export const CoverPhoroUploadImage = ({ base64, set, compresion, setCompresion }
 		<div className="flex flex-col">
 			<div
 				className={cn(
-					"relative mt-2 flex justify-center rounded-lg border border-dashed border-amber-700 overflow-hidden  max-h-[300px] max-w-[250px] h-[300px] w-[250px]",
-					!!image || !!imageBase ? "" : "hover:border-gray-900/35 cursor-pointer"
+					"relative mt-2 flex justify-center rounded-lg border border-dashed border-primary-700 overflow-hidden  max-h-[300px] max-w-[250px] h-[300px] w-[250px]",
+					!!image || !!imageBase ? "" : "hover:border-secondary-900/35 cursor-pointer"
 				)}
 				onClick={() => (!!image || !!imageBase ? {} : fileRef.current.click())}
 			>
@@ -112,7 +112,7 @@ export const CoverPhoroUploadImage = ({ base64, set, compresion, setCompresion }
 								<img alt="imageIdi" src={image} className="object-cover min-w-full min-h-full" />
 							)}
 							{!imageProps?.name && (
-								<div className="absolute p-2 rounded-full bg-neutral-50 opacity-80 transform -translate-x-1/2 -translate-y-1/2 top-1/2 left-1/2 ">
+								<div className="absolute p-2 rounded-full bg-secondary-50 opacity-80 transform -translate-x-1/2 -translate-y-1/2 top-1/2 left-1/2 ">
 									<TrashIcon
 										className="size-5 cursor-pointer text-icons-basic-intense z-40 "
 										onClick={handleClearImage}
@@ -122,12 +122,12 @@ export const CoverPhoroUploadImage = ({ base64, set, compresion, setCompresion }
 						</div>
 						{imageProps?.name && (
 							<div
-								className="absolute p-2 cursor-pointer bg-amber-200 hover:text-amber-700 rounded-full  opacity-80 transform -translate-x-1/2 -translate-y-1/2 top-1/2 left-1/2 "
+								className="absolute p-2 cursor-pointer bg-primary-200 hover:text-primary-700 rounded-full  opacity-80 transform -translate-x-1/2 -translate-y-1/2 top-1/2 left-1/2 "
 								onClick={handleClearImage}
 							>
 								<div className="  flex flex-col  gap-2 items-center justify-center  h-[40px] w-[40px] ">
 									<div>
-										<TrashIcon className="size-6  text-amber-700" />
+										<TrashIcon className="size-6  text-primary-700" />
 									</div>
 								</div>
 							</div>
@@ -135,7 +135,7 @@ export const CoverPhoroUploadImage = ({ base64, set, compresion, setCompresion }
 					</>
 				) : (
 					<div className="text-center flex flex-col  justify-center items-center py-10">
-						<ArrowUpTrayIcon className="size-5 text-amber-700/30" />
+						<ArrowUpTrayIcon className="size-5 text-primary-700/30" />
 						{showCompresion && <WarnToBigImage />}
 					</div>
 				)}

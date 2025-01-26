@@ -36,7 +36,7 @@ export const SearchingSection = () => {
 
 	if (!reviews.length) {
 		return (
-			<div className="overflow-hidden py-8 md:py-32">
+			<div className="overflow-hidden py-8 md:py-32 mx-3 ">
 				<Container>
 					<div ref={setReferenceWindowRef}>
 						<Subheading>{t(titles.tag)}</Subheading>
@@ -52,7 +52,7 @@ export const SearchingSection = () => {
 	}
 
 	return (
-		<div className="overflow-hidden py-8 md:py-32 mx-3">
+		<div className="overflow-hidden py-8 md:py-32 mx-3 text-primary">
 			<Container>
 				<div ref={setReferenceWindowRef}>
 					<Subheading>{t(titles.tag)}</Subheading>
@@ -93,7 +93,7 @@ export const SearchingSection = () => {
 			</div>
 			<Container className="mt-8 md:mt-16">
 				<div className="flex justify-between">
-					<ReviewSectionCTA />
+
 					<div className="hidden sm:flex sm:gap-2">
 						{reviews.map(({ title, created_at }, testimonialIndex) => (
 							<Button
@@ -103,8 +103,8 @@ export const SearchingSection = () => {
 								data-active={activeIndex === testimonialIndex ? true : undefined}
 								aria-label={`Scroll to testimonial from ${title}`}
 								className={clsx(
-									"size-2.5 rounded-full border border-transparent bg-gray-300 transition",
-									"data-[active]:bg-gray-400 data-[hover]:bg-gray-400",
+									"size-2.5 rounded-full border border-transparent bg-secondary-300 transition",
+									"data-[active]:bg-secondary-400 data-[hover]:bg-secondary-400",
 									"forced-colors:data-[active]:bg-[Highlight] forced-colors:data-[focus]:outline-offset-4"
 								)}
 							/>

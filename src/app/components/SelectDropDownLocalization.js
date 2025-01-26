@@ -23,31 +23,36 @@ export const SelectDropDownLocalization = ({ mobile }) => {
 
 	return (
 		<Listbox value={selected} onChange={setSelected}>
-			<div className={cn("relative ", !!mobile ? "border-b border-neutral-500" : "")}>
+			<div className={cn("relative ", !!mobile ? " py-2" : "")}>
 				<ListboxButton
 					className={cn(
-						"cursor-pointer grid w-full  grid-cols-1 rounded bg-transparent py-1.5 pl-3 pr-2 text-left text-gray-900   sm:text-sm/6",
-						!!mobile ? "px-6 text-neutral-200" : ""
+						"cursor-pointer grid w-full  grid-cols-1 rounded bg-transparent py-1.5 pl-3 pr-2 text-left text-secondary-900   sm:text-sm/6",
+						!!mobile ? "px-6 text-secondary-200" : ""
 					)}
 				>
 					<span className="col-start-1 row-start-1 flex items-center gap-3 pr-6">
 						{!mobile && <FlagIcon code={selected.code === "us" ? "GB" : selected.code.toUpperCase()} size={20} />}
-						<span className="block truncate ">{t(`${selected.code}`)}</span>
+						<span className={cn("block truncate ", !!mobile ? "hidden" : "")}>{t(`${selected.code}`)}</span>
 						{!!mobile && <FlagIcon code={selected.code === "us" ? "GB" : selected.code.toUpperCase()} size={15} />}
 					</span>
-					<ChevronDownIcon
-						aria-hidden="true"
-						className="col-start-1 row-start-1 size-5 self-center justify-self-end  sm:size-4"
-					/>
+					{
+						<ChevronDownIcon
+							aria-hidden="true"
+							className={cn(
+								"col-start-1 row-start-1 size-5 self-center justify-self-end  sm:size-4",
+								!!mobile ? "hidden" : ""
+							)}
+						/>
+					}
 				</ListboxButton>
 
 				<ListboxOptions
 					anchor="bottom"
 					transition
 					className={cn(
-						"w-[var(--button-width)] rounded border border-white/5 bg-amber-900/80 p-1 [--anchor-gap:var(--spacing-1)] focus:outline-none",
-						"transition duration-100 ease-in data-[leave]:data-[closed]:opacity-0",
-						!!mobile ? "bg-amber-800 text-neutral-100" : ""
+						"w-[var(--button-width)] rounded border border-white/5 bg-primary-900/80 p-1 [--anchor-gap:var(--spacing-1)] focus:outline-none",
+						"transition duration-100 ease-in data-[leave]:data-[closed]:opacity-0 z-40",
+						!!mobile ? "bg-primary-900/80 text-secondary-100" : ""
 					)}
 				>
 					{localizations.map((loc) => (
@@ -55,12 +60,12 @@ export const SelectDropDownLocalization = ({ mobile }) => {
 							key={loc.code}
 							value={loc}
 							className={cn(
-								" group relative rounded cursor-default select-none py-2 pl-3 pr-9 text-neutral-100 data-[focus]:bg-amber-600/40 data-[focus]:text-white data-[focus]:outline-none",
-								!!mobile ? "text-neutral-100" : ""
+								" group relative rounded cursor-default select-none py-2 pl-3 pr-9 text-secondary-100 data-[focus]:bg-primary-600/40 data-[focus]:text-white data-[focus]:outline-none",
+								!!mobile ? "text-secondary-100" : ""
 							)}
 							onClick={() => changeLocale(loc.code)}
 						>
-							<div className="flex items-center text-green-300 text-xs group-[&:not([data-selected])]:text-neutral-100">
+							<div className="flex items-center text-green-300 text-xs group-[&:not([data-selected])]:text-secondary-100">
 								<FlagIcon code={loc.code === "us" ? "GB" : loc.code.toUpperCase()} size={16} />
 								<div className="ml-3   font-normal group-data-[selected]:font-semibold">{t(`${loc.code}`)}</div>
 							</div>

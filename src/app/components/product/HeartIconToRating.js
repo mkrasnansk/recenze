@@ -62,9 +62,9 @@ export const HeartIconToRating = ({ data }) => {
 		<div className="flex flex-row items-center gap-1">
 			<HeartIcon
 				onClick={handleSetFavorite}
-				className={cn("size-5 text-amber-700 cursor-pointer hover:scale-105 ", favorites ? "fill-amber-600" : "")}
+				className={cn("size-5 text-primary-700 cursor-pointer hover:scale-105 ", favorites ? "fill-red-600" : "")}
 			/>
-			{!!dataFavorites?.total && <Subheading className="text-amber-700"> {dataFavorites.total}</Subheading>}
+			{!!dataFavorites?.total && <Subheading className="text-primary-700"> {dataFavorites.total}</Subheading>}
 		</div>
 	);
 };

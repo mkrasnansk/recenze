@@ -25,27 +25,27 @@ export const CategoryDropdown = () => {
 			<PlusGrid className=" ">
 				<PlusGridRow border="border-none " insets="inset-auto">
 					<PlusGridItem className="">
-						<MenuButton className="text-nowrap  flex items-center justify-between text-lg p-2 rounded-md gap-2 hover:bg-amber-200/5 font-semibold text-amber-950 uppercase ">
+						<MenuButton className="text-nowrap  flex items-center justify-between text-lg p-2 rounded-md gap-2 hover:bg-primary-200/5 font-semibold text-primary-950 uppercase ">
 							{categories.find(({ id }) => id === selected)?.title
 								? t(`categories.list.${categories.find(({ id }) => id === selected)?.title}`)
 								: t("categories.list.all")}
-							<ChevronUpDownIcon className="size-5 md:size-6 md:text-amber-950 " />
+							<ChevronUpDownIcon className="size-5 md:size-6 md:text-primary-950 " />
 						</MenuButton>
 					</PlusGridItem>
 				</PlusGridRow>
 			</PlusGrid>
 			<MenuItems
 				anchor="bottom start"
-				className="w-[200px] rounded-lg bg-neutral-50 text-amber-950  p-1 shadow-lg  [--anchor-gap:6px] [--anchor-offset:-4px] [--anchor-padding:10px]"
+				className="w-[200px] rounded-lg bg-secondary-50 text-primary-950  p-1 shadow-lg  [--anchor-gap:6px] [--anchor-offset:-4px] [--anchor-padding:10px]"
 			>
 				<MenuItem>
 					<Button
 						onClick={() => dispatch(handleSetActiveCategory(null))}
 						type="button"
 						data-selected={selected === undefined ? true : undefined}
-						className="w-full relative group items-center gap-2 rounded-md  data-[focus]:bg-gray-950/5 "
+						className="w-full relative group items-center gap-2 rounded-md  data-[focus]:bg-secondary-950/5 "
 					>
-						<div className="group-data-[selected]:bg-amber-300/15 w-full px-2 py-1">
+						<div className="group-data-[selected]:bg-primary-300/15 w-full px-2 py-1">
 							<CheckIcon className="absolute hidden size-4 group-data-[selected]:block" />
 							<p className="col-start-2 text-sm/6 text-nowrap">{t("categories.list.all")}</p>
 						</div>
@@ -57,9 +57,9 @@ export const CategoryDropdown = () => {
 							onClick={() => dispatch(handleSetActiveCategory(category.id))}
 							type="button"
 							data-selected={category.id === selected ? true : undefined}
-							className="w-full relative group items-center gap-2 rounded-md  data-[focus]:bg-gray-950/5 "
+							className="w-full relative group items-center gap-2 rounded-md  data-[focus]:bg-secondary-950/5 "
 						>
-							<div className="group-data-[selected]:bg-amber-300/15 w-full px-2 py-1">
+							<div className="group-data-[selected]:bg-primary-300/15 w-full px-2 py-1">
 								<CheckIcon className="absolute top-1/4 hidden size-4 group-data-[selected]:block" />
 								<p className="col-start-2 text-sm/6">{t(`categories.list.${category.title}`)}</p>
 							</div>

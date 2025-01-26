@@ -39,12 +39,12 @@ const DrawerContent = React.forwardRef(
       <DrawerPrimitive.Content
         ref={ref}
         className={cn(
-          "fixed inset-x-0 bottom-0 z-50 text-neutral-700 flex h-auto max-h-[97%] flex-col rounded-t-[10px] p-4 border border-borders-basic-on-muted bg-neutral-200",
+          "fixed inset-x-0 bottom-0 z-50 text-secondary-700 flex h-auto max-h-[97%] flex-col rounded-t-[10px] p-4 border border-borders-basic-on-muted bg-secondary-200",
           className
         )}
         {...props}
       >
-        <div className="mx-auto my-4 h-2 w-[100px] rounded-full bg-neutral-800" />
+        <div className="mx-auto my-4 h-2 w-[100px] rounded-full bg-secondary-800" />
         <ScrollArea className="overflow-y-auto">{children}</ScrollArea>
       </DrawerPrimitive.Content>
     </DrawerPortal>
@@ -83,7 +83,7 @@ DrawerTitle.displayName = DrawerPrimitive.Title.displayName;
 const DrawerDescription = React.forwardRef(({ className, ...props }, ref) => (
   <DrawerPrimitive.Description
     ref={ref}
-    className={cn("text-sm text-neutral-700", className)}
+    className={cn("text-sm text-secondary-700", className)}
     {...props}
   />
 ));

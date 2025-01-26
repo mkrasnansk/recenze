@@ -6,7 +6,7 @@ import { ReduxProvider } from "../components/providers/reduxProvider";
 
 export const Providers = ({ session, locale, children }) => {
 	return (
-		<ThemeProvider attribute="className" defaultTheme="light" enableSystem>
+		<ThemeProvider attribute="class" defaultTheme="light" enableSystem>
 			<SessionProvider session={session}>
 				<ReduxProvider>{children}</ReduxProvider>
 			</SessionProvider>

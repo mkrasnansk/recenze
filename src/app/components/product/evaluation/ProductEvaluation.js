@@ -124,10 +124,10 @@ export const ProductEvaluation = ({ id, allowed }) => {
 	if (isLoading) return <EvaluationLoadingSceleton />;
 
 	return (
-		<div className="bg-neutral-200 p-4 rounded-md ">
+		<div className="bg-secondary-200 p-4 rounded-md ">
 			<div className="flex flex-col xl:flex-row gap-4 py-4 px-2">
 				<div className="xl:w-1/2  xl:mr-4 xl:pr-4   ">
-					<Subheading className="text-neutral-800 flex  gap-2 items-center mb-2">
+					<Subheading className=" flex  gap-2 items-center mb-2">
 						{t("evaluation.positive")} <CheckBadgeIcon className="size-5 bg fill-green-600" />
 					</Subheading>
 					<div className="flex flex-col gap-1 max-h-[200px] min-h-[100px] overflow-y-auto">
@@ -135,7 +135,7 @@ export const ProductEvaluation = ({ id, allowed }) => {
 							pros.map((item, idx) => {
 								return (
 									<div key={item.id} className=" flex justify-between items-center gap-1 pe-2 ">
-										<div className="relative w-5/6 bg-neutral-300 text-balance flex items-center  gap-1 rounded-2xl px-2 ">
+										<div className="relative w-5/6 bg-secondary-300 text-balance flex items-center  gap-1 rounded-2xl px-2 ">
 											<div className="min-w-2 h-2  bg-green-600 rounded-full"></div>
 											<TextTruncate size="xl" tooltip direction={idx > 2 ? "right" : "bottomright"}>
 												{item.title}
@@ -146,7 +146,7 @@ export const ProductEvaluation = ({ id, allowed }) => {
 												<ButtonIcon
 													type="button"
 													icon="TrashIcon"
-													className="text-neutral-500"
+													className="text-secondary-500"
 													press={() => handleRoleFunctionDel(item.id, 1)}
 												/>
 											</div>
@@ -164,11 +164,11 @@ export const ProductEvaluation = ({ id, allowed }) => {
 								);
 							})
 						) : (
-							<div className="text-neutral-500 text-sm">{t("evaluation.noPros")}</div>
+							<div className="text-secondary-500 text-sm">{t("evaluation.noPros")}</div>
 						)}
 					</div>
 					{allowed && (
-						<div className="w-full flex flex-row mt-2 border rounded border-neutral-600">
+						<div className="w-full flex flex-row mt-2 border rounded border-secondary-600">
 							<div className="w-4/5 relative">
 								<Input
 									className=" w-full  text-sm pr-12"
@@ -182,7 +182,7 @@ export const ProductEvaluation = ({ id, allowed }) => {
 								<Button
 									type="button"
 									onClick={handleAddPros}
-									className="w-full bg-neutral-600 border-2 border-neutral-600  text-green-100 h-full text-xs p-1 uppercase"
+									className="w-full bg-secondary-600 border-2 border-secondary-600  text-green-100 h-full text-xs p-1 uppercase"
 								>
 									{t("evaluation.addButton")}
 								</Button>
@@ -190,9 +190,9 @@ export const ProductEvaluation = ({ id, allowed }) => {
 						</div>
 					)}
 				</div>
-				<div className="xl:hidden w-full border-b-2 border-neutral-50 my-4"></div>
+				<div className="xl:hidden w-full border-b-2 border-secondary-50 my-4"></div>
 				<div className="xl:w-1/2">
-					<Subheading className="text-neutral-800 flex  gap-2 items-center mb-2">
+					<Subheading className="text-secondary-800 flex  gap-2 items-center mb-2">
 						{t("evaluation.negative")} <XMarkIcon className="size-5 bg fill-red-600" />
 					</Subheading>
 
@@ -201,7 +201,7 @@ export const ProductEvaluation = ({ id, allowed }) => {
 							dis.map((item, idx) => {
 								return (
 									<div key={item.id} className=" flex justify-between items-center gap-1 pe-2 ">
-										<div className="relative w-5/6 bg-neutral-300 text-balance flex items-center gap-1 rounded-2xl px-2 ">
+										<div className="relative w-5/6 bg-secondary-300 text-balance flex items-center gap-1 rounded-2xl px-2 ">
 											<div className="min-w-2 h-2  bg-red-600 rounded-full"></div>
 											<TextTruncate size="xl" tooltip direction={idx > 2 ? "right" : "bottomright"}>
 												{item.title}
@@ -212,7 +212,7 @@ export const ProductEvaluation = ({ id, allowed }) => {
 												<ButtonIcon
 													type="button"
 													icon="TrashIcon"
-													className="text-neutral-500"
+													className="text-secondary-500"
 													press={() => handleRoleFunctionDel(item.id, 0)}
 												/>
 											</div>
@@ -230,12 +230,12 @@ export const ProductEvaluation = ({ id, allowed }) => {
 								);
 							})
 						) : (
-							<div className="text-neutral-500 text-sm">{t("evaluation.noDis")}</div>
+							<div className="text-secondary-500 text-sm">{t("evaluation.noDis")}</div>
 						)}
 					</div>
 
 					{allowed && (
-						<div className="w-full flex flex-row mt-2 border rounded border-neutral-600">
+						<div className="w-full flex flex-row mt-2 border rounded border-secondary-600">
 							<div className="w-4/5 relative ">
 								<Input
 									className="  w-full  text-sm pr-12"
@@ -249,7 +249,7 @@ export const ProductEvaluation = ({ id, allowed }) => {
 								<Button
 									type="button"
 									onClick={handleAddDis}
-									className="w-full bg-neutral-600 border-2 border-neutral-600  text-red-50 h-full text-xs p-1 uppercase"
+									className="w-full bg-secondary-600 border-2 border-secondary-600  text-red-50 h-full text-xs p-1 uppercase"
 								>
 									{t("evaluation.addButton")}
 								</Button>

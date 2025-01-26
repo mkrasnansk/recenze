@@ -56,7 +56,7 @@ const FormEditProfil = ({ user }) => {
 	return (
 		<form onSubmit={handleSubmit} className="max-w-md mx-auto p-6 bg-white rounded-lg shadow-md">
 			<div className="mb-4">
-				<label htmlFor="firstName" className="block text-neutral-700 font-bold mb-2">
+				<label htmlFor="firstName" className="block text-secondary-700 font-bold mb-2">
 					{t("form.firstName")}
 				</label>
 				<input
@@ -65,11 +65,11 @@ const FormEditProfil = ({ user }) => {
 					name="firstName"
 					value={formData.firstName}
 					onChange={handleChange}
-					className="w-full px-3 py-2 border border-neutral-300 rounded-md   "
+					className="w-full px-3 py-2 border border-secondary-300 rounded-md   "
 				/>
 			</div>
 			<div className="mb-4">
-				<label htmlFor="lastName" className="block text-neutral-700 font-bold mb-2">
+				<label htmlFor="lastName" className="block text-secondary-700 font-bold mb-2">
 					{t("form.lastName")}
 				</label>
 				<input
@@ -78,11 +78,11 @@ const FormEditProfil = ({ user }) => {
 					name="lastName"
 					value={formData.lastName}
 					onChange={handleChange}
-					className="w-full px-3 py-2 border border-neutral-300 rounded-md   "
+					className="w-full px-3 py-2 border border-secondary-300 rounded-md   "
 				/>
 			</div>
 			<div className="mb-4">
-				<label htmlFor="alias" className="block text-neutral-700 font-bold mb-2">
+				<label htmlFor="alias" className="block text-secondary-700 font-bold mb-2">
 					{t("form.alias")}
 				</label>
 				<input
@@ -91,11 +91,11 @@ const FormEditProfil = ({ user }) => {
 					name="alias"
 					value={formData.alias}
 					onChange={handleChange}
-					className="w-full px-3 py-2 border border-neutral-300 rounded-md   "
+					className="w-full px-3 py-2 border border-secondary-300 rounded-md   "
 				/>
 			</div>
 			<div className="mb-4">
-				<label htmlFor="bio" className="block text-neutral-700 font-bold mb-2">
+				<label htmlFor="bio" className="block text-secondary-700 font-bold mb-2">
 					{t("form.bio")}
 				</label>
 				<textarea
@@ -103,12 +103,12 @@ const FormEditProfil = ({ user }) => {
 					name="bio"
 					value={formData.bio}
 					onChange={handleChange}
-					className="w-full px-3 py-2 border border-neutral-300 rounded-md   "
+					className="w-full px-3 py-2 border border-secondary-300 rounded-md   "
 				/>
 			</div>
 			<button
 				type="submit"
-				className="w-full bg-amber-500 text-white font-bold py-2 px-4 rounded-md hover:bg-amber-600   "
+				className="w-full bg-primary-500 text-white font-bold py-2 px-4 rounded-md hover:bg-primary-600   "
 			>
 				{t("form.saveChanges")}
 			</button>

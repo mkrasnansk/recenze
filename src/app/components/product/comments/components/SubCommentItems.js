@@ -39,16 +39,16 @@ export const SubCommentItems = ({ subComments, mutate }) => {
 					<div key={sub.commentId} className="relative">
 						{index === 0 && (
 							<div className="absolute -left-[50px] -top-1">
-								<div className="h-[20px] w-[35px] border border-r-0 border-t-0 border-amber-600 bg-neutral-200" />
+								<div className="h-[20px] w-[35px] border border-r-0 border-t-0 border-primary-600 bg-secondary-200" />
 							</div>
 						)}
-						<div className={cn("flex flex-col", "  border-l pl-4 -ml-4 border-amber-600")}>
+						<div className={cn("flex flex-col", "  border-l pl-4 -ml-4 border-primary-600")}>
 							<div className="flex flex-col md:flex-row gap-1 items-center">
-								<div className="size-4 bg-amber-600 rounded-full"></div>
-								<div className="text-amber-600">{sub.alias}</div>
-								<div className="hidden md:block text-xs/3 text-neutral-500 ">{dayjs(sub.created_at).format("DD. MM. YYYY HH:mm")}</div>
+								<div className="size-4 bg-primary-600 rounded-full"></div>
+								<div className="text-primary-600">{sub.alias}</div>
+								<div className="hidden md:block text-xs/3 text-secondary-500 ">{dayjs(sub.created_at).format("DD. MM. YYYY HH:mm")}</div>
 								{sub.userId === session?.id && (
-									<div className="bg-neutral-300/50 p-1">
+									<div className="bg-secondary-300/50 p-1">
 										<ButtonIcon
 											icon="TrashIcon"
 											type="button"
@@ -59,8 +59,8 @@ export const SubCommentItems = ({ subComments, mutate }) => {
 								)}
 							</div>
 							<div className="flex gap-1  mb-2">
-								<div className="size-2 border-b mt-1.5 border-neutral-400  "></div>
-								<div className="text-balance text-neutral-700 italic font-light max-w-[500px] ml-2">{sub.message}</div>
+								<div className="size-2 border-b mt-1.5 border-secondary-400  "></div>
+								<div className="text-balance text-secondary-700 italic font-light max-w-[500px] ml-2">{sub.message}</div>
 							</div>
 						</div>
 					</div>

@@ -10,7 +10,7 @@ export const ClearIndicator = (props) => {
 	} = props;
 	return (
 		<div {...restInnerProps} ref={ref} style={getStyles("clearIndicator", props)}>
-			<XMarkIcon className={cn("size-5 me-1 text-amber-900")} />
+			<XMarkIcon className={cn("size-5 me-1 text-primary-900")} />
 		</div>
 	);
 };

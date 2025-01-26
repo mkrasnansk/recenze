@@ -28,7 +28,7 @@ export const ButtonIcon = ({
 			value="button"
 			onClick={press}
 			disabled={disabled}
-			className={cn("flex items-center gap-2 outline-none disabled:cursor-not-allowed text-neutral-500", className)}
+			className={cn("flex items-center gap-2 outline-none disabled:cursor-not-allowed text-secondary-500", className)}
 		>
 			{!rightSide && !!icon && <TheIcon className={cn("w-5 h-5", iconColor, iconClass)} aria-hidden="true" />}
 			{name && <span>{name}</span>}

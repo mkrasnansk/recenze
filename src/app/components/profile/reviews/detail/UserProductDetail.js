@@ -24,7 +24,7 @@ export const UserProductDetail = ({ data }) => {
 							</div>
 						</div>
 					</div>
-					<div className="border-r border-neutral-400 hidden lg:block"></div>
+					<div className="border-r border-secondary-400 hidden lg:block"></div>
 					<div className="relative wfull md:w-1/2 ">
 						<MainProductInfo data={data} />
 					</div>

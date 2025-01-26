@@ -63,16 +63,16 @@ export const PreRegistration = () => {
 		<div className=" flex flex-col lg:flex-row gap-10">
 			<div className=" lg:mt-24 min-w-1/2 max-w-1/2 lg:w-1/2 p-4 ">
 				<div className="">
-					<div className="pr-10 border-r border-amber-600  ">
-						<h1 className="text-3xl font-bold text-amber-900 mb-4">{t("preregistration.title")}</h1>
-						<p className="text-lg text-amber-800 mb-4">{t("preregistration.greeting")}</p>
-						<p className="text-gray-700 mb-4">{t("preregistration.intro")}</p>
-						<p className="text-gray-700 mb-4 ">{t("preregistration.assurance")}</p>
-						<p className="text-gray-700 mb-6">{t("preregistration.closing")}</p>
+					<div className="pr-10 border-r border-primary-600  ">
+						<h1 className="text-3xl font-bold text-primary-900 mb-4">{t("preregistration.title")}</h1>
+						<p className="text-lg text-primary-800 mb-4">{t("preregistration.greeting")}</p>
+						<p className="text-secondary-700 mb-4">{t("preregistration.intro")}</p>
+						<p className="text-secondary-700 mb-4 ">{t("preregistration.assurance")}</p>
+						<p className="text-secondary-700 mb-6">{t("preregistration.closing")}</p>
 					</div>
-					<div className="pr-10 border-r border-amber-600  ">
+					<div className="pr-10 border-r border-primary-600  ">
 						<form action={onSubmit} control={control} className="">
-							<div className="text-lg text-amber-600 ">{t(errorsCall())}</div>
+							<div className="text-lg text-primary-600 ">{t(errorsCall())}</div>
 							<div className="flex flex-col">
 								<div className="space-y-12">
 									<div className="mt-10 grid grid-cols-1  gap-y-8 ">
@@ -91,7 +91,7 @@ export const PreRegistration = () => {
 																	id="email"
 																	name="email"
 																	type="text"
-																	className=" block flex-1  rounded-md outline-none  py-1.5 pl-1   text-sm md:text-lg border border-amber-700 "
+																	className=" block flex-1  rounded-md outline-none  py-1.5 pl-1   text-sm md:text-lg border border-primary-700 "
 																	value={field.value}
 																	onChange={field.onChange}
 																	autoFocus
@@ -112,7 +112,7 @@ export const PreRegistration = () => {
 											href="/competition/preregistration/policy"
 											className=" text-base/7 font-semibold "
 										>
-											<span className="underline hover:text-amber-800">{t("form.termsTitle")}</span>{" "}
+											<span className="underline hover:text-primary-800">{t("form.termsTitle")}</span>{" "}
 											<span className="text-xs uppercase font-thin">({t("create.required")})</span>
 										</Link>
 										<div className="mt-2 space-y-6">
@@ -128,7 +128,7 @@ export const PreRegistration = () => {
 																	checked={field.value}
 																	id="policy"
 																	onChange={field.onChange}
-																	className="group block size-5 rounded bg-amber-50  text-sm md:text-lg border border-amber-700 data-[disabled]:bg-neutral-200 data-[disabled]:border-neutral-400 data-[checked]:border-amber-900  data-[checked]:bg-amber-700"
+																	className="group block size-5 rounded bg-primary-50  text-sm md:text-lg border border-primary-700 data-[disabled]:bg-secondary-200 data-[disabled]:border-secondary-400 data-[checked]:border-primary-900  data-[checked]:bg-primary-700"
 																>
 																	<svg
 																		className="stroke-white opacity-0 group-data-[checked]:opacity-100"
@@ -156,7 +156,7 @@ export const PreRegistration = () => {
 									</fieldset>
 									<button
 										aria-label="btn"
-										className="flex gap-2 px-6 rounded-md bg-amber-950  py-2.5 text-sm font-semibold text-amber-100 shadow-sm hover:text-amber-100/90 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"
+										className="flex gap-2 px-6 rounded-md bg-primary-950  py-2.5 text-sm font-semibold text-primary-100 shadow-sm hover:text-primary-100/90 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"
 										name="submit"
 										type="submit"
 										value="button"
@@ -164,7 +164,7 @@ export const PreRegistration = () => {
 									>
 										{t("form.registerButton")}
 									</button>
-									{submitLoadingSubmit && <StaticSizeSpinner size="w-4 h-4 border-2 " className="text-amber-950" />}
+									{submitLoadingSubmit && <StaticSizeSpinner size="w-4 h-4 border-2 " className="text-primary-950" />}
 								</div>
 							</div>
 						</form>
@@ -175,7 +175,7 @@ export const PreRegistration = () => {
 				<img
 					alt="Ukážka pripravovaných súťaží"
 					src="https://media.istockphoto.com/id/1392411734/photo/wooden-block-cubes-with-arrows.jpg?s=612x612&w=0&k=20&c=ZaY924tmP1jIz6ykkoDKJdrCivzoBILDVySAw9F7EGE="
-					className="filter invert  rounded-2xl inset-0 w-full bg-gray-50 object-cover"
+					className="filter invert  rounded-2xl inset-0 w-full bg-secondary-50 object-cover"
 				/>
 			</div>
 		</div>

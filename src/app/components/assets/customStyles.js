@@ -19,15 +19,14 @@ export const customSelectStyles = {
 		// should be option, not control
 		...styles,
 		backgroundColor: "transparent",
-		borderColor: "#b45309",
 		outline: isFocused || isSelected ? "none" : "none",
 		color: styles.color,
-		"&:hover": {
-			borderColor: "#b45309",
-		},
+		// "&:hover": {
+		// 	borderColor: "#b45309",
+		// },
 		boxShadow: "none",
 		"&:focus-within": {
-			borderColor: "#b45309",
+			borderColor: "#ccc",
 		},
 	}),
 };

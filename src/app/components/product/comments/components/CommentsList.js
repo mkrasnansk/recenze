@@ -8,17 +8,17 @@ const Sceleton = () => {
 	return (
 		<div className="flex gap-2 items-center">
 			<div className="h-20">
-				<div className=" bg-neutral-500 p-2 rounded-full w-fit">
-					<div className="uppercase text-neutral-50 size-7 "></div>
+				<div className=" bg-secondary-500 p-2 rounded-full w-fit">
+					<div className="uppercase text-secondary-50 size-7 "></div>
 				</div>
 			</div>
 			<div className="flex flex-col gap-1 ">
 				<div className="flex gap-1 items-center">
-					<div className="bg-neutral-400 w-[100px] h-5"></div>
-					<div className="text-xs/3 bg-neutral-400 w-[50px] h-4"></div>
+					<div className="bg-secondary-400 w-[100px] h-5"></div>
+					<div className="text-xs/3 bg-secondary-400 w-[50px] h-4"></div>
 				</div>
-				<div className="text-balance bg-neutral-600 w-[500px] h-4"></div>
-				<div className="text-balance bg-neutral-600 w-[300px] h-4"></div>
+				<div className="text-balance bg-secondary-600 w-[500px] h-4"></div>
+				<div className="text-balance bg-secondary-600 w-[300px] h-4"></div>
 			</div>
 		</div>
 	);
@@ -49,7 +49,7 @@ export const CommentsList = ({ data, loading, parent, setParent, mutate, allowed
 						return (
 							<div
 								key={index}
-								className="animate-pulse odd:border-b odd:border-amber-500/30 even:border-b even:border-neutral-100 px-3 py-2 rounded "
+								className="animate-pulse odd:border-b odd:border-primary-500/30 even:border-b even:border-secondary-100 px-3 py-2 rounded "
 							>
 								<Sceleton />
 							</div>
@@ -67,7 +67,7 @@ export const CommentsList = ({ data, loading, parent, setParent, mutate, allowed
 					return (
 						<div
 							key={index}
-							className="odd:border-b odd:border-neutral-500/30 even:border-b even:border-neutral-300 px-3 py-2 rounded "
+							className="odd:border-b odd:border-secondary-500/30 even:border-b even:border-secondary-300 px-3 py-2 rounded "
 						>
 							<CommentItem
 								allowed={allowed}

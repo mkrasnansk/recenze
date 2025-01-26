@@ -43,14 +43,14 @@ export const EmailAdmin = () => {
 			<div className="mb-10">
 				<SelectTemplates setTemplate={setTemplate} />
 			</div>
-			{!!template && <div className="p-10 border-2 border-amber-700 border-dotted">{render()}</div>}
+			{!!template && <div className="p-10 border-2 border-primary-700 border-dotted">{render()}</div>}
 			{!!template && (
 				<Input
 					type="text"
 					placeholder="Subject"
 					value={subject}
 					onChange={(e) => setSubject(e.target.value)}
-					className="w-96 p-2 rounded-sm border border-amber-700"
+					className="w-96 p-2 rounded-sm border border-primary-700"
 				/>
 			)}
 			{!!template && (
@@ -59,11 +59,11 @@ export const EmailAdmin = () => {
 					placeholder="Recipient"
 					value={recipient}
 					onChange={(e) => setrecipient(e.target.value)}
-					className="w-96 p-2 rounded-sm border border-amber-700"
+					className="w-96 p-2 rounded-sm border border-primary-700"
 				/>
 			)}
 			<div>
-				<Button type="button" onClick={handleSend} className="bg-amber-800 text-neutral-200 px-4 py-2 rounded ">
+				<Button type="button" onClick={handleSend} className="bg-primary-800 text-secondary-200 px-4 py-2 rounded ">
 					Send to admin
 				</Button>
 			</div>

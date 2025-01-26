@@ -48,7 +48,7 @@ export const ModalImageView = ({ src, index, size = 300, allImages }) => {
 				<ImageWrapper
 					src={srcState}
 					alt={"modalImage"}
-					className={cn("rounded-md border border-neutral-300 w-full aspect-square max-h-[500px]")}
+					className={cn("rounded-md border border-secondary-300 w-full aspect-square max-h-[500px]")}
 				/>
 			</motion.div>
 		);
@@ -56,7 +56,7 @@ export const ModalImageView = ({ src, index, size = 300, allImages }) => {
 			<ImageWrapper
 				src={srcState}
 				alt={"modalImage"}
-				className={cn(" rounded-md  border border-neutral-300 w-full aspect-square  max-h-[500px]")}
+				className={cn(" rounded-md  border border-secondary-300 w-full aspect-square  max-h-[500px]")}
 			/>
 		);
 	}, [srcState]);

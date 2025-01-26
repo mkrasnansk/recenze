@@ -30,16 +30,16 @@ export const ListProductImagesMobile = ({ images, size = 100 }) => {
 				return (
 					<div
 						key={index}
-						className=" grid grid-cols-1 rounded-4xl ring-1 ring-neutral-300/20 max-lg:mx-auto max-lg:w-full max-lg:max-w-md"
+						className=" grid grid-cols-1 rounded-4xl ring-1 ring-secondary-300/20 max-lg:mx-auto max-lg:w-full max-lg:max-w-md"
 					>
-						<div className="grid grid-cols-1 rounded-4xl p-1 bg-white/10 shadow-md shadow-neutral-300/20">
+						<div className="grid grid-cols-1 rounded-4xl p-1 bg-white/10 shadow-md shadow-secondary-300/20">
 							<div className=" cursor-pointer" onClick={() => handleOpenImageModal(img, index)}>
 								<ImageWrapper
 									src={img}
 									alt={`image${index}`}
 									h={size}
 									w={size}
-									className=" rounded-md  filter saturate-50  hover:saturate-100 hover:shadow-xl hover:scale-105 transition delay-100 ease-out border border-neutral-300/20 shadow  md:min-w-[100px]"
+									className=" rounded-md  filter saturate-50  hover:saturate-100 hover:shadow-xl hover:scale-105 transition delay-100 ease-out border border-secondary-300/20 shadow  md:min-w-[100px]"
 								/>
 							</div>
 						</div>
