@@ -2,7 +2,7 @@
 
 import { cn } from "@/lib/utils";
 import { Listbox, ListboxButton, ListboxOptions } from "@headlessui/react";
-import { Cog6ToothIcon } from "@heroicons/react/24/outline";
+import { Bars2Icon } from "@heroicons/react/24/outline";
 import { useState } from "react";
 import { RoutesList } from "./RouteList";
 
@@ -26,7 +26,8 @@ export const SelectDropDownSettingsMobile = ({ authenticated }) => {
 		<Listbox value={selected} onChange={setSelected}>
 			<div className="relative ">
 				<ListboxButton className="cursor-pointer grid w-full  grid-cols-1 rounded-md  py-1.5 pl-3 pr-2 text-left text-secondary-900  ">
-					<Cog6ToothIcon className={cn("h-5 w-5 ", authenticated ? "text-brand-500" : "text-red-700")} />
+				{/* <Bars2Icon className="size-7 text-secondary-100" /> */}
+				<Bars2Icon className={cn("h-5 w-5 ", authenticated ? "text-brand-500" : "text-red-700")} />
 				</ListboxButton>
 
 				<ListboxOptions

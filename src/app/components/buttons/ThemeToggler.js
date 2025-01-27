@@ -28,7 +28,7 @@ const ThemeToggler = () => {
 				<span
 					className={cn(
 						mounted ? "translate-x-4" : "translate-x-0 ",
-						"pointer-events-none relative inline-block  h-4 w-4 transform rounded-full bg-secondary-900 shadow ring-0 transition duration-200 ease-in-out"
+						"pointer-events-none relative inline-block  h-4 w-4 transform rounded-full bg-secondary-50 shadow border border-yellow-400 dark:border-transparent  ring-0 transition duration-200 ease-in-out"
 					)}
 				>
 					<span
@@ -38,7 +38,7 @@ const ThemeToggler = () => {
 						)}
 					>
 						<span>
-							<MoonIcon className="size-4 cursor-pointer text-secondary-50 " />
+							<MoonIcon className="size-4 cursor-pointer text-white" />
 						</span>
 					</span>
 					<span
@@ -48,7 +48,7 @@ const ThemeToggler = () => {
 						)}
 						aria-hidden="true"
 					>
-						<SunIcon className="size-4 cursor-pointer text-secondary-50" />
+						<SunIcon className="size-4 cursor-pointer text-yellow-400" />
 					</span>
 				</span>
 			</Switch>

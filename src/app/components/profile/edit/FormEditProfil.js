@@ -54,7 +54,7 @@ const FormEditProfil = ({ user }) => {
 	};
 
 	return (
-		<form onSubmit={handleSubmit} className="max-w-md mx-auto p-6 bg-white rounded-lg shadow-md">
+		<form onSubmit={handleSubmit} className="max-w-md mx-auto p-6 bg-secondary-100 rounded-lg shadow-md">
 			<div className="mb-4">
 				<label htmlFor="firstName" className="block text-secondary-700 font-bold mb-2">
 					{t("form.firstName")}

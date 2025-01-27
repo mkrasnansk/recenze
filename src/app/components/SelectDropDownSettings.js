@@ -3,14 +3,14 @@
 import { cn } from "@/lib/utils";
 import { toggleVisibleEventSpiner } from "@/store/features/eventSpiner/spinerSlice";
 import { Listbox, ListboxButton, ListboxOptions } from "@headlessui/react";
-import { Bars2Icon, Bars3Icon, Bars4Icon, EllipsisVerticalIcon, UserIcon } from "@heroicons/react/24/outline";
+import { Bars2Icon } from "@heroicons/react/24/outline";
+import { AnimatePresence, motion } from "framer-motion";
 import { signOut } from "next-auth/react";
 import { useRouter } from "next/navigation";
 import { useState } from "react";
 import { useDispatch } from "react-redux";
 import { PlusGridItem } from "./layout/PlusGrid";
 import { RoutesList } from "./RouteList";
-import { AnimatePresence, motion } from "framer-motion";
 
 const routes = [
 	{ id: 0, code: "mainPage", href: "/" },
@@ -65,7 +65,7 @@ export const SelectDropDownSettings = ({ authenticated }) => {
 										transition={{ duration: 0.3 }}
 										className="absolute"
 									>
-										<Bars2Icon className="size-7 text-brand-700" />
+										<Bars2Icon className="size-7 text-secondary-100" />
 									</motion.div>
 								) : (
 									<motion.div
@@ -76,7 +76,7 @@ export const SelectDropDownSettings = ({ authenticated }) => {
 										transition={{ duration: 0.3 }}
 										className="absolute"
 									>
-										<Bars2Icon className="size-7 text-brand-600" />
+										<Bars2Icon className="size-7 text-secondary-200" />
 									</motion.div>
 								)}
 							</AnimatePresence>
@@ -86,7 +86,7 @@ export const SelectDropDownSettings = ({ authenticated }) => {
 						anchor="bottom end"
 						transition
 						className={cn(
-							"w-[var(--button-width)] rounded-xl border border-white/5 bg-primary-900/80 p-1 [--anchor-gap:var(--spacing-1)] focus:outline-none",
+							"w-[var(--button-width)] rounded-xl border border-white/5 bg-primary-900 p-1 [--anchor-gap:var(--spacing-1)] focus:outline-none",
 							"transition duration-100 ease-in data-[leave]:data-[closed]:opacity-0",
 							"w-[200px] mt-2 z-40"
 						)}

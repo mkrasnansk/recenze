@@ -15,6 +15,7 @@ import { ValidateTextInput } from "../ValidateTextInput";
 import { validationPreRegistration } from "./assets/validations";
 import Link from "next/link";
 import { toggleVisibleEventSpiner } from "@/store/features/eventSpiner/spinerSlice";
+import Image from "next/image";
 
 export const PreRegistration = () => {
 	const t = useI18n();
@@ -171,11 +172,13 @@ export const PreRegistration = () => {
 					</div>
 				</div>
 			</div>
-			<div className="mt-20 max-w-1/2 w-1/2 sepia hidden lg:block">
-				<img
+			<div className="mt-20 max-w-1/2 w-1/2  hidden lg:block    	  ">
+				<Image
 					alt="Ukážka pripravovaných súťaží"
 					src="https://media.istockphoto.com/id/1392411734/photo/wooden-block-cubes-with-arrows.jpg?s=612x612&w=0&k=20&c=ZaY924tmP1jIz6ykkoDKJdrCivzoBILDVySAw9F7EGE="
-					className="filter invert  rounded-2xl inset-0 w-full bg-secondary-50 object-cover"
+					width={612}
+					height={612}
+					className="  rounded-2xl inset-0 w-full bg-secondary-50 object-cover blur-xs grayscale "
 				/>
 			</div>
 		</div>

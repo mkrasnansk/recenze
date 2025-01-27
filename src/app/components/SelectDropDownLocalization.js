@@ -1,13 +1,11 @@
 "use client";
 
-import { useState } from "react";
-import { Label, Listbox, ListboxButton, ListboxOption, ListboxOptions } from "@headlessui/react";
-import { ChevronUpDownIcon } from "@heroicons/react/16/solid";
-import { CheckIcon } from "@heroicons/react/20/solid";
-import { FlagIcon } from "react-flag-kit";
-import { ChevronDownIcon } from "@heroicons/react/24/outline";
-import { useChangeLocale, useCurrentLocale, useI18n } from "@/locales/client";
 import { cn } from "@/lib/utils";
+import { useChangeLocale, useCurrentLocale, useI18n } from "@/locales/client";
+import { Listbox, ListboxButton, ListboxOption, ListboxOptions } from "@headlessui/react";
+import { ChevronDownIcon } from "@heroicons/react/24/outline";
+import { useState } from "react";
+import { FlagIcon } from "react-flag-kit";
 
 const localizations = [
 	{ id: 1, name: "Slovak", code: "sk" },
@@ -50,9 +48,9 @@ export const SelectDropDownLocalization = ({ mobile }) => {
 					anchor="bottom"
 					transition
 					className={cn(
-						"w-[var(--button-width)] rounded border border-white/5 bg-primary-900/80 p-1 [--anchor-gap:var(--spacing-1)] focus:outline-none",
+						"rounded border border-white/5 w-fit bg-primary-900 p-1 [--anchor-gap:var(--spacing-1)] focus:outline-none",
 						"transition duration-100 ease-in data-[leave]:data-[closed]:opacity-0 z-40",
-						!!mobile ? "bg-primary-900/80 text-secondary-100" : ""
+						!!mobile ? "bg-primary-800 text-secondary-100" : ""
 					)}
 				>
 					{localizations.map((loc) => (
@@ -65,7 +63,7 @@ export const SelectDropDownLocalization = ({ mobile }) => {
 							)}
 							onClick={() => changeLocale(loc.code)}
 						>
-							<div className="flex items-center text-green-300 text-xs group-[&:not([data-selected])]:text-secondary-100">
+							<div className="flex items-center text-brand-500 text-xs group-[&:not([data-selected])]:text-secondary-100">
 								<FlagIcon code={loc.code === "us" ? "GB" : loc.code.toUpperCase()} size={16} />
 								<div className="ml-3   font-normal group-data-[selected]:font-semibold">{t(`${loc.code}`)}</div>
 							</div>
