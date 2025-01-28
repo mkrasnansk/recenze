@@ -16,7 +16,7 @@ import { useI18n } from "@/locales/client";
 import { toggleVisibleEventSpiner } from "@/store/features/eventSpiner/spinerSlice";
 import { handleOpenModal } from "@/store/features/modal/modalSlice";
 import { handleOpenNotification, handleTemplateNotification } from "@/store/features/notification/notificationSlice";
-import { Checkbox, Field, Label } from "@headlessui/react";
+import { Button, Checkbox, Field, Label } from "@headlessui/react";
 import { PaperAirplaneIcon } from "@heroicons/react/24/outline";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { useRouter } from "next/navigation";
@@ -119,13 +119,6 @@ export const EditProductReview = ({ data, mutate }) => {
 		message: "",
 	});
 
-	const onSubmit = (data) => {
-		return new Promise((resolve) => {
-			resolve();
-			formAction(data);
-			setSubmitLoadingSubmit(false);
-		});
-	};
 	const errorsCall = useCallback(() => {
 		if (state.message === "save") {
 			dispatch(handleOpenModal(false));
@@ -134,7 +127,6 @@ export const EditProductReview = ({ data, mutate }) => {
 			mutate();
 			handleCloseEdit();
 		}
-
 		return state.message;
 	}, [state?.message]);
 
@@ -193,6 +185,14 @@ export const EditProductReview = ({ data, mutate }) => {
 	const handleCloseEdit = () => {
 		dispatch(toggleVisibleEventSpiner(true));
 		router.push("/profile/reviews");
+	};
+
+	const onSubmit = (data) => {
+		return new Promise((resolve) => {
+			resolve();
+			formAction(data);
+			setSubmitLoadingSubmit(false);
+		});
 	};
 
 	return (
@@ -560,7 +560,7 @@ export const EditProductReview = ({ data, mutate }) => {
 							>
 								{t("cancel")}
 							</button>
-							<button
+							<Button
 								aria-label="btn"
 								className="flex gap-2 ps-6 rounded-md bg-primary-950 px-3.5 py-2.5 text-sm font-semibold text-primary-100 shadow-sm hover:text-primary-100/90 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"
 								name="submit"
@@ -574,7 +574,7 @@ export const EditProductReview = ({ data, mutate }) => {
 								) : (
 									<PaperAirplaneIcon className="size-4 text-primary-50" />
 								)}
-							</button>
+							</Button>
 						</div>
 					</div>
 				</form>

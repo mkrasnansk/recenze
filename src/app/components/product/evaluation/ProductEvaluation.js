@@ -45,6 +45,7 @@ export const ProductEvaluation = ({ id, allowed }) => {
 	});
 
 	useEffect(() => {
+		mutate();
 		setPros(!!data?.pros ? data?.pros : []);
 		setDis(!!data?.dis ? data?.dis : []);
 
@@ -67,6 +68,8 @@ export const ProductEvaluation = ({ id, allowed }) => {
 	};
 
 	const handleAddPros = () => {
+		if (!prosState) return;
+
 		addVoteTitle({ productId: id, title: prosState, vote_type: 1 }).then((res) => {
 			resUnauthorized(res);
 			mutate();
@@ -74,6 +77,7 @@ export const ProductEvaluation = ({ id, allowed }) => {
 		});
 	};
 	const handleAddDis = () => {
+		if (!disState) return;
 		addVoteTitle({ productId: id, title: disState, vote_type: 0 }).then((res) => {
 			resUnauthorized(res);
 			mutate();

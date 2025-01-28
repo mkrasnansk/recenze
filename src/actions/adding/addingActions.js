@@ -32,15 +32,6 @@ const reCallback = async (f, s) => {
 	const p = s.safeParse({ ...mutateData });
 
 	if (p.success) {
-		// const bodyData = {
-		// 	title: data.productTitle,
-		// 	subtitle: data.subtitle,
-		// 	imagesrc: data.base64,
-		// 	companie: data.companie,
-		// 	url: data.urlLink,
-		// 	categoy: data.category,
-		// };
-
 		try {
 			const res = await addProduct(mutateData);
 			return res;
