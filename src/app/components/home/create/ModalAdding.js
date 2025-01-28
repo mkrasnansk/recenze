@@ -543,7 +543,10 @@ export const ModalAdding = () => {
 																		/>
 																	</svg>
 																</Checkbox>
-																<Label htmlFor="policy" className="text-sm font-medium ">
+																<Label
+																	className="text-sm font-medium hover:text-brand-500 cursor-pointer"
+																	onClick={() => router.push("/policy")}
+																>
 																	{t("create.policy")}
 																</Label>
 															</div>

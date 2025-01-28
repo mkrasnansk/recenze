@@ -19,7 +19,7 @@ import { Button, Input } from "@headlessui/react";
 import { useSession } from "next-auth/react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
-import { useEffect } from "react";
+import { useEffect, useState } from "react";
 import { useDispatch, useSelector } from "react-redux";
 
 export const Hero = () => {
@@ -29,8 +29,10 @@ export const Hero = () => {
 	const dispatch = useDispatch();
 	const searchingValue = useSelector((state) => state.searching.searchingValue);
 	const category = useSelector((state) => state.category.active);
+	const [searchInputState, setSearchInputState] = useState("");
 
 	const handleSearch = (e) => {
+		setSearchInputState(e.target.value);
 		dispatch(handleChangeSearchingValue(e.target.value));
 		dispatch(handleSetIsSearching(true));
 	};
@@ -38,6 +40,7 @@ export const Hero = () => {
 	const getProducts = () => {
 		searchReviews(searchingValue, category).then((res) => {
 			dispatch(handleSetDataReviews(res));
+			setSearchInputState("");
 		});
 	};
 
@@ -142,7 +145,7 @@ export const Hero = () => {
 											className="text-sm md:text-2xl caret-black  border border-brand-950 w-full bg-transparent  text-slate-700   rounded-md pr-3 pl-12 py-2 transition duration-300 ease focus:outline-none focus:border-primary-800 hover:border-primary-900 shadow-sm focus:shadow"
 											id="search"
 											name="search"
-											value={searchingValue}
+											value={searchInputState}
 											onChange={(e) => handleSearch(e)}
 											required
 											autoFocus
