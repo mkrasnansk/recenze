@@ -11,8 +11,6 @@ export async function POST(request) {
 	const password = process.env.NODE_EMAIL_PASSWORD;
 	const myEmail = process.env.NODE_PERSONAL_EMAIL;
 
-	console.log(username, password);
-
 	try {
 		const transporter = nodemailer.createTransport({
 			host: "smtp.recenze.sk",
@@ -47,12 +45,10 @@ export async function POST(request) {
         		</html>`,
 		});
 
-		console.log(mail, "mail-----------------nodemailer");
 
 		return Response.json({ message: "Success: email was sent" });
 
 	} catch (error) {
-		console.log(error, "error-----------------catch");
 		return Response.json({ error }, { status: 500 });
 	}
 }

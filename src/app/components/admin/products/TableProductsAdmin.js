@@ -9,12 +9,10 @@ import { TextTruncate } from "../../TextTruncate";
 import { useRouter } from "next/navigation";
 
 export const TableProductsAdmin = ({ data }) => {
-	console.log(data);
 	const dispatch = useDispatch();
 	const router = useRouter();
 	const handleDelete = async (id) => {
 		const res = await deleteProductById(id);
-		console.log(res);
 	};
 	const handleEdit = async (row) => {
 		router.push(`/profile/reviews/edit/${row.id}`);

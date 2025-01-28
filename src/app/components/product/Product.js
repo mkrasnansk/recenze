@@ -11,7 +11,10 @@ import { ListProductImagesMobile } from "./ListProductImagesMobile";
 import { MainProductInfo } from "./mainInfo/MainProductInfo";
 
 export const Product = ({ data }) => {
-	const [imageArray, setImageArray] = useState([...data.images.list.filter((e) => !!e), ...data.images.cover]);
+	const [imageArray, setImageArray] = useState([
+		...data.images.list.filter((e) => !!e),
+		!!data.images?.cover ? data.images.cover : null,
+	]);
 
 	return (
 		<Container className="relative md:mt-8">
@@ -19,11 +22,11 @@ export const Product = ({ data }) => {
 				<ProductTitle data={data} />
 				<div className="flex flex-col lg:flex-row gap-4">
 					<div className="flex flex-col lg:flex-row  gap-2 md:gap-5 ">
-						<ListProductImagesDesktop size={60} images={data.images.list} />
+						<ListProductImagesDesktop size={60} images={imageArray} />
 						<div className="relative">
-							<Cover cover={data.images.cover} data={data} rating />
+							<Cover cover={data.images?.cover} data={data} rating />
 							<div className="absolute bottom-0 flex lg:hidden justify-center">
-								<ListProductImagesMobile size={60} images={data.images.list} />
+								<ListProductImagesMobile size={60} images={imageArray} />
 							</div>
 						</div>
 					</div>

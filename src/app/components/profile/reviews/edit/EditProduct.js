@@ -13,7 +13,6 @@ export const EditProduct = ({ id }) => {
 	});
 
 	if (isLoading) return <Loading />;
-	console.log(data, "data from edit product");
 
 	return <EditProductReview data={data} mutate={mutate} />;
 };

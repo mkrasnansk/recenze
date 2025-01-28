@@ -29,7 +29,6 @@ export const SearchingSection = () => {
 	});
 
 	function scrollTo(index) {
-		console.log(index, "index");
 
 		let gap = 32;
 		let width = scrollRef.current.children[0].offsetWidth;

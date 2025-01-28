@@ -12,8 +12,6 @@ import Image from "next/image";
 import { handleOpenModal } from "@/store/features/modal/modalSlice";
 
 export const FormEditUserAdmin = ({ user }) => {
-	console.log(user, "user from form edit user admin");
-
 	const t = useI18n();
 	const dispatch = useDispatch();
 	const [formData, setFormData] = useState({

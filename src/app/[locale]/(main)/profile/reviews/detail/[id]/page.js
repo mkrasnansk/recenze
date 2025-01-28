@@ -5,10 +5,6 @@ import { UserProductDetail } from "@/app/components/profile/reviews/detail/UserP
 import { Suspense } from "react";
 
 const page = async ({ params }) => {
-	const session = await getSession();
-
-	console.log(session, "session");
-
 	const productData = await getProductDetail(params.id);
 
 	return <Suspense fallback={<Loading />}>{productData && <UserProductDetail data={productData} />}</Suspense>;

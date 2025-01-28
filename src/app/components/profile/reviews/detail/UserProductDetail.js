@@ -8,7 +8,10 @@ import { MainProductInfo } from "@/app/components/product/mainInfo/MainProductIn
 import React, { useState } from "react";
 
 export const UserProductDetail = ({ data }) => {
-	const [imageArray, setImageArray] = useState([...data.images.list.filter((e) => !!e), ...data.images.cover]);
+	const [imageArray, setImageArray] = useState([
+		...data.images.list.filter((e) => !!e),
+		!!data.images?.cover ? data.images.cover : null,
+	]);
 
 	return (
 		<Container className="relative md:mt-8">
@@ -18,7 +21,7 @@ export const UserProductDetail = ({ data }) => {
 					<div className="flex flex-col lg:flex-row  gap-2 md:gap-5 ">
 						<ListProductImagesDesktop size={60} images={imageArray} />
 						<div className="relative">
-							<Cover cover={data.images.cover} data={data} rating />
+							<Cover cover={data.images?.cover} data={data} rating />
 							<div className="absolute bottom-0 flex lg:hidden justify-center">
 								<ListProductImagesMobile size={60} images={imageArray} />
 							</div>

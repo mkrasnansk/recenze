@@ -25,7 +25,6 @@ export const EmailAdmin = () => {
 	}, [template]);
 
 	const handleSend = async () => {
-		// const templateHtml = ReactDOMServer.renderToStaticMarkup(<EmailTemplate firstName="Michal" />);
 
 		const res = await fetch("/api/send", {
 			method: "POST",
@@ -35,7 +34,6 @@ export const EmailAdmin = () => {
 				template: template?.template,
 			}),
 		});
-		console.log(res, "res----------------");
 	};
 
 	return (

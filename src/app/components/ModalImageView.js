@@ -8,7 +8,6 @@ export const ModalImageView = ({ src, index, size = 300, allImages }) => {
 	const [indexState, setIndexState] = useState(index);
 	const [srcState, setSrcState] = useState(allImages[index]);
 	const [clearImagesState, setClearImagesState] = useState(allImages.filter((e) => !!e));
-	console.log(clearImagesState.length);
 	const handleChangeSrc = (type) => {
 		if (type === "plus") {
 			if (indexState + 1 === clearImagesState.length) {
@@ -52,13 +51,7 @@ export const ModalImageView = ({ src, index, size = 300, allImages }) => {
 				/>
 			</motion.div>
 		);
-		return (
-			<ImageWrapper
-				src={srcState}
-				alt={"modalImage"}
-				className={cn(" rounded-md  border border-secondary-300 w-full aspect-square  max-h-[500px]")}
-			/>
-		);
+
 	}, [srcState]);
 
 	return (

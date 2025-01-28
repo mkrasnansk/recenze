@@ -11,8 +11,8 @@ export const TableUsersAdmin = ({ data }) => {
 	const dispatch = useDispatch();
 	const handleDelete = async (id) => {
 		const res = await deleteUserById(id);
-		console.log(res);
 	};
+	
 	const handleEdit = async (row) => {
 		dispatch(
 			handleTemplateModal(() => (
@@ -84,7 +84,7 @@ export const TableUsersAdmin = ({ data }) => {
 												{dayjs(item.updated_at).format("DD. MM. YYYY HH:MM:ss")}
 											</td>
 											<td className="relative whitespace-nowrap py-4 pl-3 pr-4 text-right text-sm font-medium sm:pr-6">
-												<td className="relative whitespace-nowrap py-4 pl-3 pr-4 text-right text-sm font-medium sm:pr-6">
+												<div className="relative whitespace-nowrap py-4 pl-3 pr-4 text-right text-sm font-medium sm:pr-6">
 													<div className="flex justify-end space-x-3">
 														<div className="text-primary-600 hover:text-primary-900">
 															<PencilIcon className="h-5 w-5" aria-hidden="true" onClick={() => handleEdit(item)} />
@@ -93,7 +93,7 @@ export const TableUsersAdmin = ({ data }) => {
 															<TrashIcon className="h-5 w-5" aria-hidden="true" onClick={() => handleDelete(item.id)} />
 														</div>
 													</div>
-												</td>
+												</div>
 											</td>
 										</tr>
 									))}

@@ -6,7 +6,6 @@ import { TextTruncate } from "../../TextTruncate";
 export default function ListHelpMessages({ data }) {
 	const handleDelete = async (id) => {
 		const res = await deleteHelpMsgById(id);
-		console.log(res);
 	};
 
 	return (
