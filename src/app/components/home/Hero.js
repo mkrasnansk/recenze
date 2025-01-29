@@ -13,6 +13,7 @@ import { handleOpenModal, handleTemplateModal } from "@/store/features/modal/mod
 import {
 	handleChangeSearchingValue,
 	handleSetIsSearching,
+	handleSetMemoSearchingValue,
 	handleSetSearchSectionTitles,
 } from "@/store/features/searching/searchingSlice";
 import { Button, Input } from "@headlessui/react";
@@ -48,6 +49,7 @@ export const Hero = () => {
 
 					dispatch(handleSetDataReviews(arrData));
 					setSearchInputState("");
+					dispatch(handleSetMemoSearchingValue(searchingValue));
 				});
 			})
 			.catch((e) => {
@@ -57,6 +59,7 @@ export const Hero = () => {
 
 	useEffect(() => {
 		if (searchingValue === "") {
+			dispatch(handleSetMemoSearchingValue(""));
 			dispatch(handleSetSearchSectionTitles("last"));
 
 			getLastFourReviews(category)

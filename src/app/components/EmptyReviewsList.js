@@ -5,13 +5,14 @@ import { AnimatePresence, motion, useMotionValueEvent, useScroll, useSpring } fr
 import { ExclamationTriangleIcon } from "@heroicons/react/24/outline";
 import { Button } from "@headlessui/react";
 import { ModalAdding } from "./home/create/ModalAdding";
-import { useDispatch } from "react-redux";
+import { useDispatch, useSelector } from "react-redux";
 import { handleOpenModal, handleTemplateModal } from "@/store/features/modal/modalSlice";
 import { signIn, useSession } from "next-auth/react";
 import { useI18n } from "@/locales/client";
 import { toggleVisibleEventSpiner } from "@/store/features/eventSpiner/spinerSlice";
 import { useRouter } from "next/navigation";
 export const EmptyReviewsList = () => {
+	const searchingMemoValue = useSelector((state) => state.searching.memoSearchingValue);
 	const t = useI18n();
 	const dispatch = useDispatch();
 	const router = useRouter();
@@ -50,7 +51,7 @@ export const EmptyReviewsList = () => {
 					key={"second"}
 					className="   p-2 "
 				>
-					<div className=" border-b border-primary-800 w-[150px] text-center mb-2"></div>
+					<h2 className=" text-brand-500 text-2xl font-thin uppercase">{searchingMemoValue}</h2>
 				</motion.div>
 				<motion.div
 					initial={{ opacity: 0 }}
@@ -62,7 +63,7 @@ export const EmptyReviewsList = () => {
 				>
 					<Button
 						type="button"
-						className="flex-none rounded-md bg-brand-500 px-3.5 py-2.5 text-sm font-semibold text-secondary-500 shadow-sm hover:text-secondary-400 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"
+						className="flex-none rounded-md bg-brand-500 px-3.5 py-2.5 text-sm font-semibold text-secondary-50 shadow-sm hover:text-secondary-400 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"
 						onClick={openAddProduct}
 					>
 						{t("create.add")}

@@ -2,17 +2,16 @@
 
 import { clsx } from "clsx";
 
+import { useI18n } from "@/locales/client";
 import { Button } from "@headlessui/react";
 import { AnimatePresence, useMotionValueEvent, useScroll } from "framer-motion";
 import { useRef, useState } from "react";
 import { useSelector } from "react-redux";
 import useMeasure from "react-use-measure";
+import { EmptyReviewsList } from "../EmptyReviewsList";
 import { Heading, Subheading } from "../Text";
 import { Container } from "../layout/Container";
 import { ReviewCard } from "./ReviewCard";
-import { ReviewSectionCTA } from "./ReviewSectionCTA";
-import { EmptyReviewsList } from "../EmptyReviewsList";
-import { useI18n } from "@/locales/client";
 
 export const SearchingSection = () => {
 	const t = useI18n();
@@ -23,6 +22,7 @@ export const SearchingSection = () => {
 
 	const reviews = useSelector((state) => state.createRecenze.searchDataReviews);
 	const titles = useSelector((state) => state.searching.searchingSectionTitles);
+	const searchingMemoValue = useSelector((state) => state.searching.memoSearchingValue);
 
 	useMotionValueEvent(scrollX, "change", (x) => {
 		setActiveIndex(Math.floor(x / scrollRef.current.children[0].clientWidth));
@@ -56,9 +56,20 @@ export const SearchingSection = () => {
 			<Container>
 				<div ref={setReferenceWindowRef}>
 					<Subheading>{t(titles.tag)}</Subheading>
-					<Heading as="h3" className="mt-2">
-						{t(titles.title)}
-					</Heading>
+					<div className="flex gap-4 items-center">
+						<Heading as="h3" className="mt-2">
+							{t(titles.title)}
+						</Heading>
+						{!!searchingMemoValue && (
+							<div className="mt-2 text-2xl font-thin uppercase  px-3  text-brand-500 flex gap-2 items-center">
+								<span class="relative flex size-3">
+									<span class="absolute inline-flex h-full border border-brand-500 w-full transition   animate-[ping_1s_ease-in-out]   rounded-full bg-brand-400 opacity-75"></span>
+									<span class="relative inline-flex size-3 rounded-full border border-brand-100 bg-brand-200"></span>
+								</span>
+								<div>{searchingMemoValue}</div>
+							</div>
+						)}
+					</div>
 				</div>
 			</Container>
 
