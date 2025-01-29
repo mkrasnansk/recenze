@@ -38,10 +38,21 @@ export const Hero = () => {
 	};
 
 	const getProducts = () => {
-		searchReviews(searchingValue, category).then((res) => {
-			dispatch(handleSetDataReviews(res));
-			setSearchInputState("");
-		});
+		searchReviews(searchingValue, category)
+			.then((res) => {
+				getLastCoverImages(res.map((e) => e.productId)).then((resImages) => {
+					const arrData = res.map((e) => {
+						const cover = resImages.find((i) => i.idProduct === e.productId);
+						return { ...e, cover: cover?.cover };
+					});
+
+					dispatch(handleSetDataReviews(arrData));
+					setSearchInputState("");
+				});
+			})
+			.catch((e) => {
+				dispatch(handleSetDataReviews([]));
+			});
 	};
 
 	useEffect(() => {

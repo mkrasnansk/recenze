@@ -29,7 +29,6 @@ export const SearchingSection = () => {
 	});
 
 	function scrollTo(index) {
-
 		let gap = 32;
 		let width = scrollRef.current.children[0].offsetWidth;
 		scrollRef.current.scrollTo({ left: (width + gap) * index });
@@ -76,7 +75,7 @@ export const SearchingSection = () => {
 					{reviews.map(
 						({ productId, title, firstname, lastname, subtitle, cover, alias, created_at }, testimonialIndex) => (
 							<ReviewCard
-								key={testimonialIndex}
+								key={productId}
 								name={!!alias ? alias : `${firstname} ${lastname.slice(0, 1)}.`}
 								title={title}
 								img={cover}
@@ -95,10 +94,10 @@ export const SearchingSection = () => {
 			<Container className="mt-8 md:mt-16">
 				<div className="flex justify-between">
 					<div className="hidden sm:flex sm:gap-2">
-						{reviews.map(({ title, created_at }, testimonialIndex) => (
+						{reviews.map(({ productId, title, created_at }, testimonialIndex) => (
 							<Button
 								type="button"
-								key={`${title}${created_at}${testimonialIndex}`}
+								key={productId}
 								onClick={() => scrollTo(testimonialIndex)}
 								data-active={activeIndex === testimonialIndex ? true : undefined}
 								aria-label={`Scroll to testimonial from ${title}`}
