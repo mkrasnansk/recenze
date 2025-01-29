@@ -11,8 +11,8 @@ export const SuccessPreRegistered = () => {
 				<CheckIcon className="size-10 rounded-full p-1 bg-green-100 text-green-500" />
 			</div>
 			<div className="ml-3 w-0 flex-1">
-				<p className="text-sm font-medium text-secondary-900">{t("notifications.addPreRegistered.successTitle")}</p>
-				<p className="mt-1 text-sm text-secondary-500">{t("notifications.addPreRegistered.successSubtitle")}</p>
+				<p className="text-sm font-medium text-secondary-900">{t("notifications.addPreRegistered.okTitle")}</p>
+				<p className="mt-1 text-sm text-secondary-500">{t("notifications.addPreRegistered.okSubtitle")}</p>
 			</div>
 		</Fragment>
 	);

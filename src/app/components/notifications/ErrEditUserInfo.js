@@ -1,6 +1,6 @@
 "use client";
 import { useI18n } from "@/locales/client";
-import { CheckIcon } from "@heroicons/react/24/outline";
+import { XMarkIcon } from "@heroicons/react/24/outline";
 import { Fragment } from "react";
 
 export const ErrEditUserInfo = () => {
@@ -8,7 +8,7 @@ export const ErrEditUserInfo = () => {
 	return (
 		<Fragment>
 			<div className="shrink-0 pt-0.5">
-				<CheckIcon className="size-10 rounded-full p-1 bg-green-100 text-green-500" />
+				<XMarkIcon className="size-10 rounded-full p-1 bg-red-100 text-red-500" />
 			</div>
 			<div className="ml-3 w-0 flex-1">
 				<p className="text-sm font-medium text-secondary-900">{t("notifications.editUser.successTitle")}</p>

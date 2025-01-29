@@ -17,7 +17,6 @@ import { signIn, useSession } from "next-auth/react";
 import { templates } from "@/templates";
 import { addBlockedEmail } from "@/store/features/noreply/noreplySlice";
 import { toggleVisibleEventSpiner } from "@/store/features/eventSpiner/spinerSlice";
-import Loading from "@/app/[locale]/loading";
 
 export const HelpCenterModal = () => {
 	const t = useI18n();

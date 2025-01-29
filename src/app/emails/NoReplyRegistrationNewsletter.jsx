@@ -1,5 +1,5 @@
 "use client";
-import { Body, Column, Container, Head, Html, Link, Row, Section, Text } from "@react-email/components";
+import { Body, Column, Container, Head, Html, Img, Link, Row, Section, Text } from "@react-email/components";
 
 const NoReplyPreRegistration = () => {
 	return (
@@ -7,65 +7,37 @@ const NoReplyPreRegistration = () => {
 			<Head />
 			<Body style={main}>
 				<Container style={container}>
-					<Row>
-						<Column align="center" style={logo}>
-							<svg
-								style={{ width: "25px", height: "25px", border: "1.5px solid #b45309" }}
-								xmlns="http://www.w3.org/2000/svg"
-								fill="none"
-								viewBox="0 0 24 24"
-								stroke="#b45309"
-								strokeWidth="1"
-							>
-								<path strokeLinecap="round" strokeLinejoin="round" d="m4.5 12.75 6 6 9-13.5" />
-							</svg>
-							<svg
-								style={{ width: "25px", height: "25px", border: "1.5px solid #b45309" }}
-								xmlns="http://www.w3.org/2000/svg"
-								fill="none"
-								viewBox="0 0 24 24"
-								stroke="#b45309"
-								strokeWidth="1"
-							>
-							</svg>
-							<svg
-								style={{ width: "25px", height: "25px", border: "1.5px solid #b45309" }}
-								xmlns="http://www.w3.org/2000/svg"
-								fill="none"
-								viewBox="0 0 24 24"
-								stroke="#b45309"
-								strokeWidth="1"
-							>
-							</svg>
-						</Column>
-					</Row>
-
-					<Section style={content}>
-						<Text style={paragraph}>Dobrý deň,</Text>
+					<Section style={sectionsBorders}>
+						<Text style={paragraph}>Dobrý deň</Text>
 						<Text style={paragraph}>
-							Posielame Vám{" "}
-							<Link href="[[CRM_TICKETPORTAL_LINK]]" style={link}>
+							Sme nadšení, že vás môžeme privítať v našej komunite na{" "}
+							<Link href="www.recenze.sk" style={link}>
 								www.recenze.sk
 							</Link>
+							. Vaša registrácia do nášho newslettera bola úspešne prijatá!
 						</Text>
-						<Text style={paragraph}>Ak si prajete zmeniť heslo, kliknite prosím na nasledujúce tlačidlo: </Text>
-						<Row>
-							<Column align="center" style={column}>
-								<Link href="[[RESET_PASSWORD_LINK]]" style={buttonLink}>
-									Zmeniť heslo
-								</Link>
-							</Column>
-						</Row>
+						<Text style={{ ...paragraph, fontWeight: "bolder" }}>
+							Pripravte sa na pravidelné aktualizácie, novinky a špeciálne ponuky! Ako prvých vás budeme informovať o
+							najnovších správach a exkluzívnych akciách.
+						</Text>
 						<Text style={paragraph}>
-							V prípade, že ste žiadosť o zmenu neposlali Vy, ignorujte prosím tento e-mail, prípadne nám napíšte na{" "}
+							Ak by ste chceli zrušiť svoju registráciu, môžete tak urobiť kliknutím na{" "}
+							<Link href="[[CANCEL_LINK]]" style={link}>
+								zrušiť registráciu
+							</Link>
+							.
+						</Text>
+						<Text style={paragraph}>
+							Na tento e-mail neodpovedajte, je odosielaný automaticky. Ak máte otázky, kontaktujte nás na{" "}
 							<Link href="[[HELP_LINK]]" style={link}>
 								support@recenze.sk
 							</Link>
 						</Text>
+						<Text style={paragraph}>Ďakujeme, že ste sa prihlásili na odber nášho newslettera.</Text>
 						<Text style={paragraph}>
-							Ďakujeme,
+							S pozdravom,
 							<br />
-							Ticketportal tím
+							tím RECENZE
 						</Text>
 					</Section>
 				</Container>
@@ -77,15 +49,15 @@ const NoReplyPreRegistration = () => {
 export default NoReplyPreRegistration;
 
 const fontFamily = "HelveticaNeue,Helvetica,Arial,sans-serif";
-
 const main = {
-	backgroundColor: "#efeef1",
+	backgroundColor: "#f9f9f9",
 	fontFamily,
 };
 
 const paragraph = {
 	lineHeight: 1.5,
 	fontSize: 14,
+	color: "#444746",
 };
 
 const container = {
@@ -94,47 +66,15 @@ const container = {
 	backgroundColor: "#ffffff",
 };
 
-const content = {
-	padding: "5px 20px 10px 20px",
-};
-
 const sectionsBorders = {
-	width: "100%",
-	display: "flex",
-};
-
-const sectionBorder = {
-	borderBottom: "#b45309",
-	width: "249px",
-};
-
-const sectionCenter = {
-	borderBottom: "1px solid #b45309",
-	width: "102px",
+	borderBottom: "1px solid #333",
 };
 
 const link = {
 	textDecoration: "underline",
-	color: "#b45309",
-};
-
-const buttonLink = {
-	color: "#ffffff",
-	backgroundColor: "#b45309",
-	padding: "15px 25px 15px 25px",
-	fontWeight: "600",
-	letterSpacing: "1px",
-};
-
-const column = {
-	padding: "30px 0 30px 0",
+	color: "#71986b",
 };
 
 const logo = {
-	padding: "30px",
-	display: "flex",
-	flexDirection: "column",
-	gap: "5px",
-	justifyContent: "center",
-	alignItems: "center",
+	marginBottom: "20px",
 };

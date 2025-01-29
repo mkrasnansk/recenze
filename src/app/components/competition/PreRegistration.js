@@ -8,7 +8,7 @@ import { zodResolver } from "@hookform/resolvers/zod";
 import { useCallback, useState } from "react";
 import { useFormState } from "react-dom";
 import { Controller, useForm } from "react-hook-form";
-import { useDispatch } from "react-redux";
+import { useDispatch, useSelector } from "react-redux";
 import { SuccessPreRegistered } from "../notifications/SuccessPreRegistered";
 import { StaticSizeSpinner } from "../SpinnerDefault";
 import { ValidateTextInput } from "../ValidateTextInput";
@@ -16,16 +16,31 @@ import { validationPreRegistration } from "./assets/validations";
 import Link from "next/link";
 import { toggleVisibleEventSpiner } from "@/store/features/eventSpiner/spinerSlice";
 import Image from "next/image";
+import { ErrPreRegistered } from "../notifications/ErrPreRegistered";
+import { addBlockedEmail } from "@/store/features/noreply/noreplySlice";
+import { templates } from "@/templates";
 
 export const PreRegistration = () => {
 	const t = useI18n();
 	const dispatch = useDispatch();
 	const [submitLoadingSubmit, setSubmitLoadingSubmit] = useState(false);
+	const noreply = useSelector((state) => state.noreply);
 
 	const {
 		values: TFieldValues,
 		control,
-		formState: { errors, isSubmitting },
+		getValues,
+		formState: {
+			errors,
+			isSubmitting,
+			isValid,
+			isDirty,
+			isSubmitted,
+			touchedFields,
+			submitCount,
+			dirtyFields,
+			isSubmitSuccessful,
+		},
 	} = useForm({
 		resolver: zodResolver(validationPreRegistration),
 		defaultValues: {
@@ -43,22 +58,52 @@ export const PreRegistration = () => {
 		return new Promise((resolve) => {
 			resolve();
 			formAction(data);
+			// handleSend(getValues("email"));
 			setSubmitLoadingSubmit(false);
 		});
 	};
 	const errorsCall = useCallback(() => {
-		if (state.message === "duplicateEmail") {
-			return state.message;
-		}
 
 		if (state.message === "save") {
 			dispatch(handleOpenModal(false));
 			dispatch(handleTemplateNotification(() => <SuccessPreRegistered />));
 			dispatch(handleOpenNotification(true));
+		} else {
+			if (!!state.message) {
+				dispatch(handleTemplateNotification(() => <ErrPreRegistered />));
+				dispatch(handleOpenModal(false));
+				dispatch(handleOpenNotification(true));
+			}
 		}
 
 		return t(state.message);
 	}, [state?.message]);
+
+	const handleSend = async (email) => {
+		const template = templates.find((t) => t.name === "preRegistrationTemplate");
+		const hasBloecked = !!noreply.blockedEmails.length
+			? noreply.blockedEmails.find((e) => e.name === template.name)
+			: null;
+
+		if (!!hasBloecked) {
+			if (hasBloecked.exp > new Date()) {
+				return;
+			}
+		}
+
+		const res = await fetch("/api/send", {
+			method: "POST",
+			body: JSON.stringify({
+				recipients: email,
+				subject: t(`admin.templates.${template.subject}`),
+				template: template?.template,
+			}),
+		});
+
+		const expirationDate = new Date();
+		expirationDate.setDate(expirationDate.getDate() + 1);
+		dispatch(addBlockedEmail({ name: template.name, exp: expirationDate }));
+	};
 
 	return (
 		<div className=" flex flex-col lg:flex-row gap-10">
@@ -73,7 +118,7 @@ export const PreRegistration = () => {
 					</div>
 					<div className="pr-10 border-r border-primary-600  ">
 						<form action={onSubmit} control={control} className="">
-							<div className="text-lg text-primary-600 ">{t(errorsCall())}</div>
+							<div className="text-lg text-brand-600 ">{t(errorsCall())}</div>
 							<div className="flex flex-col">
 								<div className="space-y-12">
 									<div className="mt-10 grid grid-cols-1  gap-y-8 ">
