@@ -18,6 +18,7 @@ import { IntroNewsletter } from "./IntroNewsletter";
 import { ButtonIcon } from "@/app/components/ButtonIcon";
 import { useRouter } from "next/navigation";
 import { toggleVisibleEventSpiner } from "@/store/features/eventSpiner/spinerSlice";
+import { DuplicateNewsletterRegistered } from "@/app/components/notifications/DuplicateNewsletterRegistered";
 
 export const NewsletterRegistration = () => {
 	const t = useI18n();
@@ -49,14 +50,15 @@ export const NewsletterRegistration = () => {
 		});
 	};
 	const errorsCall = useCallback(() => {
-		if (state.message === "duplicateEmail") {
-			return state.message;
-		}
-
 		if (state.message === "save") {
-			dispatch(handleOpenModal(false));
 			dispatch(handleTemplateNotification(() => <SuccessNewsletterRegistered />));
 			dispatch(handleOpenNotification(true));
+			dispatch(handleOpenModal(false));
+		}
+		if (state.message === "duplicateEmail") {
+			dispatch(handleTemplateNotification(() => <DuplicateNewsletterRegistered />));
+			dispatch(handleOpenNotification(true));
+			dispatch(handleOpenModal(false));
 		}
 
 		return t(state.message);

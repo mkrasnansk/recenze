@@ -1,46 +1,35 @@
 "use client";
 import { preRegisterActions } from "@/actions/registered/preRegisterActions.";
 import { useI18n } from "@/locales/client";
+import { toggleVisibleEventSpiner } from "@/store/features/eventSpiner/spinerSlice";
 import { handleOpenModal } from "@/store/features/modal/modalSlice";
 import { handleOpenNotification, handleTemplateNotification } from "@/store/features/notification/notificationSlice";
 import { Checkbox, Field, Label } from "@headlessui/react";
 import { zodResolver } from "@hookform/resolvers/zod";
-import { useCallback, useState } from "react";
+import Image from "next/image";
+import Link from "next/link";
+import { useCallback, useEffect, useState } from "react";
 import { useFormState } from "react-dom";
 import { Controller, useForm } from "react-hook-form";
-import { useDispatch, useSelector } from "react-redux";
+import { useDispatch } from "react-redux";
+import { DuplicatePreRegistered } from "../notifications/DuplicatePreRegistered";
+import { ErrPreRegistered } from "../notifications/ErrPreRegistered";
 import { SuccessPreRegistered } from "../notifications/SuccessPreRegistered";
 import { StaticSizeSpinner } from "../SpinnerDefault";
 import { ValidateTextInput } from "../ValidateTextInput";
 import { validationPreRegistration } from "./assets/validations";
-import Link from "next/link";
-import { toggleVisibleEventSpiner } from "@/store/features/eventSpiner/spinerSlice";
-import Image from "next/image";
-import { ErrPreRegistered } from "../notifications/ErrPreRegistered";
-import { addBlockedEmail } from "@/store/features/noreply/noreplySlice";
-import { templates } from "@/templates";
+import { useRouter } from "next/navigation";
 
 export const PreRegistration = () => {
 	const t = useI18n();
 	const dispatch = useDispatch();
 	const [submitLoadingSubmit, setSubmitLoadingSubmit] = useState(false);
-	const noreply = useSelector((state) => state.noreply);
+	const router = useRouter();
 
 	const {
 		values: TFieldValues,
 		control,
-		getValues,
-		formState: {
-			errors,
-			isSubmitting,
-			isValid,
-			isDirty,
-			isSubmitted,
-			touchedFields,
-			submitCount,
-			dirtyFields,
-			isSubmitSuccessful,
-		},
+		formState: {},
 	} = useForm({
 		resolver: zodResolver(validationPreRegistration),
 		defaultValues: {
@@ -55,19 +44,20 @@ export const PreRegistration = () => {
 	});
 
 	const onSubmit = (data) => {
-		return new Promise((resolve) => {
-			resolve();
-			formAction(data);
-			// handleSend(getValues("email"));
-			setSubmitLoadingSubmit(false);
-		});
+		setSubmitLoadingSubmit(false);
+		formAction(data);
 	};
 	const errorsCall = useCallback(() => {
-
 		if (state.message === "save") {
 			dispatch(handleOpenModal(false));
 			dispatch(handleTemplateNotification(() => <SuccessPreRegistered />));
 			dispatch(handleOpenNotification(true));
+			router.push("/");
+		} else if (state.message === "duplicateEmail") {
+			dispatch(handleOpenModal(false));
+			dispatch(handleTemplateNotification(() => <DuplicatePreRegistered />));
+			dispatch(handleOpenNotification(true));
+			router.push("/");
 		} else {
 			if (!!state.message) {
 				dispatch(handleTemplateNotification(() => <ErrPreRegistered />));
@@ -78,32 +68,6 @@ export const PreRegistration = () => {
 
 		return t(state.message);
 	}, [state?.message]);
-
-	const handleSend = async (email) => {
-		const template = templates.find((t) => t.name === "preRegistrationTemplate");
-		const hasBloecked = !!noreply.blockedEmails.length
-			? noreply.blockedEmails.find((e) => e.name === template.name)
-			: null;
-
-		if (!!hasBloecked) {
-			if (hasBloecked.exp > new Date()) {
-				return;
-			}
-		}
-
-		const res = await fetch("/api/send", {
-			method: "POST",
-			body: JSON.stringify({
-				recipients: email,
-				subject: t(`admin.templates.${template.subject}`),
-				template: template?.template,
-			}),
-		});
-
-		const expirationDate = new Date();
-		expirationDate.setDate(expirationDate.getDate() + 1);
-		dispatch(addBlockedEmail({ name: template.name, exp: expirationDate }));
-	};
 
 	return (
 		<div className=" flex flex-col lg:flex-row gap-10">

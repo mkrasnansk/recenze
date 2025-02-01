@@ -221,12 +221,16 @@ const cz = {
 			okSubtitle: "Váš e-mail byl úspěšně zaregistrován.",
 			errTitle: "Chyba",
 			errSubtitle: "Nepodařilo se zaregistrovat váš e-mail.",
+			dupliTitle: "Duplikát",
+			dupliSubtitle: "Váš e-mail je již registrován.",
 		},
 		addPreRegistered: {
 			okTitle: "Úspěch",
 			okSubtitle: "Váš e-mail byl úspěšně zaregistrován.",
 			errTitle: "Chyba",
 			errSubtitle: "Nepodařilo se zaregistrovat váš e-mail.",
+			dupliTitle: "Duplikát",
+			dupliSubtitle: "Váš e-mail je již registrován.",
 		},
 	},
 	cta: {

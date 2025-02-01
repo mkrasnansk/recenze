@@ -222,12 +222,16 @@ const en = {
 			okSubtitle: "You have been successfully registered for the newsletter.",
 			errTitle: "Error",
 			errSubtitle: "Failed to register for the newsletter.",
+			dupliTitle: "Duplicate registration",
+			dupliSubtitle: "This email is already registered.",
 		},
 		addPreRegistered: {
 			okTitle: "Success",
 			okSubtitle: "You have been successfully pre-registered for the competition.",
 			errTitle: "Error",
 			errSubtitle: "Failed to pre-register for the competition.",
+			dupliTitle: "Duplicate registration",
+			dupliSubtitle: "This email is already registered.",
 		},
 	},
 	cta: {

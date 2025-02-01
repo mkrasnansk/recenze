@@ -1,29 +1,26 @@
 "use client";
-import { useI18n } from "@/locales/client";
-import { zodResolver } from "@hookform/resolvers/zod";
-import { useFormState } from "react-dom";
-import { Controller, useForm } from "react-hook-form";
-import { validationHelpForm } from "../assets/validations";
 import { helpActions } from "@/actions/help/helpCenterAction";
-import { SuccessAddHelpMessage } from "../../notifications/SuccessAddHelpMessage";
+import { useI18n } from "@/locales/client";
+import { toggleVisibleEventSpiner } from "@/store/features/eventSpiner/spinerSlice";
 import { handleOpenModal } from "@/store/features/modal/modalSlice";
 import { handleOpenNotification, handleTemplateNotification } from "@/store/features/notification/notificationSlice";
-import { useCallback, useState } from "react";
-import { useDispatch, useSelector } from "react-redux";
-import { ValidateTextInput } from "../../ValidateTextInput";
-import { StaticSizeSpinner } from "../../SpinnerDefault";
 import { PaperAirplaneIcon } from "@heroicons/react/24/outline";
+import { zodResolver } from "@hookform/resolvers/zod";
 import { signIn, useSession } from "next-auth/react";
-import { templates } from "@/templates";
-import { addBlockedEmail } from "@/store/features/noreply/noreplySlice";
-import { toggleVisibleEventSpiner } from "@/store/features/eventSpiner/spinerSlice";
+import { useCallback, useState } from "react";
+import { useFormState } from "react-dom";
+import { Controller, useForm } from "react-hook-form";
+import { useDispatch, useSelector } from "react-redux";
+import { SuccessAddHelpMessage } from "../../notifications/SuccessAddHelpMessage";
+import { StaticSizeSpinner } from "../../SpinnerDefault";
+import { ValidateTextInput } from "../../ValidateTextInput";
+import { validationHelpForm } from "../assets/validations";
 
 export const HelpCenterModal = () => {
 	const t = useI18n();
 	const dispatch = useDispatch();
 	const [submitLoadingSubmit, setSubmitLoadingSubmit] = useState(false);
 	const { data: session, status } = useSession();
-	const noreply = useSelector((state) => state.noreply);
 
 	const {
 		values: TFieldValues,
@@ -48,7 +45,6 @@ export const HelpCenterModal = () => {
 			dispatch(handleOpenModal(false));
 			dispatch(handleTemplateNotification(() => <SuccessAddHelpMessage />));
 			dispatch(handleOpenNotification(true));
-			!!session?.user?.email && handleSend(session?.user?.email);
 		}
 
 		return state.message;
@@ -60,32 +56,6 @@ export const HelpCenterModal = () => {
 			formAction(data);
 			setSubmitLoadingSubmit(false);
 		});
-	};
-
-	const handleSend = async (email) => {
-		const template = templates.find((t) => t.name === "helpDeskTemplate");
-		const hasBloecked = !!noreply.blockedEmails.length
-			? noreply.blockedEmails.find((e) => e.name === template.name)
-			: null;
-
-		if (!!hasBloecked) {
-			if (hasBloecked.exp > new Date()) {
-				return;
-			}
-		}
-
-		const res = await fetch("/api/send", {
-			method: "POST",
-			body: JSON.stringify({
-				recipients: email,
-				subject: t(`admin.templates.${template.subject}`),
-				template: template?.template,
-			}),
-		});
-
-		const expirationDate = new Date();
-		expirationDate.setDate(expirationDate.getDate() + 1);
-		dispatch(addBlockedEmail({ name: template.name, exp: expirationDate }));
 	};
 
 	if (status === "unauthenticated") {

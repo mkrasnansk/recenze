@@ -224,12 +224,16 @@ const sk = {
 			okSubtitle: "Váš email bol úspešne zaregistrovaný.",
 			errTitle: "Chyba",
 			errSubtitle: "Nepodarilo sa zaregistrovať váš email.",
+			dupliTitle: "Duplicita",
+			dupliSubtitle: "Tento email už bol použitý.",
 		},
 		addPreRegistered: {
 			okTitle: "Podarilo sa",
 			okSubtitle: "Váš email bol úspešne zaregistrovaný.",
 			errTitle: "Chyba",
 			errSubtitle: "Nepodarilo sa zaregistrovať váš email.",
+			dupliTitle: "Duplicita",
+			dupliSubtitle: "Tento email už bol použitý.",
 		},
 	},
 	cta: {

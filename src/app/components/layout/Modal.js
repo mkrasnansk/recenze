@@ -59,8 +59,8 @@ export const ModalWraper = ({ children }) => {
   };
   return (
     <Fragment>
-      <Modal open={modalOpen} set={handleModal} />
       <Notification open={notificationOpen} />
+      <Modal open={modalOpen} set={handleModal} />
       {children}
     </Fragment>
   );
