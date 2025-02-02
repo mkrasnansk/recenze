@@ -460,6 +460,15 @@ const en = {
 		disRating: "We don't like",
 		rateUntilToDay: "Rate until today",
 	},
+	cancel: {
+		cancelButton: "Log out",
+		newsletter: {
+			error: "Error",
+			errorHelpLogin: "You must be logged in to log out.",
+			title: "Log out from newsletter",
+			text: "Are you sure you want to log out from the newsletter?",
+		},
+	},
 };
 
 export default en;

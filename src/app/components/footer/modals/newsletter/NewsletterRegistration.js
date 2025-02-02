@@ -19,6 +19,7 @@ import { ButtonIcon } from "@/app/components/ButtonIcon";
 import { useRouter } from "next/navigation";
 import { toggleVisibleEventSpiner } from "@/store/features/eventSpiner/spinerSlice";
 import { DuplicateNewsletterRegistered } from "@/app/components/notifications/DuplicateNewsletterRegistered";
+import NoReplyPreRegistration from "@/app/emails/NoReplyPreRegistration";
 
 export const NewsletterRegistration = () => {
 	const t = useI18n();

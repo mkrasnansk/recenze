@@ -1,7 +1,7 @@
 "use client";
 import { Body, Column, Container, Head, Html, Img, Link, Row, Section, Text } from "@react-email/components";
 
-const NoReplyPreRegistration = () => {
+const NoReplyPreRegistration = ({ userToken }) => {
 	return (
 		<Html>
 			<Head />
@@ -11,7 +11,7 @@ const NoReplyPreRegistration = () => {
 						<Text style={paragraph}>Dobrý deň</Text>
 						<Text style={paragraph}>
 							Sme nadšení, že vás môžeme privítať v našej komunite na{" "}
-							<Link href="www.recenze.sk" style={link}>
+							<Link href="https://recenze.sk" style={link}>
 								www.recenze.sk
 							</Link>
 							. Vaša registrácia do nášho newslettera bola úspešne prijatá!
@@ -21,15 +21,8 @@ const NoReplyPreRegistration = () => {
 							najnovších správach a exkluzívnych akciách.
 						</Text>
 						<Text style={paragraph}>
-							Ak by ste chceli zrušiť svoju registráciu, môžete tak urobiť kliknutím na{" "}
-							<Link href="[[CANCEL_LINK]]" style={link}>
-								zrušiť registráciu
-							</Link>
-							.
-						</Text>
-						<Text style={paragraph}>
 							Na tento e-mail neodpovedajte, je odosielaný automaticky. Ak máte otázky, kontaktujte nás na{" "}
-							<Link href="[[HELP_LINK]]" style={link}>
+							<Link href="mailto:support@recenze.sk" style={link}>
 								support@recenze.sk
 							</Link>
 						</Text>
@@ -38,6 +31,15 @@ const NoReplyPreRegistration = () => {
 							S pozdravom,
 							<br />
 							tím RECENZE
+						</Text>
+					</Section>
+					<Section>
+						<Text style={paragraph}>
+							Zrušiť svoju registráciu, môžete kliknutím na{" "}
+							<Link href={`https://www.recenze.sk/cancel?token=${userToken}`} style={link}>
+								zrušiť registráciu
+							</Link>
+							.
 						</Text>
 					</Section>
 				</Container>

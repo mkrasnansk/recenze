@@ -459,6 +459,15 @@ const cz = {
 		disRating: "Nelíbí se nám",
 		rateUntilToDay: "Hodnocení do dnešního dne",
 	},
+	cancel: {
+		cancelButton: "Odhlasit",
+		newsletter: {
+			error: "Nepodařilo se odhlásit z newsletteru.",
+			errorHelpLogin: "Pro odhlášení z newsletteru se musíte přihlásit.",
+			title: "Odhlášení z newsletteru",
+			text: "Opravdu se chcete odhlásit z newsletteru?",
+		},
+	},
 };
 
 export default cz;

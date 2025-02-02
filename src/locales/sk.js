@@ -463,6 +463,15 @@ const sk = {
 		disRating: "Nepáči sa nám",
 		rateUntilToDay: "Hodnotené do dnešného dňa",
 	},
+	cancel: {
+		cancelButton: "Odhlásiť",
+		newsletter: {
+			error: "Nepodarilo sa odhlásiť z odberu newsletteru.",
+			errorHelpLogin: "Pre odhlásenie sa musíte prihlásiť.",
+			title: "Odhlásenie z newsletteru",
+			text: "Naozaj sa chcete odhlásiť z odberu newsletteru?",
+		},
+	},
 };
 
 export default sk;

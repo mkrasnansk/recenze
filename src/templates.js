@@ -1,5 +1,5 @@
 const registrationNewsLetterTemplate = `
- <table align="center" width="100%" border="0" cellPadding="0" cellSpacing="0" role="presentation" style="max-width:580px;margin:30px auto;background-color:#ffffff">
+<table align="center" width="100%" border="0" cellPadding="0" cellSpacing="0" role="presentation" style="max-width:580px;margin:30px auto;background-color:#ffffff">
       <tbody>
         <tr style="width:100%">
           <td>
@@ -8,10 +8,9 @@ const registrationNewsLetterTemplate = `
                 <tr>
                   <td>
                     <p style="font-size:14px;line-height:1.5;margin:16px 0;color:#444746">Dobrý deň</p>
-                    <p style="font-size:14px;line-height:1.5;margin:16px 0;color:#444746">Sme nadšení, že vás môžeme privítať v našej komunite na<!-- --> <a href="www.recenze.sk" style="color:#71986b;text-decoration-line:none;text-decoration:underline" target="_blank">www.recenze.sk</a>. Vaša registrácia do nášho newslettera bola úspešne prijatá!</p>
+                    <p style="font-size:14px;line-height:1.5;margin:16px 0;color:#444746">Sme nadšení, že vás môžeme privítať v našej komunite na<!-- --> <a href="https://recenze.sk" style="color:#71986b;text-decoration-line:none;text-decoration:underline" target="_blank">www.recenze.sk</a>. Vaša registrácia do nášho newslettera bola úspešne prijatá!</p>
                     <p style="font-size:14px;line-height:1.5;margin:16px 0;color:#444746;font-weight:bolder">Pripravte sa na pravidelné aktualizácie, novinky a špeciálne ponuky! Ako prvých vás budeme informovať o najnovších správach a exkluzívnych akciách.</p>
-                    <p style="font-size:14px;line-height:1.5;margin:16px 0;color:#444746">Ak by ste chceli zrušiť svoju registráciu, môžete tak urobiť kliknutím na<!-- --> <a href="[[CANCEL_LINK]]" style="color:#71986b;text-decoration-line:none;text-decoration:underline" target="_blank">zrušiť registráciu</a>.</p>
-                    <p style="font-size:14px;line-height:1.5;margin:16px 0;color:#444746">Na tento e-mail neodpovedajte, je odosielaný automaticky. Ak máte otázky, kontaktujte nás na<!-- --> <a href="[[HELP_LINK]]" style="color:#71986b;text-decoration-line:none;text-decoration:underline" target="_blank">support@recenze.sk</a></p>
+                    <p style="font-size:14px;line-height:1.5;margin:16px 0;color:#444746">Na tento e-mail neodpovedajte, je odosielaný automaticky. Ak máte otázky, kontaktujte nás na<!-- --> <a href="mailto:support@recenze.sk" style="color:#71986b;text-decoration-line:none;text-decoration:underline" target="_blank">support@recenze.sk</a></p>
                     <p style="font-size:14px;line-height:1.5;margin:16px 0;color:#444746">Ďakujeme, že ste sa prihlásili na odber nášho newslettera.</p>
                     <p style="font-size:14px;line-height:1.5;margin:16px 0;color:#444746">S pozdravom,<br />tím RECENZE</p>
                   </td>

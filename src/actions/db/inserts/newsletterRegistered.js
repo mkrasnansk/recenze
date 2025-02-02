@@ -3,7 +3,6 @@
 import { connectCall } from "../connection";
 
 export const addNewsletterReg = async ({ email }) => {
-
 	const db = await connectCall();
 	try {
 		const [result, fields] = await db.execute(
